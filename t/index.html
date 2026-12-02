@@ -3,312 +3,406 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exemple didàctic: dades reals d'un article i conclusions bilateral vs unilateral</title>
+<meta name="theme-color" content="#fff8d6">
+<meta name="description" content="Estudi científic del plàtan ecològic i convencional">
+
+<title>Estudi del plàtan ecològic i convencional</title>
 
 <script>
 window.MathJax = {
-  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']]
+  },
   svg: { fontCache: 'global' }
 };
 </script>
-<script id="MathJax-script" async
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
 <style>
-  :root {
-    --verd: #2e7d32;
-    --verd-fosc: #1b5e20;
-    --verd-clar: #e8f5e9;
-    --groc: #fff8e1;
-    --taronja: #ef6c00;
-    --blau: #1565c0;
-    --blau-clar: #e3f2fd;
-    --vermell: #c62828;
-    --vermell-clar: #ffebee;
-    --gris: #f5f5f5;
-    --text: #1a1a1a;
-  }
-  * { box-sizing: border-box; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    max-width: 1000px;
-    margin: 1.5rem auto;
-    padding: 0 1rem;
-    line-height: 1.65;
-    color: var(--text);
-    background: #fafafa;
-  }
-  h1 { color: var(--verd-fosc); border-bottom: 3px solid var(--verd); padding-bottom: .3rem; font-size: 1.4rem; }
-  h2 { color: var(--verd); margin-top: 1.8rem; font-size: 1.15rem; border-left: 4px solid var(--verd); padding-left: .6rem; }
-  h3 { color: var(--verd-fosc); font-size: 1.02rem; margin-top: 1.2rem; }
+:root {
+  --groc: #f9c80e;
+  --groc-fosc: #d99b00;
+  --groc-clar: #fff8d6;
+  --verd: #558b2f;
+  --verd-clar: #edf5e5;
+  --blanc: #ffffff;
+  --text: #28251c;
+  --gris: #f5f3ed;
+  --blau: #1565c0;
+  --vermell: #c62828;
+}
 
-  .box {
-    background: #fff;
-    border-left: 5px solid var(--verd);
-    padding: 1rem 1.2rem;
-    margin: 1rem 0;
-    border-radius: 0 8px 8px 0;
-    box-shadow: 0 1px 4px rgba(0,0,0,.08);
-  }
-  .box.nota { background: var(--groc); border-left-color: var(--taronja); font-size: .93rem; }
-  .box.result { background: var(--verd-clar); border-left-color: var(--verd-fosc); font-weight: 600; }
-  .box.avís { background: var(--vermell-clar); border-left-color: var(--vermell); }
-  .box.info { background: var(--blau-clar); border-left-color: var(--blau); }
+* { box-sizing: border-box; }
 
-  /* Taula resum */
-  .taula-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    border-radius: 8px;
-    box-shadow: 0 1px 4px rgba(0,0,0,.08);
-    background: #fff;
-    margin: 1rem 0;
-  }
-  table.resum {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 520px;
-    font-size: .92rem;
-  }
-  table.resum th,
-  table.resum td {
-    border: 1px solid #c8e6c9;
-    padding: .5rem .6rem;
-    text-align: center;
-    white-space: nowrap;
-  }
-  table.resum thead th {
-    background: var(--verd);
-    color: #fff;
-    font-size: .9rem;
-  }
-  table.resum tbody tr:nth-child(even) { background: var(--gris); }
-  table.resum tbody tr:hover { background: var(--verd-clar); }
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: #fffdf5;
+}
 
-  /* Taula comparació bilateral vs unilateral */
-  table.comparacio {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 540px;
-    font-size: .92rem;
-  }
-  table.comparacio th,
-  table.comparacio td {
-    border: 1px solid #c8e6c9;
-    padding: .5rem .6rem;
-    text-align: center;
-  }
-  table.comparacio thead th {
-    background: #37474f;
-    color: #fff;
-    font-size: .9rem;
-  }
-  table.comparacio tbody tr.bil td:first-child { border-left: 4px solid var(--blau); }
-  table.comparacio tbody tr.uni td:first-child { border-left: 4px solid var(--vermell); }
-  table.comparacio tbody tr.bil { background: #e3f2fd; }
-  table.comparacio tbody tr.uni { background: #ffebee; }
-  .ok { color: #2e7d32; font-weight: 700; }
-  .no { color: #c62828; font-weight: 700; }
+h1 {
+  color: #806000;
+  border-bottom: 4px solid var(--groc);
+  padding-bottom: .5rem;
+  font-size: 1.7rem;
+}
 
-  /* Passos càlcul */
-  .calc {
-    background: #fff;
-    border: 1px solid #c8e6c9;
-    border-radius: 8px;
-    padding: .8rem 1rem;
-    margin: .8rem 0;
-    overflow-x: auto;
-  }
-  .calc .et {
-    font-size: .8rem;
-    text-transform: uppercase;
-    letter-spacing: .5px;
-    color: #666;
-    font-weight: 700;
-    margin-bottom: .3rem;
-  }
+h2 {
+  color: #8a6800;
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  border-left: 5px solid var(--groc);
+  padding-left: .7rem;
+}
 
-  /* Dues columnes conclusions */
-  .dues-cols {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin: 1rem 0;
-  }
-  .dues-cols > div {
-    background: #fff;
-    border-radius: 8px;
-    padding: 1rem;
-    box-shadow: 0 1px 4px rgba(0,0,0,.08);
-  }
-  .dues-cols .bil { border-top: 4px solid var(--blau); }
-  .dues-cols .uni { border-top: 4px solid var(--vermell); }
-  .dues-cols h4 { margin: 0 0 .5rem; font-size: 1rem; }
-  .dues-cols .bil h4 { color: var(--blau); }
-  .dues-cols .uni h4 { color: var(--vermell); }
-  @media (max-width: 640px) { .dues-cols { grid-template-columns: 1fr; } }
+h3 { color: #6d5700; }
 
-  @media (max-width: 600px) {
-    body { font-size: 15px; padding: 0 .6rem; }
-    h1 { font-size: 1.15rem; }
-    table.resum, table.comparacio { font-size: .82rem; min-width: 460px; }
-    table.resum th, table.resum td,
-    table.comparacio th, table.comparacio td { padding: .35rem .35rem; }
-  }
+.box {
+  background: white;
+  border-left: 5px solid var(--groc);
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 0 2px 8px #0000000c;
+}
+
+.nota {
+  background: var(--groc-clar);
+  border-left-color: var(--groc-fosc);
+}
+
+.result {
+  background: var(--verd-clar);
+  border-left-color: var(--verd);
+}
+
+.info {
+  background: #e3f2fd;
+  border-left-color: var(--blau);
+}
+
+.aviso {
+  background: #fff0ed;
+  border-left-color: var(--vermell);
+}
+
+.hero {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg,#fff1a8,#ffe16a,#fff8d6);
+  border-radius: 18px;
+  margin-bottom: 2rem;
+}
+
+.hero .banana {
+  font-size: 4rem;
+}
+
+.hero h1 {
+  border: none;
+  color: #725300;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 540px;
+  background: white;
+}
+
+th, td {
+  border: 1px solid #e8dca8;
+  padding: .65rem;
+  text-align: center;
+}
+
+thead {
+  background: #e5b900;
+  color: #302500;
+}
+
+tbody tr:nth-child(even) {
+  background: #fff9e5;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0000000c;
+}
+
+.calc {
+  background: white;
+  border: 1px solid #e8dca8;
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.calc-title {
+  color: #8a6800;
+  font-weight: bold;
+  margin-bottom: .5rem;
+}
+
+.dues-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.dues-cols > div {
+  padding: 1rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0000000c;
+}
+
+.eco { border-top: 5px solid var(--verd); }
+.conv { border-top: 5px solid var(--groc-fosc); }
+
+footer {
+  text-align: center;
+  padding: 2rem 0;
+  color: #777;
+  font-size: .9rem;
+}
+
+@media(max-width:650px) {
+  .dues-cols { grid-template-columns: 1fr; }
+  body { font-size: 15px; }
+  h1 { font-size: 1.35rem; }
+}
 </style>
 </head>
+
 <body>
 
-<h1>Exemple didàctic: dades reals d'un article i conclusions bilateral vs. unilateral</h1>
+<header class="hero">
+  <div class="banana">🍌</div>
+  <h1>Estudi del plàtan ecològic i convencional</h1>
+  <p>Comparació científica de la composició nutricional i dels compostos antioxidants</p>
+  <strong>Projecte de recerca · Google Acadèmic</strong>
+</header>
+
+<h2>1. Introducció</h2>
 
 <div class="box nota">
-  <strong>Context.</strong> Un alumne ha trobat un article original a <em>PubMed</em> que compara el contingut de
-  <strong>licopè (mg/100 g)</strong> en tomàquets ecològics vs. convencionals. L'article dóna
-  <strong>mitjana</strong>, <strong>desviació estàndard (SD)</strong> i <strong>mida de mostra (n)</strong>
-  per a cada grup. L'alumne extreu aquestes dades (exemple il·lustratiu):
-</div>
-<div>La taula anterior prové de l'article científic que citem en estil APA7 que 
-es molt utilitzat en educació i psicologia perque va ser creat per la Associació Americana
-de la Psicòlegs en la seva setena edició. En inginyeria s'utilitza l'estil de cites IEEE que es 
-de l'institut de enginyers elèctrics i electrònics.
-Publicar en una revista de aquestes pot suposar uns 3.000$,hi ha algunes revistes gratuites
-i algunes revistes híbrides que pots decidir pagar o no pagar.Si pagues tohom té acces a la 
-revista només al teu article concret,i si no ho fas les persones han de pagar per veure't
-</p>
- https://doi.org/10.22077/jhpr.2018.1743.1027 
-
-<h2>1. Dades extretes de l'article</h2>
-
-<div class="taula-wrap">
-  <table class="resum">
-    <thead>
-      <tr>
-        <th>Grup</th>
-        <th>\(n\)</th>
-        <th>Mitjana \(\bar{x}\)</th>
-        <th>SD \(s\)</th>
-        <th>Variància \(s^2\)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Ecològic (A)</td>
-        <td>12</td>
-        <td>9,80</td>
-        <td>1,20</td>
-        <td>1,44</td>
-      </tr>
-      <tr>
-        <td>Convencional (B)</td>
-        <td>12</td>
-        <td>8,90</td>
-        <td>1,10</td>
-        <td>1,21</td>
-      </tr>
-    </tbody>
-  </table>
+  <strong>Context de la investigació.</strong>
+  Aquesta investigació estudia les possibles diferències entre el plàtan
+  ecològic i el convencional, centrant-se en la seva composició nutricional
+  i en els compostos bioactius.
+  <p>
+  L'objectiu és analitzar si el sistema de cultiu pot influir en la quantitat
+  de vitamines, minerals i antioxidants presents en el fruit.
+  </p>
 </div>
 
-<!-- ============================================================ -->
-<h2>2. Càlcul del test t de Welch</h2>
+<h2>2. Objectiu de l'estudi</h2>
 
-<div class="calc">
-  <div class="et">Estadístic t</div>
-  \[
-    t = \frac{9{,}80 - 8{,}90}{\sqrt{\dfrac{1{,}44}{12} + \dfrac{1{,}21}{12}}}
-      = \frac{0{,}90}{\sqrt{0{,}1200 + 0{,}1008}}
-      = \frac{0{,}90}{0{,}4700} \approx 1{,}915
-  \]
-</div>
-
-<div class="calc">
-  <div class="et">Graus de llibertat de Welch</div>
-  \[
-    df = \frac{(0{,}1200 + 0{,}1008)^2}{\dfrac{0{,}1200^2}{11} + \dfrac{0{,}1008^2}{11}}
-       = \frac{0{,}2208^2}{0{,}001309 + 0{,}000924}
-       \approx 21{,}8 \;\to\; 21
-  \]
-</div>
-
-<!-- ============================================================ -->
-<h2>3. Comparació amb la taula t (α = 0,05)</h2>
-
-<div class="taula-wrap">
-  <table class="comparacio">
-    <thead>
-      <tr>
-        <th>Tipus de contrast</th>
-        <th>Valor crític \(t_{crit}\)</th>
-        <th>Comparació</th>
-        <th>Decisió</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="bil">
-        <td><strong>Bilateral</strong><br><span style="font-size:.8rem">(α/2 = 0,025, df = 21)</span></td>
-        <td>2,080</td>
-        <td>\(1{,}915 < 2{,}080\)</td>
-        <td class="no">❌ No rebutgem H₀</td>
-      </tr>
-      <tr class="uni">
-        <td><strong>Unilateral</strong><br><span style="font-size:.8rem">(α = 0,05, df = 21)</span></td>
-        <td>1,721</td>
-        <td>\(1{,}915 > 1{,}721\)</td>
-        <td class="ok">✅ Rebutgem H₀</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<!-- ============================================================ -->
-<h2>4. Conclusions</h2>
-
-<div class="dues-cols">
-  <div class="bil">
-    <h4>Conclusió bilateral</h4>
-    <p>
-      Amb un contrast <strong>bilateral</strong> (α = 0,05), \(t = 1{,}915\)
-      <strong>no supera</strong> el valor crític \(t_{0{,}025}(21) = 2{,}080\).
-    </p>
-    <p>
-      Per tant, <strong>no hi ha evidència suficient</strong> per afirmar que el contingut de licopè
-      difereixi entre tomàquets ecològics i convencionals. La diferència observada
-      (0,90 mg/100 g) podria ser deguda a l'atzar mostral.
-    </p>
-  </div>
-  <div class="uni">
-    <h4>Conclusió unilateral</h4>
-    <p>
-      Si <strong>abans de veure les dades</strong> haguéssim formulat la hipòtesi direccional
-      \(H_1: \mu_{eco} > \mu_{conv}\) (per exemple, perquè estudis previs suggereixen que l'estrès
-      de la planta afavoreix la síntesi de licopè), amb un contrast <strong>unilateral</strong> (α = 0,05),
-      \(t = 1{,}915\) <strong>sí supera</strong> el valor crític \(t_{0{,}05}(21) = 1{,}721\).
-    </p>
-    <p>
-      Conclouríem que el tomàquet ecològic té <strong>significativament més licopè</strong>
-      que el convencional.
-    </p>
-  </div>
-</div>
-
-<!-- ============================================================ -->
-<h2>5. Lliçó didàctica</h2>
-
-<div class="box avís">
-  <strong>⚠️ El mateix conjunt de dades pot donar conclusions oposades segons el tipus de contrast!</strong>
-  <ul style="margin:.5rem 0 0">
-    <li><strong>Bilateral</strong> → més conservador, més difícil rebutjar H₀.</li>
-    <li><strong>Unilateral</strong> → més potent, però <strong>només vàlid si la direcció s'havia decidit abans de mirar les dades</strong>.</li>
-    <li>Triar unilateral <em>després</em> de veure que el bilateral no és significatiu és <strong>mala praxi</strong> (infla el risc d'error tipus I).</li>
+<div class="box">
+  <p>
+    Comparar la composició del plàtan ecològic i convencional mitjançant
+    informació científica publicada en articles acadèmics.
+  </p>
+  <ul>
+    <li>Estudiar les vitamines presents.</li>
+    <li>Comparar els minerals.</li>
+    <li>Analitzar els compostos antioxidants.</li>
+    <li>Comprovar si existeixen diferències estadísticament significatives.</li>
   </ul>
 </div>
 
-<div class="box result">
-  <strong>Resum en una línia:</strong> Amb les mateixes dades (\(t = 1{,}915\), df = 21):
-  bilateral → <strong>no significatiu</strong>; unilateral → <strong>significatiu</strong>.
-  La diferència és que el bilateral reparteix α entre les dues cues i exigeix un \(t\)
-  més gran per rebutjar H₀.
+<h2>3. Components nutricionals estudiats</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Funció principal</th>
+<th>Unitat habitual</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Vitamina C</td><td>Funció antioxidant</td><td>mg/100 g</td></tr>
+<tr><td>Vitamina B6</td><td>Metabolisme energètic</td><td>mg/100 g</td></tr>
+<tr><td>Potassi</td><td>Funció muscular i nerviosa</td><td>mg/100 g</td></tr>
+<tr><td>Magnesi</td><td>Funció muscular</td><td>mg/100 g</td></tr>
+<tr><td>Polifenols</td><td>Compostos antioxidants</td><td>mg/100 g</td></tr>
+<tr><td>Carotenoides</td><td>Pigments antioxidants</td><td>mg/100 g</td></tr>
+</tbody>
+</table>
 </div>
+
+<h2>4. Dades extretes de l'article científic</h2>
+
+<div class="box info">
+  <strong>Important:</strong>
+  En aquest apartat s'han d'introduir les dades reals d'un article científic
+  que compari plàtans ecològics i convencionals.
+
+  No s'han d'utilitzar valors inventats ni dades d'altres aliments.
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Grup</th>
+<th>Mostra (n)</th>
+<th>Mitjana</th>
+<th>Desviació estàndard (SD)</th>
+<th>Variància</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ecològic (A)</td>
+<td>Pendent</td>
+<td>Pendent</td>
+<td>Pendent</td>
+<td>Pendent</td>
+</tr>
+<tr>
+<td>Convencional (B)</td>
+<td>Pendent</td>
+<td>Pendent</td>
+<td>Pendent</td>
+<td>Pendent</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2>5. Càlcul del test t de Welch</h2>
+
+<div class="box">
+  El test t de Welch permet comparar les mitjanes de dos grups independents
+  quan no podem assumir que les seves variàncies siguin iguals.
+</div>
+
+<div class="calc">
+<div class="calc-title">Fórmula de l'estadístic t</div>
+
+\[
+t=\frac{\bar{x}_A-\bar{x}_B}
+{\sqrt{\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}}}
+\]
+
+<p>On:</p>
+<ul>
+<li>\(\bar{x}\): mitjana de cada grup.</li>
+<li>\(s^2\): variància.</li>
+<li>\(n\): mida de la mostra.</li>
+</ul>
+</div>
+
+<div class="calc">
+<div class="calc-title">Graus de llibertat de Welch</div>
+
+\[
+df=
+\frac{
+\left(\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}\right)^2
+}{
+\frac{(s_A^2/n_A)^2}{n_A-1}
++
+\frac{(s_B^2/n_B)^2}{n_B-1}
+}
+\]
+
+<p>El resultat es calcularà quan s'introdueixin les dades reals.</p>
+</div>
+
+<h2>6. Comparació estadística</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Tipus de contrast</th>
+<th>Hipòtesi alternativa</th>
+<th>Interpretació</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bilateral</td>
+<td>\(H_1:\mu_A\neq\mu_B\)</td>
+<td>Busca qualsevol diferència entre els grups.</td>
+</tr>
+<tr>
+<td>Unilateral</td>
+<td>\(H_1:\mu_A>\mu_B\)</td>
+<td>Busca una diferència en una direcció concreta.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="box aviso">
+<strong>Important:</strong>
+El contrast unilateral només es pot utilitzar si la direcció de la hipòtesi
+s'ha establert abans d'analitzar els resultats.
+</div>
+
+<h2>7. Conclusions</h2>
+
+<div class="dues-cols">
+<div class="eco">
+<h3>🍃 Plàtan ecològic</h3>
+<p>
+Caldrà valorar els resultats obtinguts per determinar la seva composició
+nutricional i antioxidant.
+</p>
+</div>
+
+<div class="conv">
+<h3>🍌 Plàtan convencional</h3>
+<p>
+Caldrà comparar les dades del cultiu convencional amb les del cultiu ecològic.
+</p>
+</div>
+</div>
+
+<div class="box result">
+<strong>Conclusió final</strong>
+<p>
+La investigació permetrà determinar si existeixen diferències entre els
+plàtans ecològics i convencionals. Les conclusions definitives dependran
+de les dades científiques i dels resultats estadístics obtinguts.
+</p>
+</div>
+
+<h2>8. Referències bibliogràfiques</h2>
+
+<div class="box">
+<p>
+Les referències s'afegiran a partir dels articles científics consultats
+a Google Acadèmic, seguint el format APA 7.
+</p>
+<p>
+<strong>Font de cerca:</strong>
+<a href="https://scholar.google.com/" target="_blank" rel="noopener">
+Google Acadèmic
+</a>
+</p>
+<p>
+<strong>DOI:</strong> Pendent d'afegir l'article científic seleccionat.
+</p>
+</div>
+
+<footer>
+🍌 Projecte de recerca · Estudi del plàtan ecològic i convencional
+</footer>
 
 </body>
 </html>
