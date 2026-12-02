@@ -1,408 +1,301 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff8d6">
-<meta name="description" content="Estudi científic del plàtan ecològic i convencional">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investigació científica | Plàtan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
 
-<title>Estudi del plàtan ecològic i convencional</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fffdf5;
+      color: #29230d;
+    }
 
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['\\(','\\)']],
-    displayMath: [['\\[','\\]']]
-  },
-  svg: { fontCache: 'global' }
-};
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    nav {
+      background: #fff0a8;
+      padding: 16px 7%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-<style>
-:root {
-  --groc: #f9c80e;
-  --groc-fosc: #d99b00;
-  --groc-clar: #fff8d6;
-  --verd: #558b2f;
-  --verd-clar: #edf5e5;
-  --blanc: #ffffff;
-  --text: #28251c;
-  --gris: #f5f3ed;
-  --blau: #1565c0;
-  --vermell: #c62828;
-}
+    nav a {
+      color: inherit;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0 10px;
+    }
 
-* { box-sizing: border-box; }
+    .hero {
+      background: linear-gradient(120deg, #ffe16b, #fff4bd);
+      margin: 25px auto;
+      width: 96%;
+      padding: 55px 20px;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px #0002;
+    }
 
-body {
-  font-family: system-ui, sans-serif;
-  max-width: 1000px;
-  margin: 1.5rem auto;
-  padding: 0 1rem;
-  line-height: 1.7;
-  color: var(--text);
-  background: #fffdf5;
-}
+    .hero .emoji { font-size: 60px; }
 
-h1 {
-  color: #806000;
-  border-bottom: 4px solid var(--groc);
-  padding-bottom: .5rem;
-  font-size: 1.7rem;
-}
+    h1 { color: #795b00; font-weight: 900; }
 
-h2 {
-  color: #8a6800;
-  margin-top: 2rem;
-  font-size: 1.2rem;
-  border-left: 5px solid var(--groc);
-  padding-left: .7rem;
-}
+    .section {
+      max-width: 1050px;
+      margin: 50px auto;
+      padding: 0 22px;
+    }
 
-h3 { color: #6d5700; }
+    h2 { color: #b28b00; font-weight: 800; }
 
-.box {
-  background: white;
-  border-left: 5px solid var(--groc);
-  padding: 1rem 1.2rem;
-  margin: 1rem 0;
-  border-radius: 0 10px 10px 0;
-  box-shadow: 0 2px 8px #0000000c;
-}
+    .panel {
+      background: white;
+      border: 1px solid #f1df9b;
+      border-radius: 14px;
+      padding: 25px;
+      margin: 18px 0;
+      box-shadow: 0 5px 18px #0001;
+    }
 
-.nota {
-  background: var(--groc-clar);
-  border-left-color: var(--groc-fosc);
-}
+    .panel h3 { color: #9b7800; }
 
-.result {
-  background: var(--verd-clar);
-  border-left-color: var(--verd);
-}
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
 
-.info {
-  background: #e3f2fd;
-  border-left-color: var(--blau);
-}
+    th, td {
+      border: 1px solid #e6d58f;
+      padding: 12px;
+      text-align: center;
+    }
 
-.aviso {
-  background: #fff0ed;
-  border-left-color: var(--vermell);
-}
+    th { background: #ffe89a; }
 
-.hero {
-  text-align: center;
-  padding: 2rem 1rem;
-  background: linear-gradient(135deg,#fff1a8,#ffe16a,#fff8d6);
-  border-radius: 18px;
-  margin-bottom: 2rem;
-}
+    .back {
+      display: inline-block;
+      background: #d6a900;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 12px;
+    }
 
-.hero .banana {
-  font-size: 4rem;
-}
-
-.hero h1 {
-  border: none;
-  color: #725300;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  min-width: 540px;
-  background: white;
-}
-
-th, td {
-  border: 1px solid #e8dca8;
-  padding: .65rem;
-  text-align: center;
-}
-
-thead {
-  background: #e5b900;
-  color: #302500;
-}
-
-tbody tr:nth-child(even) {
-  background: #fff9e5;
-}
-
-.table-wrap {
-  overflow-x: auto;
-  margin: 1rem 0;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px #0000000c;
-}
-
-.calc {
-  background: white;
-  border: 1px solid #e8dca8;
-  border-radius: 10px;
-  padding: 1rem;
-  margin: 1rem 0;
-  overflow-x: auto;
-}
-
-.calc-title {
-  color: #8a6800;
-  font-weight: bold;
-  margin-bottom: .5rem;
-}
-
-.dues-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.dues-cols > div {
-  padding: 1rem;
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px #0000000c;
-}
-
-.eco { border-top: 5px solid var(--verd); }
-.conv { border-top: 5px solid var(--groc-fosc); }
-
-footer {
-  text-align: center;
-  padding: 2rem 0;
-  color: #777;
-  font-size: .9rem;
-}
-
-@media(max-width:650px) {
-  .dues-cols { grid-template-columns: 1fr; }
-  body { font-size: 15px; }
-  h1 { font-size: 1.35rem; }
-}
-</style>
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #fff0a8;
+      margin-top: 60px;
+    }
+  </style>
 </head>
 
 <body>
 
+<nav>
+  <strong>🍌 PROJECTE PLÀTAN</strong>
+  <div>
+    <a href="../index.html">Inici</a>
+    <a href="../IA/index.html">Investigació amb IA</a>
+  </div>
+</nav>
+
 <header class="hero">
-  <div class="banana">🍌</div>
-  <h1>Estudi del plàtan ecològic i convencional</h1>
-  <p>Comparació científica de la composició nutricional i dels compostos antioxidants</p>
-  <strong>Projecte de recerca · Google Acadèmic</strong>
+  <div class="emoji">📚🍌</div>
+  <h1>Investigació científica del plàtan</h1>
+  <p>Recerca d'informació científica sobre el plàtan ecològic i convencional.</p>
 </header>
 
-<h2>1. Introducció</h2>
+<section class="section">
+  <h2>1. Introducció</h2>
+  <div class="panel">
+    <p>
+      En aquesta part del projecte es busca informació en fonts científiques
+      per estudiar la composició nutricional del plàtan (Musa spp.) i
+      investigar les possibles diferències entre el cultiu ecològic
+      i el convencional.
+    </p>
+    <p>
+      Les dades científiques són importants perquè permeten contrastar
+      la informació obtinguda amb intel·ligència artificial.
+    </p>
+  </div>
+</section>
 
-<div class="box nota">
-  <strong>Context de la investigació.</strong>
-  Aquesta investigació estudia les possibles diferències entre el plàtan
-  ecològic i el convencional, centrant-se en la seva composició nutricional
-  i en els compostos bioactius.
-  <p>
-  L'objectiu és analitzar si el sistema de cultiu pot influir en la quantitat
-  de vitamines, minerals i antioxidants presents en el fruit.
-  </p>
-</div>
+<section class="section">
+  <h2>2. Objectius</h2>
+  <div class="panel">
+    <ul>
+      <li>Buscar articles científics sobre el plàtan.</li>
+      <li>Identificar els nutrients i compostos estudiats.</li>
+      <li>Comparar, quan hi hagi dades disponibles, els dos sistemes de cultiu.</li>
+      <li>Contrastar la informació científica amb la informació de la IA.</li>
+      <li>Evitar conclusions que no estiguin justificades per les dades.</li>
+    </ul>
+  </div>
+</section>
 
-<h2>2. Objectiu de l'estudi</h2>
+<section class="section">
+  <h2>3. Components nutricionals estudiats</h2>
 
-<div class="box">
-  <p>
-    Comparar la composició del plàtan ecològic i convencional mitjançant
-    informació científica publicada en articles acadèmics.
-  </p>
-  <ul>
-    <li>Estudiar les vitamines presents.</li>
-    <li>Comparar els minerals.</li>
-    <li>Analitzar els compostos antioxidants.</li>
-    <li>Comprovar si existeixen diferències estadísticament significatives.</li>
-  </ul>
-</div>
+  <div class="panel">
+    <h3>Vitamines</h3>
+    <p>Vitamina C i vitamina B6, entre altres vitamines presents en el plàtan.</p>
+  </div>
 
-<h2>3. Components nutricionals estudiats</h2>
+  <div class="panel">
+    <h3>Minerals</h3>
+    <p>Potassi, magnesi i altres minerals que poden aparèixer en les anàlisis nutricionals.</p>
+  </div>
 
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Component</th>
-<th>Funció principal</th>
-<th>Unitat habitual</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>Vitamina C</td><td>Funció antioxidant</td><td>mg/100 g</td></tr>
-<tr><td>Vitamina B6</td><td>Metabolisme energètic</td><td>mg/100 g</td></tr>
-<tr><td>Potassi</td><td>Funció muscular i nerviosa</td><td>mg/100 g</td></tr>
-<tr><td>Magnesi</td><td>Funció muscular</td><td>mg/100 g</td></tr>
-<tr><td>Polifenols</td><td>Compostos antioxidants</td><td>mg/100 g</td></tr>
-<tr><td>Carotenoides</td><td>Pigments antioxidants</td><td>mg/100 g</td></tr>
-</tbody>
-</table>
-</div>
+  <div class="panel">
+    <h3>Altres components</h3>
+    <p>Hidrats de carboni, fibra i compostos bioactius.</p>
+  </div>
+</section>
 
-<h2>4. Dades extretes de l'article científic</h2>
+<section class="section">
+  <h2>4. Metodologia</h2>
+  <div class="panel">
+    <p>
+      La investigació consisteix a consultar articles científics i
+      seleccionar aquells que aportin informació útil sobre la composició
+      del plàtan o sobre les diferències entre sistemes de cultiu.
+    </p>
+    <ol>
+      <li>Buscar estudis científics relacionats amb el plàtan.</li>
+      <li>Comprovar que els estudis parlin realment de plàtans.</li>
+      <li>Identificar el tipus de cultiu i les mostres analitzades.</li>
+      <li>Recollir les dades i les unitats de mesura.</li>
+      <li>Comparar els resultats només quan els estudis siguin comparables.</li>
+    </ol>
+  </div>
+</section>
 
-<div class="box info">
-  <strong>Important:</strong>
-  En aquest apartat s'han d'introduir les dades reals d'un article científic
-  que compari plàtans ecològics i convencionals.
+<section class="section">
+  <h2>5. Taula de resultats</h2>
+  <div class="panel">
+    <p>
+      Aquesta taula s'ha de completar amb les dades reals dels articles
+      científics seleccionats. No s'han d'introduir valors inventats.
+    </p>
 
-  No s'han d'utilitzar valors inventats ni dades d'altres aliments.
-</div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Plàtan ecològic</th>
+            <th>Plàtan convencional</th>
+            <th>Unitat</th>
+            <th>Font</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Vitamina C</td>
+            <td>Pendent de dades</td>
+            <td>Pendent de dades</td>
+            <td>Segons l'article</td>
+            <td>Pendent</td>
+          </tr>
+          <tr>
+            <td>Potassi</td>
+            <td>Pendent de dades</td>
+            <td>Pendent de dades</td>
+            <td>Segons l'article</td>
+            <td>Pendent</td>
+          </tr>
+          <tr>
+            <td>Magnesi</td>
+            <td>Pendent de dades</td>
+            <td>Pendent de dades</td>
+            <td>Segons l'article</td>
+            <td>Pendent</td>
+          </tr>
+          <tr>
+            <td>Fibra</td>
+            <td>Pendent de dades</td>
+            <td>Pendent de dades</td>
+            <td>Segons l'article</td>
+            <td>Pendent</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Grup</th>
-<th>Mostra (n)</th>
-<th>Mitjana</th>
-<th>Desviació estàndard (SD)</th>
-<th>Variància</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Ecològic (A)</td>
-<td>Pendent</td>
-<td>Pendent</td>
-<td>Pendent</td>
-<td>Pendent</td>
-</tr>
-<tr>
-<td>Convencional (B)</td>
-<td>Pendent</td>
-<td>Pendent</td>
-<td>Pendent</td>
-<td>Pendent</td>
-</tr>
-</tbody>
-</table>
-</div>
+<section class="section">
+  <h2>6. Anàlisi estadística</h2>
+  <div class="panel">
+    <p>
+      Si es disposa de dades numèriques suficients i comparables,
+      es pot estudiar si existeixen diferències entre les mitjanes
+      dels dos grups.
+    </p>
+    <h3>Prova t de Student</h3>
+    <p>
+      La prova t de Student permet comparar dues mitjanes. Abans
+      d'aplicar-la, cal comprovar que les dades i les condicions
+      de l'estudi siguin adequades.
+    </p>
+    <p><strong>Hipòtesi nul·la (H₀):</strong> no hi ha diferències entre les mitjanes.</p>
+    <p><strong>Hipòtesi alternativa (H₁):</strong> hi ha diferències entre les mitjanes.</p>
+    <p>
+      No es pot calcular ni interpretar un valor p sense disposar
+      de les dades reals de l'estudi.
+    </p>
+  </div>
+</section>
 
-<h2>5. Càlcul del test t de Welch</h2>
+<section class="section">
+  <h2>7. Conclusions</h2>
+  <div class="panel">
+    <p>
+      La conclusió final s'haurà de redactar després de revisar els
+      articles científics i analitzar les dades obtingudes.
+    </p>
+    <p>
+      Amb la informació disponible en aquesta plantilla encara no es
+      pot afirmar que un tipus de plàtan tingui més nutrients que l'altre.
+    </p>
+  </div>
+</section>
 
-<div class="box">
-  El test t de Welch permet comparar les mitjanes de dos grups independents
-  quan no podem assumir que les seves variàncies siguin iguals.
-</div>
+<section class="section">
+  <h2>8. Bibliografia científica</h2>
+  <div class="panel">
+    <p>
+      Aquí s'han d'afegir les referències completes dels articles
+      científics utilitzats, en format APA 7, incloent-hi el DOI
+      quan estigui disponible.
+    </p>
+    <p><strong>Google Acadèmic:</strong>
+      <a href="https://scholar.google.com/" target="_blank" rel="noopener">
+        Consultar articles científics
+      </a>
+    </p>
+  </div>
 
-<div class="calc">
-<div class="calc-title">Fórmula de l'estadístic t</div>
-
-\[
-t=\frac{\bar{x}_A-\bar{x}_B}
-{\sqrt{\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}}}
-\]
-
-<p>On:</p>
-<ul>
-<li>\(\bar{x}\): mitjana de cada grup.</li>
-<li>\(s^2\): variància.</li>
-<li>\(n\): mida de la mostra.</li>
-</ul>
-</div>
-
-<div class="calc">
-<div class="calc-title">Graus de llibertat de Welch</div>
-
-\[
-df=
-\frac{
-\left(\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}\right)^2
-}{
-\frac{(s_A^2/n_A)^2}{n_A-1}
-+
-\frac{(s_B^2/n_B)^2}{n_B-1}
-}
-\]
-
-<p>El resultat es calcularà quan s'introdueixin les dades reals.</p>
-</div>
-
-<h2>6. Comparació estadística</h2>
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Tipus de contrast</th>
-<th>Hipòtesi alternativa</th>
-<th>Interpretació</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Bilateral</td>
-<td>\(H_1:\mu_A\neq\mu_B\)</td>
-<td>Busca qualsevol diferència entre els grups.</td>
-</tr>
-<tr>
-<td>Unilateral</td>
-<td>\(H_1:\mu_A>\mu_B\)</td>
-<td>Busca una diferència en una direcció concreta.</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<div class="box aviso">
-<strong>Important:</strong>
-El contrast unilateral només es pot utilitzar si la direcció de la hipòtesi
-s'ha establert abans d'analitzar els resultats.
-</div>
-
-<h2>7. Conclusions</h2>
-
-<div class="dues-cols">
-<div class="eco">
-<h3>🍃 Plàtan ecològic</h3>
-<p>
-Caldrà valorar els resultats obtinguts per determinar la seva composició
-nutricional i antioxidant.
-</p>
-</div>
-
-<div class="conv">
-<h3>🍌 Plàtan convencional</h3>
-<p>
-Caldrà comparar les dades del cultiu convencional amb les del cultiu ecològic.
-</p>
-</div>
-</div>
-
-<div class="box result">
-<strong>Conclusió final</strong>
-<p>
-La investigació permetrà determinar si existeixen diferències entre els
-plàtans ecològics i convencionals. Les conclusions definitives dependran
-de les dades científiques i dels resultats estadístics obtinguts.
-</p>
-</div>
-
-<h2>8. Referències bibliogràfiques</h2>
-
-<div class="box">
-<p>
-Les referències s'afegiran a partir dels articles científics consultats
-a Google Acadèmic, seguint el format APA 7.
-</p>
-<p>
-<strong>Font de cerca:</strong>
-<a href="https://scholar.google.com/" target="_blank" rel="noopener">
-Google Acadèmic
-</a>
-</p>
-<p>
-<strong>DOI:</strong> Pendent d'afegir l'article científic seleccionat.
-</p>
-</div>
+  <a href="../index.html" class="back">
+    <i class="fa-solid fa-arrow-left"></i> Tornar a l'inici
+  </a>
+  <a href="../IA/index.html" class="back">Veure apartat IA →</a>
+</section>
 
 <footer>
-🍌 Projecte de recerca · Estudi del plàtan ecològic i convencional
+  Projecte del plàtan ecològic i convencional 🍌
 </footer>
 
 </body>
 </html>
+
