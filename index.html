@@ -358,3 +358,126 @@
 
     <ul>
       <li>Comparar les vitamines presents en el plàtan.</li>
+      <li>Estudiar minerals com el potassi i el magnesi.</li>
+      <li>Analitzar els compostos antioxidants.</li>
+      <li>Consultar articles científics.</li>
+      <li>Aplicar eines estadístiques per interpretar les dades.</li>
+    </ul>
+
+  </section>
+
+
+  <!-- METODOLOGIA -->
+
+  <section class="content-section" id="metodologia">
+
+    <h2 class="h3 mb-3">
+      <i class="fa-solid fa-flask me-2"></i>
+      Metodologia
+    </h2>
+
+    <p>
+      La investigació es basa en la consulta d'articles científics
+      i en la comparació de dades publicades sobre el plàtan.
+    </p>
+
+    <p>
+      Les dades es buscaran en fonts acadèmiques i s'organitzaran
+      en taules per facilitar-ne la interpretació.
+    </p>
+
+    <p>
+      Quan els articles proporcionin les dades necessàries,
+      es podran calcular mitjanes, desviacions estàndard i aplicar
+      proves estadístiques com el test t de Welch.
+    </p>
+
+    <p>
+      <a href="https://scholar.google.com/" target="_blank"
+        rel="noopener noreferrer">
+        <i class="fa-solid fa-graduation-cap me-1"></i>
+        Consultar Google Acadèmic
+      </a>
+    </p>
+
+  </section>
+
+
+  <!-- INVESTIGACIÓ COMPLETA -->
+
+  <section class="content-section" id="investigacio">
+
+    <h2 class="h3 mb-3">
+      🍌 La investigació completa
+    </h2>
+
+    <p>
+      En aquest apartat es pot consultar el desenvolupament complet
+      de l'estudi, les dades científiques, els càlculs estadístics
+      i les conclusions.
+    </p>
+
+    <a href="T/index.html" class="btn btn-primary btn-lg">
+      Veure l'estudi complet
+      <i class="fa-solid fa-arrow-up-right-from-square ms-2"></i>
+    </a>
+
+  </section>
+
+</main>
+
+
+<!-- PEU DE PÀGINA -->
+
+<footer class="border-top py-4 mt-4">
+
+  <div class="container text-center">
+
+    <p class="mb-1">
+      Web de Malak Nadouri 🍌
+    </p>
+
+    <p class="small mb-0">
+      Projecte de Digitalització · Institut Pompeu Fabra
+    </p>
+
+    <p class="small mb-0">
+      Estudi del plàtan ecològic i convencional
+    </p>
+
+  </div>
+
+</footer>
+
+
+<!-- BOOTSTRAP -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- MODE CLAR I FOSC -->
+
+<script>
+
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = themeToggle.querySelector('i');
+
+  themeToggle.addEventListener('click', () => {
+
+    const isDark =
+      document.body.getAttribute('data-bs-theme') === 'dark';
+
+    document.body.setAttribute(
+      'data-bs-theme',
+      isDark ? 'light' : 'dark'
+    );
+
+    themeIcon.classList.toggle('fa-moon', isDark);
+    themeIcon.classList.toggle('fa-sun', !isDark);
+
+  });
+
+</script>
+
+</body>
+</html>
