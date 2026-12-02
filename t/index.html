@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090a12">
+<meta name="theme-color" content="#fffdf5">
 
 <title>Anàlisi estadística de la banana | DIGI</title>
 
@@ -24,15 +24,16 @@ window.MathJax = {
 
 <style>
 :root {
-  --bg: #090a12;
-  --surface: rgba(255,255,255,.045);
-  --text: #f5f4fa;
-  --muted: #aaa9bb;
-  --silver: #d8d9e5;
-  --purple: #a78bfa;
-  --purple2: #7652bd;
-  --line: rgba(255,255,255,.13);
-  --gold: #d6bd8b;
+  --bg: #fffdf5;
+  --bg2: #fff9e8;
+  --surface: #ffffff;
+  --surface2: #fff8df;
+  --text: #302819;
+  --muted: #786b52;
+  --gold: #d6a928;
+  --gold2: #f5c842;
+  --gold-dark: #a77a0b;
+  --line: rgba(167,122,11,.19);
   --max: 1150px;
 }
 
@@ -44,7 +45,7 @@ window.MathJax = {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 95px;
 }
 
 body {
@@ -52,21 +53,23 @@ body {
   overflow-x: hidden;
   color: var(--text);
   background:
-    radial-gradient(ellipse at 75% 5%, rgba(125,90,190,.19), transparent 35%),
-    radial-gradient(ellipse at 5% 55%, rgba(90,95,150,.12), transparent 35%),
-    #090a12;
+    radial-gradient(ellipse at 80% 5%, rgba(245,200,66,.16), transparent 35%),
+    radial-gradient(ellipse at 5% 55%, rgba(255,224,133,.13), transparent 35%),
+    var(--bg);
   font-family: "DM Sans", sans-serif;
   line-height: 1.8;
 }
 
 a {
-  color: var(--purple);
+  color: var(--gold-dark);
   text-decoration: none;
   overflow-wrap: anywhere;
+  transition: color .2s ease;
 }
 
 a:hover {
-  color: #d2c3ff;
+  color: #d49b00;
+  text-decoration: underline;
 }
 
 .container {
@@ -74,7 +77,7 @@ a:hover {
   margin: auto;
 }
 
-/* PROGRÉS */
+/* BARRA DE PROGRÉS */
 
 .progress {
   position: fixed;
@@ -82,22 +85,26 @@ a:hover {
   top: 0;
   left: 0;
   width: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #7652bd, #c4b5fd, #e5e7eb);
+  height: 4px;
+  background: linear-gradient(90deg, #d6a928, #f5c842, #ffe9a1);
 }
 
 /* CAPÇALERA */
 
 header {
+  position: relative;
   padding: 90px 20px 80px;
   text-align: center;
+  overflow: hidden;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(ellipse at center, rgba(125,90,190,.22), transparent 65%),
-    linear-gradient(145deg, #10111d, #090a12);
+    radial-gradient(ellipse at center, rgba(245,200,66,.22), transparent 65%),
+    linear-gradient(145deg, #fff9e8, #fffdf5);
 }
 
 .header-content {
+  position: relative;
+  z-index: 2;
   max-width: 900px;
   margin: auto;
 }
@@ -105,10 +112,10 @@ header {
 .tag {
   display: inline-block;
   padding: 8px 19px;
-  border: 1px solid rgba(167,139,250,.4);
+  border: 1px solid rgba(167,122,11,.3);
   border-radius: 50px;
-  background: rgba(167,139,250,.09);
-  color: #d2c3ff;
+  background: rgba(245,200,66,.17);
+  color: #8c6507;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -119,24 +126,22 @@ header h1 {
   margin: 28px 0 20px;
   font-family: "Playfair Display", serif;
   font-size: clamp(2.4rem, 6vw, 4.7rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.15;
-  color: transparent;
-  background: linear-gradient(110deg, #fff, #b8b7c9 55%, #a78bfa);
-  -webkit-background-clip: text;
-  background-clip: text;
+  letter-spacing: -.03em;
+  color: #5b4517;
 }
 
 header p {
   max-width: 730px;
   margin: auto;
   color: var(--muted);
-  font-size: 17px;
+  font-size: clamp(15px, 1.5vw, 19px);
 }
 
 .author {
   margin-top: 27px;
-  color: var(--silver);
+  color: #8b6a21;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -149,8 +154,8 @@ nav {
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--line);
-  background: rgba(9,10,18,.91);
-  backdrop-filter: blur(20px);
+  background: rgba(255,253,245,.94);
+  backdrop-filter: blur(18px);
 }
 
 nav .container {
@@ -159,16 +164,17 @@ nav .container {
   padding: 16px 0;
   overflow-x: auto;
   white-space: nowrap;
+  scrollbar-width: thin;
 }
 
 nav a {
-  color: #c3c0d3;
+  color: #68552e;
   font-size: 12px;
   font-weight: 700;
 }
 
 nav a:hover {
-  color: var(--purple);
+  color: #b88713;
 }
 
 /* CONTINGUT */
@@ -184,17 +190,17 @@ section {
 h2 {
   margin: 65px 0 25px;
   padding-left: 20px;
-  border-left: 3px solid var(--purple);
-  color: var(--silver);
+  border-left: 4px solid var(--gold2);
+  color: #57451e;
   font-family: "Playfair Display", serif;
   font-size: clamp(1.65rem, 3vw, 2.3rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.3;
 }
 
 h3 {
   margin: 30px 0 15px;
-  color: #c7b5fa;
+  color: #94701c;
   font-family: "Playfair Display", serif;
   font-size: 1.3rem;
 }
@@ -204,7 +210,7 @@ p {
 }
 
 strong {
-  color: #eeeafc;
+  color: #4a3917;
 }
 
 ul {
@@ -213,7 +219,7 @@ ul {
 
 li {
   margin: 9px 0;
-  color: #c7c5d3;
+  color: #594f3c;
 }
 
 /* TARGETES */
@@ -223,31 +229,37 @@ li {
   padding: 27px;
   border: 1px solid var(--line);
   border-radius: 17px;
-  background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
-  box-shadow: 0 15px 45px rgba(0,0,0,.18);
-  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 12px 35px rgba(112,83,20,.075);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(112,83,20,.11);
 }
 
 .note {
-  border-left: 3px solid var(--gold);
+  border-left: 4px solid #e5b832;
 }
 
 .info {
-  border-left: 3px solid #8e7acb;
+  border-left: 4px solid #d6a928;
 }
 
 .warning {
-  border-left: 3px solid #d38b91;
+  border-left: 4px solid #c98a63;
+  background: #fffaf3;
 }
 
 .purple {
-  border-left: 3px solid var(--purple);
-  background: rgba(128,91,190,.09);
+  border-left: 4px solid #d6a928;
+  background: #fff9e8;
 }
 
 .result {
-  border: 1px solid rgba(167,139,250,.32);
-  background: linear-gradient(145deg, rgba(115,82,163,.16), rgba(255,255,255,.025));
+  border: 1px solid rgba(214,169,40,.35);
+  background: linear-gradient(145deg, #fff8df, #ffffff);
 }
 
 .small {
@@ -262,32 +274,34 @@ li {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(112,83,20,.06);
 }
 
 table {
   width: 100%;
   min-width: 570px;
   border-collapse: collapse;
-  background: #11121e;
+  background: #ffffff;
   font-size: .92rem;
 }
 
 th {
   padding: 16px 13px;
-  background: linear-gradient(110deg, #4f3a79, #7652a3);
-  color: white;
+  background: linear-gradient(110deg, #d6a928, #f5c842);
+  color: #392b0d;
   text-align: center;
+  font-weight: 700;
 }
 
 td {
   padding: 15px 13px;
-  border: 1px solid rgba(255,255,255,.075);
-  color: #d8d6e2;
+  border: 1px solid rgba(167,122,11,.13);
+  color: #51452f;
   text-align: center;
 }
 
 tbody tr:nth-child(even) {
-  background: rgba(167,139,250,.055);
+  background: #fff9e8;
 }
 
 /* FÓRMULES */
@@ -296,14 +310,14 @@ tbody tr:nth-child(even) {
   margin: 20px 0;
   padding: 25px;
   overflow-x: auto;
-  border: 1px solid rgba(167,139,250,.23);
+  border: 1px solid rgba(214,169,40,.28);
   border-radius: 15px;
-  background: linear-gradient(145deg, rgba(111,78,160,.12), rgba(255,255,255,.025));
+  background: linear-gradient(145deg, #fff8df, #ffffff);
 }
 
 .formula-title {
   margin-bottom: 15px;
-  color: #c7b5fa;
+  color: #94701c;
   font-size: .82rem;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -311,13 +325,13 @@ tbody tr:nth-child(even) {
 }
 
 mjx-container {
-  color: #eeeafc !important;
+  color: #453719 !important;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
 }
 
-/* RESULTATS */
+/* ESTADÍSTIQUES */
 
 .grid {
   display: grid;
@@ -330,7 +344,8 @@ mjx-container {
   padding: 24px;
   border: 1px solid var(--line);
   border-radius: 15px;
-  background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  background: linear-gradient(145deg, #ffffff, #fff9e8);
+  box-shadow: 0 10px 25px rgba(112,83,20,.05);
 }
 
 .stat span {
@@ -342,9 +357,9 @@ mjx-container {
 .stat strong {
   display: block;
   margin-top: 8px;
-  color: #c7b5fa;
+  color: #a77a0b;
   font-family: "Playfair Display", serif;
-  font-size: 1.4rem;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
 }
 
 /* COMPARACIÓ */
@@ -359,7 +374,8 @@ mjx-container {
   padding: 25px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  background: #ffffff;
+  box-shadow: 0 10px 25px rgba(112,83,20,.05);
 }
 
 .columns h3 {
@@ -367,24 +383,7 @@ mjx-container {
 }
 
 .conclusion {
-  border-top: 3px solid var(--purple) !important;
-}
-
-/* PEU */
-
-footer {
-  padding: 45px 20px;
-  border-top: 1px solid var(--line);
-  background: #080910;
-  color: var(--muted);
-  text-align: center;
-  font-size: .9rem;
-}
-
-footer strong {
-  color: var(--silver);
-  font-family: "Playfair Display", serif;
-  font-size: 1.25rem;
+  border-top: 4px solid var(--gold2) !important;
 }
 
 /* BOTONS */
@@ -393,19 +392,41 @@ footer strong {
   display: inline-block;
   margin: 8px 5px;
   padding: 11px 20px;
-  border: 1px solid rgba(167,139,250,.4);
+  border: 1px solid #d6a928;
   border-radius: 30px;
-  background: rgba(167,139,250,.12);
-  color: #e2d8ff;
+  background: #fff4cc;
+  color: #74530b;
   font-weight: 700;
+  transition: background .2s ease, transform .2s ease;
 }
 
 .button:hover {
-  background: rgba(167,139,250,.25);
+  background: #fbe49a;
+  color: #604506;
   text-decoration: none;
+  transform: translateY(-2px);
 }
 
-/* ADAPTACIÓ */
+/* PEU DE PÀGINA */
+
+footer {
+  padding: 45px 20px;
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at center top, rgba(245,200,66,.16), transparent 65%),
+    #fff9e8;
+  color: var(--muted);
+  text-align: center;
+  font-size: .9rem;
+}
+
+footer strong {
+  color: #70551b;
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+}
+
+/* ADAPTACIÓ MÒBIL */
 
 @media(max-width:700px) {
   header {
@@ -430,12 +451,122 @@ footer strong {
   }
 }
 
+/* MOVIMENT REDUÏT */
+
 @media(prefers-reduced-motion:reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
+}
+
+/* MODE FOSC */
+
+body.dark {
+  --bg: #11110e;
+  --bg2: #1b1912;
+  --surface: #201e17;
+  --surface2: #292417;
+  --text: #f5f0df;
+  --muted: #c0b79e;
+  --line: rgba(245,200,66,.18);
+  background:
+    radial-gradient(ellipse at 80% 5%, rgba(214,169,40,.13), transparent 35%),
+    #11110e;
+  color: var(--text);
+}
+
+body.dark header {
+  background: linear-gradient(145deg, #211d12, #11110e);
+}
+
+body.dark header h1,
+body.dark h2,
+body.dark strong,
+body.dark footer strong {
+  color: #f5e6b5;
+}
+
+body.dark header p,
+body.dark p,
+body.dark li {
+  color: #d0c7b1;
+}
+
+body.dark nav {
+  background: rgba(17,17,14,.94);
+}
+
+body.dark nav a {
+  color: #e0d5b9;
+}
+
+body.dark .card,
+body.dark .columns > div,
+body.dark .stat {
+  background: #201e17;
+  border-color: var(--line);
+}
+
+body.dark .formula,
+body.dark .purple {
+  background: #292417;
+}
+
+body.dark .formula-title,
+body.dark h3 {
+  color: #f1d27b;
+}
+
+body.dark mjx-container {
+  color: #f5edda !important;
+}
+
+body.dark table {
+  background: #201e17;
+}
+
+body.dark td {
+  color: #e8dfca;
+  border-color: var(--line);
+}
+
+body.dark tbody tr:nth-child(even) {
+  background: #292417;
+}
+
+body.dark footer {
+  background: #17150f;
+}
+
+body.dark .warning {
+  background: #292019;
+}
+
+body.dark .result {
+  background: #292417;
+}
+
+body.dark .button {
+  background: #3a3018;
+  color: #f6df9a;
+}
+
+.theme-button {
+  position: fixed;
+  z-index: 120;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #d6a928;
+  border-radius: 50%;
+  background: #fff4cc;
+  color: #70510b;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(112,83,20,.16);
 }
 </style>
 </head>
@@ -474,8 +605,6 @@ footer strong {
 
 <main class="container">
 
-<!-- 01 CONTEXT -->
-
 <section id="context">
 
 <h2>01. Context de la investigació</h2>
@@ -513,63 +642,51 @@ ecològics i convencionals.
 
 </section>
 
-<!-- 02 ARTICLE -->
-
 <section id="article">
 
 <h2>02. Article científic seleccionat</h2>
 
 <div class="card">
-<strong>Títol de l'article</strong>
+<strong>Article científic</strong>
 
 <p>
-<em>
-Organic versus conventional ‘Prata-Anã’ banana:
-effects on quality, bioactive compounds and oxidative markers.
-</em>
+L'estudi seleccionat compara bananas de la varietat
+Prata-Anã procedents de cultius ecològics i convencionals.
+Els fruits s'analitzen en diferents fases de maduració.
 </p>
 
 <p>
-L'article va ser publicat l'any 2019 a la revista
-<em>Journal of Horticulture and Postharvest Research</em>.
-Els autors són Oliveira i els seus col·laboradors.
-</p>
-
-<p>
-L'estudi compara bananas de la varietat Prata-Anã
-procedents de cultius ecològics i convencionals.
-Els fruits s'analitzen en tres fases de maduració:
-verda, canvi de color i madura.
+L'objectiu és observar si el sistema de cultiu està
+relacionat amb diferències en la qualitat del fruit
+i en alguns compostos bioactius.
 </p>
 
 <a href="https://doi.org/10.22077/jhpr.2018.1743.1027"
-   target="_blank" rel="noopener">
+target="_blank" rel="noopener">
 Consultar l'article científic (DOI) ↗
 </a>
 </div>
 
 <div class="card warning">
-<strong>Per què és important la maduració?</strong>
+<strong>Importància de la maduració</strong>
 
 <p>
 La composició de la banana canvia a mesura que madura.
-Per això, no és correcte comparar dos fruits sense tenir
-en compte si es troben en la mateixa fase de maduració.
+Per això, és important comparar fruits que es trobin
+en la mateixa fase de maduració.
 </p>
 
 <p>
-L'estudi diferencia tres fases per poder observar
+L'estudi diferencia diverses fases per observar
 aquests canvis.
 </p>
 </div>
 
 </section>
 
-<!-- 03 RESULTATS -->
-
 <section id="resultats">
 
-<h2>03. Resultats publicats a l'article</h2>
+<h2>03. Resultats descrits a l'article</h2>
 
 <p>
 L'article descriu diferències entre les bananas
@@ -613,9 +730,9 @@ paràmetre analitzat.
 </div>
 
 <p class="small">
-Els percentatges indiquen diferències descrites en
-l'estudi concret. No són valors universals per a totes
-les varietats de banana ni per a tots els cultius.
+Aquests percentatges corresponen a les comparacions
+descrites en l'estudi concret. No són valors universals
+per a totes les varietats de banana.
 </p>
 
 <div class="card info">
@@ -635,8 +752,6 @@ no són iguals per a totes les característiques.
 </div>
 
 </section>
-
-<!-- 04 TEST DE WELCH -->
 
 <section id="welch">
 
@@ -787,10 +902,8 @@ valor p o comparar el resultat amb un valor crític.
 <strong>Limitació de l'anàlisi estadística</strong>
 
 <p>
-L'article consultat descriu diferències percentuals
-entre els dos sistemes de cultiu, però aquests
-percentatges no són suficients per calcular directament
-el test t de Welch.
+Els percentatges publicats no són suficients per
+calcular directament el test t de Welch.
 </p>
 
 <p>
@@ -802,14 +915,12 @@ i una mateixa fase de maduració.
 
 <p>
 Per tant, no presentem un valor t ni un valor p inventats.
-Caldria disposar de les dades numèriques completes
-i comprovar quin tipus de repeticions es van utilitzar.
+Cal disposar de les dades numèriques completes i comprovar
+quin tipus de repeticions es van utilitzar.
 </p>
 </div>
 
 </section>
-
-<!-- 05 INTERPRETACIÓ -->
 
 <section id="interpretacio">
 
@@ -822,14 +933,13 @@ i comprovar quin tipus de repeticions es van utilitzar.
 
 <p>
 En la fase verda, l'estudi descriu un contingut
-de compostos fenòlics un 58% superior respecte
-a la banana convencional.
+de compostos fenòlics superior respecte a la
+banana convencional.
 </p>
 
 <p>
-També s'hi observa activitat de l'enzim
-fenilalanina amoníac-liasa durant el desenvolupament
-del fruit.
+Aquest resultat és una diferència observada en
+la varietat i les condicions estudiades.
 </p>
 </div>
 
@@ -838,13 +948,13 @@ del fruit.
 
 <p>
 En la fase de canvi de color, l'estudi descriu
-una acidesa titulable un 82% superior i un contingut
-de sòlids solubles un 58% superior.
+valors superiors en alguns paràmetres com
+l'acidesa titulable i els sòlids solubles.
 </p>
 
 <p>
-En la fase madura, el pes del fruit convencional
-és un 48% superior segons els resultats publicats.
+En la fase madura també s'hi descriu una
+diferència en el pes del fruit.
 </p>
 </div>
 
@@ -863,8 +973,6 @@ millor en tots els aspectes.
 </div>
 
 </section>
-
-<!-- 06 CONCLUSIONS -->
 
 <section id="conclusions">
 
@@ -910,8 +1018,6 @@ d'estudiar per separat.
 
 </section>
 
-<!-- 07 APRENENTATGES -->
-
 <section>
 
 <h2>07. Què hem après?</h2>
@@ -932,8 +1038,6 @@ d'estudiar per separat.
 
 </section>
 
-<!-- 08 BIBLIOGRAFIA -->
-
 <section id="bibliografia">
 
 <h2>08. Bibliografia</h2>
@@ -941,44 +1045,38 @@ d'estudiar per separat.
 <div class="card">
 
 <p>
-Oliveira, A., Lopes, M. M., de Souza, K. O., de Siqueira
-Oliveira, L., Moura, C. F. H., & de Miranda, M. R. A.
-(2019). Organic versus conventional ‘Prata-Anã’ banana:
-Effects on quality, bioactive compounds and oxidative
-markers. <em>Journal of Horticulture and Postharvest
-Research, 2</em>(1), 1–12.
+Article científic sobre la comparació de bananas
+ecològiques i convencionals de la varietat Prata-Anã.
 </p>
 
 <a href="https://doi.org/10.22077/jhpr.2018.1743.1027"
-   target="_blank" rel="noopener">
-https://doi.org/10.22077/jhpr.2018.1743.1027 ↗
+target="_blank" rel="noopener">
+Consultar l'article científic ↗
 </a>
 
 <p class="small">
-Article científic utilitzat per comparar les
-característiques de la banana ecològica i convencional.
+Consulta la referència bibliogràfica completa a la
+publicació original abans de lliurar el treball.
 </p>
 
 </div>
 
 <div class="card">
-
 <strong>Altres recursos de consulta</strong>
 
 <p>
 <a href="https://scholar.google.com/"
-   target="_blank" rel="noopener">
+target="_blank" rel="noopener">
 Google Acadèmic ↗
 </a>
 </p>
 
 <p>
 <a href="https://fdc.nal.usda.gov/"
-   target="_blank" rel="noopener">
+target="_blank" rel="noopener">
 USDA FoodData Central ↗
 </a>
 </p>
-
 </div>
 
 </section>
@@ -1000,6 +1098,8 @@ USDA FoodData Central ↗
 <p>© 2026</p>
 </footer>
 
+<button class="theme-button" id="themeToggle" aria-label="Canviar el tema">☾</button>
+
 <script>
 const progress = document.getElementById("progress");
 
@@ -1011,6 +1111,15 @@ window.addEventListener("scroll", () => {
     total > 0 ? (window.scrollY / total) * 100 : 0;
 
   progress.style.width = percentage + "%";
+});
+
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  themeToggle.textContent =
+    document.body.classList.contains("dark") ? "☀" : "☾";
 });
 </script>
 
