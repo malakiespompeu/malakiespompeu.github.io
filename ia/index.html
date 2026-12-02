@@ -2,516 +2,107 @@
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Investigació amb IA | Projecte Plàtan</title>
-
-  <meta name="description" content="Investigació amb intel·ligència artificial sobre el plàtan ecològic i convencional.">
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5c542">
+  <meta name="description" content="Anàlisi del plàtan ecològic i convencional amb intel·ligència artificial.">
+  <title>Anàlisi amb IA | Plàtan ecològic i convencional</title>
   <style>
-    :root {
-      --gold: #d6a900;
-      --gold-dark: #a98200;
-      --cream: #fffdf5;
-      --dark: #29230d;
-    }
-
-    * {
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--cream);
-      color: var(--dark);
-      transition: .3s;
-    }
-
-    body.dark {
-      background: #171717;
-      color: #f8f1d5;
-    }
-
-    nav {
-      background: #fff0a8;
-      padding: 17px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      box-shadow: 0 3px 15px #0000000d;
-    }
-
-    body.dark nav {
-      background: #302b19;
-    }
-
-    .logo {
-      font-size: 21px;
-      font-weight: 900;
-      color: #795b00;
-    }
-
-    body.dark .logo {
-      color: #ffdc61;
-    }
-
-    nav a {
-      color: inherit;
-      text-decoration: none;
-      font-weight: bold;
-      margin: 0 10px;
-    }
-
-    nav a:hover {
-      color: var(--gold-dark);
-    }
-
-    button {
-      border: 0;
-      border-radius: 9px;
-      padding: 10px 14px;
-      background: var(--gold);
-      color: white;
-      cursor: pointer;
-    }
-
-    .hero {
-      margin: 25px auto;
-      width: 94%;
-      min-height: 340px;
-      padding: 45px 20px;
-      border-radius: 22px;
-      background: linear-gradient(120deg, #ffe16b, #fff4bd);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      box-shadow: 0 12px 35px #00000012;
-    }
-
-    .hero-icon {
-      font-size: 65px;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 {
-      font-size: clamp(29px, 5vw, 45px);
-      font-weight: 900;
-      color: #795b00;
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      max-width: 850px;
-      font-size: 18px;
-      line-height: 1.7;
-      color: #554719;
-    }
-
-    .section {
-      max-width: 1150px;
-      margin: 65px auto;
-      padding: 0 24px;
-    }
-
-    .section h2 {
-      text-align: center;
-      font-weight: 900;
-      color: #b28b00;
-      margin-bottom: 30px;
-      font-size: clamp(25px, 4vw, 34px);
-    }
-
-    body.dark .section h2 {
-      color: #ffdc61;
-    }
-
-    .intro {
-      max-width: 900px;
-      margin: auto;
-      text-align: center;
-      font-size: 17px;
-      line-height: 1.9;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 23px;
-    }
-
-    .card-custom {
-      background: white;
-      padding: 28px;
-      border-radius: 16px;
-      border: 1px solid #f1df9b;
-      box-shadow: 0 6px 22px #0000000c;
-      transition: .3s;
-    }
-
-    .card-custom:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 25px #00000015;
-    }
-
-    body.dark .card-custom {
-      background: #282828;
-      border-color: #51451f;
-    }
-
-    .card-custom h3 {
-      color: #b28b00;
-      font-size: 21px;
-      font-weight: 800;
-      margin-bottom: 15px;
-    }
-
-    body.dark .card-custom h3 {
-      color: #ffdc61;
-    }
-
-    .card-custom p {
-      line-height: 1.8;
-      margin-bottom: 0;
-    }
-
-    .info-box {
-      background: #fff4bd;
-      border-left: 5px solid var(--gold);
-      border-radius: 12px;
-      padding: 25px;
-      line-height: 1.8;
-    }
-
-    body.dark .info-box {
-      background: #302b19;
-    }
-
-    .main-btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 14px 23px;
-      background: var(--gold);
-      color: white;
-      text-decoration: none;
-      border-radius: 9px;
-      font-weight: bold;
-      transition: .3s;
-    }
-
-    .main-btn:hover {
-      background: var(--gold-dark);
-      color: white;
-      transform: translateY(-3px);
-    }
-
-    .center {
-      text-align: center;
-    }
-
-    footer {
-      text-align: center;
-      padding: 35px 20px;
-      background: #fff0a8;
-      margin-top: 75px;
-      line-height: 1.8;
-    }
-
-    body.dark footer {
-      background: #302b19;
-    }
-
-    @media (max-width: 650px) {
-      nav {
-        justify-content: center;
-        text-align: center;
-      }
-
-      nav div {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      nav a {
-        margin: 5px;
-      }
-
-      .hero {
-        padding: 35px 18px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-    }
+    :root{--gold:#f5c542;--gold2:#fff0b3;--ink:#252319;--paper:#fffdf6;--muted:#6d6859;--card:#fff;--line:#eadfbf}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
+    body.dark{--paper:#171711;--ink:#f7f1df;--muted:#c3bda9;--card:#242319;--line:#48412c}
+    .wrap{width:min(1050px,92%);margin:auto}header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+    nav{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{text-decoration:none;font-weight:900}.brand span{color:#b48600}
+    .links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.links a{font-weight:700;text-decoration:none}.links a:hover{color:#a47700}
+    button{border:0;border-radius:999px;background:var(--gold);color:#241e0d;padding:10px 16px;font-weight:800;cursor:pointer}
+    .hero{padding:65px 0;background:linear-gradient(130deg,#fff1b8,#f5c542);color:#29210b}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.8rem;font-weight:800}
+    h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.1;margin:12px 0}.hero p{max-width:740px;font-size:1.1rem}
+    main{padding:45px 0}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:25px;margin:20px 0;box-shadow:0 10px 28px #5c481010}
+    h2{font-size:1.65rem;margin:0 0 12px}h3{margin-bottom:5px}.muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.mini{background:var(--gold2);color:#302608;border-radius:16px;padding:18px}
+    .mini strong{display:block;font-size:1.1rem}.tag{display:inline-block;background:var(--gold2);color:#493700;border-radius:30px;padding:5px 12px;font-size:.85rem;font-weight:800}
+    .notice{border-left:5px solid var(--gold);padding:15px 18px;background:var(--card);border-radius:8px}
+    a{color:inherit} .back{display:inline-block;margin:12px 0;font-weight:800;text-decoration:none;color:#a47700}
+    footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem}
+    @media(max-width:600px){nav{padding:14px 0}.links{gap:12px}}
   </style>
 </head>
-
 <body>
-
-  <!-- NAVEGACIÓ -->
-  <nav aria-label="Navegació principal">
-
-    <div class="logo">
-      🍌 PROJECTE PLÀTAN
-    </div>
-
-    <div>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="../index.html">🍌 <span>PLÀTAN</span> · PROJECTE</a>
+    <div class="links">
       <a href="../index.html">Inici</a>
       <a href="./index.html">IA</a>
-      <a href="../T/index.html">Investigació científica</a>
-
-      <button id="themeToggle" type="button" aria-label="Canviar el tema">
-        <i class="fa-solid fa-moon"></i>
-      </button>
+      <a href="../t/index.html">Recerca científica</a>
+      <button id="theme" type="button">◐ Tema</button>
     </div>
-
   </nav>
-
-  <main>
-
-    <!-- PORTADA -->
-    <header class="hero">
-
-      <div class="hero-icon">🤖</div>
-
-      <h1>Investigació amb intel·ligència artificial</h1>
-
-      <p>
-        Estudi de la composició nutricional del plàtan i comparació
-        entre el sistema de cultiu ecològic i el convencional
-        mitjançant eines d'intel·ligència artificial.
-      </p>
-
-      <a href="#objectiu" class="main-btn">
-        Descobrir la investigació
-        <i class="fa-solid fa-arrow-down"></i>
-      </a>
-
-    </header>
-
-    <!-- OBJECTIU -->
-    <section class="section" id="objectiu">
-
-      <h2>Objectiu de la investigació</h2>
-
-      <p class="intro">
-        L'objectiu d'aquesta part del projecte és utilitzar la
-        intel·ligència artificial com a eina de consulta per obtenir
-        informació sobre el plàtan ecològic i convencional.
-        Es pretén identificar els seus components nutricionals,
-        comprendre les diferències entre els sistemes de cultiu
-        i organitzar la informació per facilitar-ne la comparació.
-      </p>
-
-    </section>
-
-    <!-- ASPECTES ESTUDIATS -->
-    <section class="section">
-
-      <h2>Aspectes estudiats</h2>
-
-      <div class="cards">
-
-        <article class="card-custom">
-
-          <h3>
-            <i class="fa-solid fa-leaf"></i>
-            Producció ecològica
-          </h3>
-
-          <p>
-            Estudi de les característiques del cultiu ecològic,
-            les seves pràctiques agrícoles i els criteris
-            de producció.
-          </p>
-
-        </article>
-
-        <article class="card-custom">
-
-          <h3>
-            <i class="fa-solid fa-tractor"></i>
-            Producció convencional
-          </h3>
-
-          <p>
-            Anàlisi de les característiques del cultiu convencional
-            i dels mètodes utilitzats en la producció agrícola.
-          </p>
-
-        </article>
-
-        <article class="card-custom">
-
-          <h3>
-            <i class="fa-solid fa-apple-whole"></i>
-            Composició nutricional
-          </h3>
-
-          <p>
-            Consulta dels nutrients i components presents en el
-            plàtan, com les vitamines, els minerals i els compostos
-            antioxidants.
-          </p>
-
-        </article>
-
-        <article class="card-custom">
-
-          <h3>
-            <i class="fa-solid fa-chart-column"></i>
-            Comparació
-          </h3>
-
-          <p>
-            Organització de la informació disponible per estudiar
-            les possibles diferències entre els dos sistemes
-            de producció.
-          </p>
-
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- METODOLOGIA -->
-    <section class="section">
-
-      <h2>Metodologia de treball</h2>
-
-      <div class="cards">
-
-        <article class="card-custom">
-          <h3>01. Consulta</h3>
-          <p>
-            Es formulen preguntes a una eina d'intel·ligència
-            artificial sobre el plàtan i els seus sistemes de cultiu.
-          </p>
-        </article>
-
-        <article class="card-custom">
-          <h3>02. Recollida</h3>
-          <p>
-            S'organitza la informació obtinguda i s'identifiquen
-            els aspectes nutricionals i agrícoles més importants.
-          </p>
-        </article>
-
-        <article class="card-custom">
-          <h3>03. Contrast</h3>
-          <p>
-            La informació generada per la IA s'ha de contrastar
-            amb fonts científiques i acadèmiques per comprovar-ne
-            la fiabilitat.
-          </p>
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- IMPORTÀNCIA DE LA IA -->
-    <section class="section">
-
-      <h2>La importància de contrastar la informació</h2>
-
-      <div class="info-box">
-
-        <h3>
-          <i class="fa-solid fa-circle-info"></i>
-          Fiabilitat de la informació
-        </h3>
-
-        <p>
-          La intel·ligència artificial és una eina útil per buscar,
-          resumir i organitzar informació. Tanmateix, pot generar
-          dades incorrectes o presentar informació sense prou
-          evidència científica.
-        </p>
-
-        <p class="mb-0">
-          Per aquest motiu, les dades obtingudes amb IA no s'han
-          de considerar resultats científics verificats. És
-          necessari comparar-les amb estudis publicats i fonts
-          acadèmiques fiables.
-        </p>
-
-      </div>
-
-    </section>
-
-    <!-- ACCÉS A L'ALTRA PART -->
-    <section class="section center">
-
-      <h2>Continua amb la investigació científica</h2>
-
-      <p class="intro">
-        Consulta la segona part del projecte, dedicada a la
-        investigació científica i a les fonts acadèmiques
-        utilitzades per estudiar el plàtan.
-      </p>
-
-      <a href="../T/index.html" class="main-btn">
-        Veure investigació científica
-        <i class="fa-solid fa-arrow-right"></i>
-      </a>
-
-      <br>
-
-      <a href="../index.html" class="main-btn">
-        <i class="fa-solid fa-house"></i>
-        Tornar a l'inici
-      </a>
-
-    </section>
-
-  </main>
-
-  <!-- PEU DE PÀGINA -->
-  <footer>
-
-    <strong>
-      Projecte científic: plàtan ecològic i convencional 🍌
-    </strong>
-
-    <p class="mb-0 mt-2">
-      Investigació amb intel·ligència artificial · DIGI
-    </p>
-
-  </footer>
-
-  <!-- MODE FOSC -->
-  <script>
-    const themeToggle = document.getElementById("themeToggle");
-
-    themeToggle.addEventListener("click", function() {
-
-      const isDark = document.body.classList.toggle("dark");
-
-      themeToggle.innerHTML = isDark
-        ? '<i class="fa-solid fa-sun"></i>'
-        : '<i class="fa-solid fa-moon"></i>';
-
-      themeToggle.setAttribute("aria-pressed", isDark);
-
-    });
-  </script>
-
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Apartat 01 · Intel·ligència artificial</div>
+    <h1>Què ens aporta la IA?</h1>
+    <p>En aquest apartat s'organitza la informació obtinguda mitjançant una eina d'intel·ligència artificial sobre el plàtan ecològic i el convencional. Aquesta informació s'ha de contrastar amb fonts científiques.</p>
+    <span class="tag">Anàlisi i contrast d'informació</span>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="panel">
+    <h2>Objectiu</h2>
+    <p>L'objectiu és utilitzar la intel·ligència artificial com a eina de suport per identificar possibles diferències entre el plàtan ecològic i el convencional, especialment pel que fa a la composició nutricional i als compostos bioactius.</p>
+    <p class="muted">La IA ajuda a orientar la recerca, però no substitueix els articles científics ni les dades experimentals.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Aspectes que s'investiguen</h2>
+    <div class="grid">
+      <div class="mini"><strong>Vitamines</strong>Vitamina C i vitamines del grup B, quan les fonts aportin dades comparables.</div>
+      <div class="mini"><strong>Minerals</strong>Potassi, magnesi i altres minerals analitzats en els estudis.</div>
+      <div class="mini"><strong>Fibra i sucres</strong>Components nutricionals que poden variar segons la varietat i la maduració.</div>
+      <div class="mini"><strong>Compostos bioactius</strong>Polifenols i altres substàncies estudiades per la seva activitat antioxidant.</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Com s'ha d'utilitzar la informació de la IA?</h2>
+    <ol>
+      <li>Formular preguntes clares sobre els mateixos components per als dos tipus de plàtan.</li>
+      <li>Guardar les respostes i indicar quina eina s'ha utilitzat i quan s'ha consultat.</li>
+      <li>Comprovar les afirmacions amb articles científics i fonts fiables.</li>
+      <li>Descartar o marcar les afirmacions que no es puguin verificar.</li>
+      <li>Comparar només dades que utilitzin unitats, mostres i mètodes compatibles.</li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>Resultats obtinguts amb IA</h2>
+    <p>Afegeix aquí les respostes reals que hagis obtingut. Perquè l'apartat sigui rigorós, no presentis com a resultat una dada que no aparegui a la resposta original o que no s'hagi pogut comprovar.</p>
+    <div class="notice"><strong>Espai per completar:</strong> enganxa aquí un resum de les respostes de la IA, les preguntes que li has fet i la data de consulta.</div>
+  </section>
+
+  <section class="panel">
+    <h2>Limitacions de la intel·ligència artificial</h2>
+    <ul>
+      <li>Pot donar informació incompleta o incorrecta.</li>
+      <li>Pot barrejar resultats de varietats o condicions de cultiu diferents.</li>
+      <li>No sempre identifica clarament l'origen de les dades.</li>
+      <li>Una resposta de la IA no és una prova científica per si mateixa.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Conclusió de l'apartat</h2>
+    <p>La intel·ligència artificial és útil per començar una investigació, ordenar idees i proposar aspectes que cal estudiar. Tot i això, les conclusions del projecte s'han de basar en dades verificables i en fonts científiques.</p>
+    <a class="back" href="../t/index.html">Continuar cap a la recerca científica →</a>
+  </section>
+  <a class="back" href="../index.html">← Tornar a l'inici</a>
+</main>
+
+<footer><div class="wrap">Projecte de recerca · Plàtan ecològic i convencional</div></footer>
+<script>
+  document.getElementById('theme').addEventListener('click',()=>document.body.classList.toggle('dark'));
+</script>
 </body>
 </html>
