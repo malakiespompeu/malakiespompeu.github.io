@@ -4,96 +4,133 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5c542">
-  <meta name="description" content="Projecte de recerca: comparació del plàtan ecològic i convencional.">
-  <title>Plàtan ecològic i convencional | Inici</title>
+  <meta name="description" content="Recerca científica sobre el plàtan ecològic i convencional.">
+  <title>Recerca científica | Plàtan ecològic i convencional</title>
   <style>
-    :root{--gold:#f5c542;--gold2:#ffe69a;--ink:#252319;--paper:#fffdf6;--muted:#6d6859;--card:#fff;--line:#eadfbf}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+    :root{--gold:#f5c542;--gold2:#fff0b3;--ink:#252319;--paper:#fffdf6;--muted:#6d6859;--card:#fff;--line:#eadfbf}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
     body.dark{--paper:#171711;--ink:#f7f1df;--muted:#c3bda9;--card:#242319;--line:#48412c}
-    a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
-    nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    .brand{font-weight:900;text-decoration:none;font-size:1.15rem}.brand span{color:#b48600}
-    .links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.links a{text-decoration:none;font-weight:700}.links a:hover{color:#b48600}
+    .wrap{width:min(1100px,92%);margin:auto}header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+    nav{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{text-decoration:none;font-weight:900}.brand span{color:#b48600}
+    .links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.links a{font-weight:700;text-decoration:none}.links a:hover{color:#a47700}
     button{border:0;border-radius:999px;background:var(--gold);color:#241e0d;padding:10px 16px;font-weight:800;cursor:pointer}
-    .hero{padding:90px 0 75px;background:linear-gradient(130deg,#fff1b8,#f5c542 58%,#e6a900);color:#29210b}
-    .eyebrow{font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
-    h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.04;max-width:850px;margin:16px 0}
-    .hero p{font-size:1.15rem;max-width:690px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;text-decoration:none;padding:13px 20px;border-radius:999px;font-weight:800;background:#27220f;color:white}.btn.alt{background:transparent;color:#27220f;border:2px solid #27220f}
-    section{padding:65px 0}.section-title{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:0 0 12px}.lead{color:var(--muted);max-width:760px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:28px}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 10px 28px #5c481015}
-    .number{width:42px;height:42px;border-radius:14px;background:var(--gold2);display:grid;place-items:center;font-weight:900;color:#4b3900}
-    .card h3{margin:14px 0 7px}.card p{color:var(--muted)}.card a{font-weight:800;text-decoration:none;color:#a47700}
-    .band{background:var(--gold2);color:#302608;border-radius:24px;padding:30px}
-    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.9rem}
-    @media(max-width:600px){nav{padding:14px 0}.links{gap:12px}.hero{padding:65px 0}.links a{font-size:.92rem}}
+    .hero{padding:65px 0;background:linear-gradient(130deg,#fff1b8,#f5c542);color:#29210b}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.8rem;font-weight:800}
+    h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.1;margin:12px 0}.hero p{max-width:760px;font-size:1.1rem}
+    main{padding:42px 0}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:25px;margin:20px 0;box-shadow:0 10px 28px #5c481010}
+    h2{font-size:1.65rem;margin:0 0 12px}h3{margin:20px 0 7px}.muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.mini{background:var(--gold2);color:#302608;border-radius:16px;padding:18px}
+    .mini strong{display:block;font-size:1.1rem}.notice{border-left:5px solid var(--gold);padding:15px 18px;background:var(--card);border-radius:8px}
+    table{width:100%;border-collapse:collapse;margin:18px 0;min-width:650px}th,td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}th{background:var(--gold2);color:#302608}
+    .table-scroll{overflow-x:auto;border-radius:12px}.tag{display:inline-block;background:var(--gold2);color:#493700;border-radius:30px;padding:5px 12px;font-size:.85rem;font-weight:800}
+    .back{display:inline-block;margin:12px 0;font-weight:800;text-decoration:none;color:#a47700}
+    footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem}
+    @media(max-width:600px){nav{padding:14px 0}.links{gap:12px}.panel{padding:19px}}
   </style>
 </head>
 <body>
 <header>
   <nav class="wrap">
-    <a class="brand" href="./index.html">🍌 <span>PLÀTAN</span> · PROJECTE</a>
+    <a class="brand" href="../index.html">🍌 <span>PLÀTAN</span> · PROJECTE</a>
     <div class="links">
-      <a href="./index.html">Inici</a>
-      <a href="./ia/index.html">Intel·ligència artificial</a>
-      <a href="./t/index.html">Recerca científica</a>
-      <button id="theme" type="button" aria-label="Canvia el tema">◐ Tema</button>
+      <a href="../index.html">Inici</a>
+      <a href="../ia/index.html">Intel·ligència artificial</a>
+      <a href="./index.html">Recerca científica</a>
+      <button id="theme" type="button">◐ Tema</button>
     </div>
   </nav>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Projecte de recerca · Ciència i alimentació</div>
-      <h1>Plàtan ecològic i convencional</h1>
-      <p>Una comparació per conèixer les diferències entre dues formes de producció i estudiar què ens diu la informació científica sobre la seva composició.</p>
-      <div class="actions">
-        <a class="btn" href="./t/index.html">Descobreix la recerca →</a>
-        <a class="btn alt" href="./ia/index.html">Consulta l'anàlisi amb IA</a>
-      </div>
-    </div>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Apartat 02 · Investigació</div>
+    <h1>La recerca científica</h1>
+    <p>Estudiem què indiquen les publicacions científiques sobre la composició del plàtan ecològic i convencional, i com es poden comparar els resultats de manera rigorosa.</p>
+    <span class="tag">Fonts · Dades · Comparació</span>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="panel">
+    <h2>1. Objectiu de la recerca</h2>
+    <p>Comparar la informació científica disponible sobre el plàtan ecològic i el convencional, centrant-nos en els components nutricionals i els compostos bioactius que hagin estat analitzats en estudis fiables.</p>
+    <p class="muted">Perquè la comparació sigui vàlida, cal tenir en compte la varietat del plàtan, el grau de maduració, l'origen, les condicions de conservació i el mètode d'anàlisi.</p>
   </section>
 
-  <section class="wrap">
-    <h2 class="section-title">Un mateix aliment, dues formes de producció</h2>
-    <p class="lead">L'objectiu del projecte és comparar el plàtan ecològic i el convencional de manera ordenada, distingint la informació obtinguda amb intel·ligència artificial de la que prové d'articles i estudis científics.</p>
+  <section class="panel">
+    <h2>2. Metodologia</h2>
+    <ol>
+      <li>Buscar articles científics relacionats amb el plàtan i els sistemes de producció ecològic i convencional.</li>
+      <li>Seleccionar estudis que indiquin clarament quines mostres s'han analitzat i quin mètode s'ha utilitzat.</li>
+      <li>Extreure les dades dels components que siguin rellevants per a l'objectiu del treball.</li>
+      <li>Registrar les unitats, la mida de la mostra i la informació estadística disponible.</li>
+      <li>Comparar els resultats només quan les condicions dels estudis permetin fer-ho.</li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>3. Components estudiats</h2>
     <div class="grid">
-      <article class="card">
-        <div class="number">01</div>
-        <h3>Intel·ligència artificial</h3>
-        <p>Recollim i organitzem la informació generada amb IA, i indiquem com s'han formulat les preguntes i quines limitacions té aquesta eina.</p>
-        <a href="./ia/index.html">Entrar a l'apartat IA →</a>
-      </article>
-      <article class="card">
-        <div class="number">02</div>
-        <h3>Recerca científica</h3>
-        <p>Presentem la metodologia, les fonts científiques, les dades obtingudes i la comparació entre els dos tipus de plàtan.</p>
-        <a href="./t/index.html">Entrar a la recerca →</a>
-      </article>
-      <article class="card">
-        <div class="number">03</div>
-        <h3>Comparació crítica</h3>
-        <p>Contrastem les dues vies d'informació i valorem què coincideix, què és diferent i què no es pot concloure amb les dades disponibles.</p>
-        <a href="./t/index.html#comparacio">Veure la comparació →</a>
-      </article>
+      <div class="mini"><strong>Vitamines</strong>Vitamina C i vitamines del grup B, si els articles en presenten dades.</div>
+      <div class="mini"><strong>Minerals</strong>Potassi, magnesi i altres minerals mesurats.</div>
+      <div class="mini"><strong>Fibra i sucres</strong>Components relacionats amb la composició nutricional.</div>
+      <div class="mini"><strong>Polifenols</strong>Compostos bioactius estudiats en relació amb l'activitat antioxidant.</div>
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="band">
-      <h2>La pregunta principal</h2>
-      <p>Hi ha diferències en la composició nutricional del plàtan ecològic i del convencional? Per respondre-la, cal comparar dades equivalents, tenir en compte la varietat, la maduració i les condicions d'anàlisi, i basar les conclusions en evidències.</p>
+  <section class="panel" id="comparacio">
+    <h2>4. Taula comparativa de resultats</h2>
+    <p>Completa la taula amb les dades extretes dels articles científics. Mantén les unitats originals i indica la referència de cada dada.</p>
+    <div class="notice"><strong>Important:</strong> no s'han d'omplir les caselles amb estimacions. Si un article no aporta una dada, escriu «No disponible».</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Plàtan ecològic</th><th>Plàtan convencional</th><th>Unitat</th><th>Font</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Vitamina C</td><td>Per completar</td><td>Per completar</td><td>Segons l'article</td><td>Referència</td></tr>
+          <tr><td>Vitamina B</td><td>Per completar</td><td>Per completar</td><td>Segons l'article</td><td>Referència</td></tr>
+          <tr><td>Potassi</td><td>Per completar</td><td>Per completar</td><td>Segons l'article</td><td>Referència</td></tr>
+          <tr><td>Magnesi</td><td>Per completar</td><td>Per completar</td><td>Segons l'article</td><td>Referència</td></tr>
+          <tr><td>Fibra</td><td>Per completar</td><td>Per completar</td><td>Segons l'article</td><td>Referència</td></tr>
+          <tr><td>Polifenols</td><td>Per completar</td><td>Per completar</td><td>Segons l'article</td><td>Referència</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
+
+  <section class="panel">
+    <h2>5. Anàlisi estadística</h2>
+    <p>Si les dades disponibles ho permeten, es pot utilitzar una prova t de Student per estudiar si la diferència entre dues mitjanes és estadísticament significativa.</p>
+    <ul>
+      <li><strong>Mitjana:</strong> valor mitjà de les observacions.</li>
+      <li><strong>Desviació estàndard (SD):</strong> indica com de disperses són les dades.</li>
+      <li><strong>Mida de la mostra (N):</strong> nombre d'observacions analitzades.</li>
+      <li><strong>Valor p:</strong> ajuda a valorar si la diferència observada és compatible amb la hipòtesi nul·la, segons el nivell de significació establert.</li>
+    </ul>
+    <div class="notice">No es pot calcular ni interpretar una prova t correctament sense les dades adequades i sense comprovar que les condicions de la prova es compleixen. No inventis valors de p.</div>
+  </section>
+
+  <section class="panel">
+    <h2>6. Conclusions</h2>
+    <p>Escriu aquí les conclusions que es puguin justificar amb les dades de la taula i els articles consultats. Indica si els estudis coincideixen, si hi ha resultats diferents i quines limitacions poden afectar la comparació.</p>
+    <p class="muted">Una conclusió correcta també pot ser que les dades disponibles no permeten afirmar que un tipus de plàtan tingui més nutrients que l'altre.</p>
+  </section>
+
+  <section class="panel">
+    <h2>7. Bibliografia</h2>
+    <p>Afegeix aquí totes les publicacions realment consultades, amb les dades necessàries per identificar-les. Utilitza el format APA 7 i inclou el DOI o l'enllaç quan estigui disponible.</p>
+    <div class="notice"><strong>Plantilla APA 7:</strong><br>Cognom, A. A., &amp; Cognom, B. B. (Any). Títol de l'article. <em>Nom de la revista, volum</em>(número), pàgines. DOI</div>
+    <p><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Obrir Google Acadèmic per cercar articles científics ↗</a></p>
+  </section>
+
+  <a class="back" href="../ia/index.html">← Tornar a l'apartat d'IA</a><br>
+  <a class="back" href="../index.html">← Tornar a l'inici</a>
 </main>
 
 <footer><div class="wrap">Projecte de recerca · Plàtan ecològic i convencional</div></footer>
 <script>
-  const themeButton=document.getElementById('theme');
-  themeButton.addEventListener('click',()=>document.body.classList.toggle('dark'));
+  document.getElementById('theme').addEventListener('click',()=>document.body.classList.toggle('dark'));
 </script>
 </body>
 </html>
+
