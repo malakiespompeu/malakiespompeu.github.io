@@ -10,46 +10,49 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
 
   <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --yellow-dark: #b8860b;
+      --text: #403719;
+    }
+
     body {
-      transition: background-color 0.3s, color 0.3s;
+      background-color: var(--yellow-light);
+      color: var(--text);
+      transition: background-color .3s, color .3s;
     }
 
     .navbar {
-      background-color: var(--bs-body-bg);
+      background-color: var(--yellow) !important;
     }
 
-    body[data-bs-theme="dark"] .dropdown-menu {
-      background-color: #2c2c2c;
-      border-color: #444;
+    .navbar-brand,
+    .navbar .nav-link {
+      color: #403000 !important;
     }
 
-    body[data-bs-theme="dark"] .dropdown-item {
-      color: #f8f9fa;
+    .navbar-toggler {
+      border-color: #806000;
     }
 
-    body[data-bs-theme="dark"] .dropdown-item:hover,
-    body[data-bs-theme="dark"] .dropdown-item:focus {
-      background-color: #3c3c3c;
-      color: #ffffff;
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(64,48,0,0.9)' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    .dropdown-menu {
+      background-color: #fff8dc;
+    }
+
+    .dropdown-item:hover {
+      background-color: #f8e6a0;
     }
 
     #themeToggle {
       border: none;
       background: transparent;
       font-size: 1.3rem;
-      color: inherit;
-    }
-
-    .navbar-toggler {
-      border: none;
-    }
-
-    .navbar-toggler-icon {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-    }
-
-    body[data-bs-theme="dark"] .navbar-toggler-icon {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      color: #403000;
     }
 
     .logo {
@@ -59,7 +62,62 @@
     }
 
     .content-section {
+      background: #fffdf3;
+      padding: 25px;
+      border-radius: 15px;
       margin-bottom: 2rem;
+      box-shadow: 0 4px 15px rgba(120, 90, 0, .08);
+    }
+
+    h1, h2 {
+      color: #8a6500;
+    }
+
+    .btn-primary {
+      background-color: #d6a800;
+      border-color: #d6a800;
+      color: #fff !important;
+    }
+
+    .btn-primary:hover {
+      background-color: #a98200;
+      border-color: #a98200;
+    }
+
+    footer {
+      background-color: #f2c94c;
+      color: #403000;
+    }
+
+    body[data-bs-theme="dark"] {
+      background-color: #242117;
+      color: #f8f0d0;
+    }
+
+    body[data-bs-theme="dark"] .content-section {
+      background-color: #353020;
+      color: #f8f0d0;
+    }
+
+    body[data-bs-theme="dark"] h1,
+    body[data-bs-theme="dark"] h2 {
+      color: #ffdf75;
+    }
+
+    body[data-bs-theme="dark"] .dropdown-menu {
+      background-color: #353020;
+    }
+
+    body[data-bs-theme="dark"] .dropdown-item {
+      color: white;
+    }
+
+    body[data-bs-theme="dark"] .dropdown-item:hover {
+      background-color: #51472a;
+    }
+
+    body[data-bs-theme="dark"] #themeToggle {
+      color: white;
     }
 
     @media (max-width: 576px) {
@@ -80,246 +138,222 @@
 
 <body data-bs-theme="light">
 
-  <!-- Menú de navegació -->
-  <nav class="navbar navbar-expand-lg shadow sticky-top">
-    <div class="container-fluid">
+<nav class="navbar navbar-expand-lg shadow sticky-top">
+  <div class="container-fluid">
 
-      <!-- Logotip i nom -->
-      <a class="navbar-brand d-flex align-items-center" href="index.html">
-        <img src="logo.png" alt="Logotip de Malak" class="logo rounded-circle me-2">
-        <span class="fw-bold">Web de Malak Nadouri</span>
-      </a>
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="logo.png" alt="Logotip de Malak" class="logo rounded-circle me-2">
+      <span class="fw-bold">Web de Malak Nadouri</span>
+    </a>
 
-      <!-- Botó del menú per a mòbils -->
-      <button class="navbar-toggler" type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navbarNav"
-        aria-controls="navbarNav"
-        aria-expanded="false"
-        aria-label="Obrir menú">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false"
+      aria-label="Obrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-      <!-- Menú principal -->
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-          <!-- Projecte 1 -->
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#projecte1"
-              id="proj1Dropdown"
-              role="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false">
-              <i class="fa-solid fa-diagram-project me-1"></i>
-              Projecte 1
-            </a>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#projecte1"
+            id="proj1Dropdown" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-diagram-project me-1"></i>
+            Projecte 1
+          </a>
 
-            <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
-              <li>
-                <a class="dropdown-item" href="ia/index.html">
-                  <i class="fa-solid fa-code me-1"></i>
-                  IA i Google Acadèmic
-                </a>
-              </li>
-
-              <li>
-                <a class="dropdown-item" href="#projecte1">
-                  <i class="fa-solid fa-database me-1"></i>
-                  Comparació de fonts
-                </a>
-              </li>
-            </ul>
-          </li>
-
-          <!-- Projecte 2 -->
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#projecte2"
-              id="proj2Dropdown"
-              role="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false">
-              <i class="fa-solid fa-folder-open me-1"></i>
-              Projecte 2
-            </a>
-
-            <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
-              <li>
-                <a class="dropdown-item" href="#projecte2">
-                  <i class="fa-solid fa-chart-line me-1"></i>
-                  Anàlisi de dades
-                </a>
-              </li>
-
-              <li>
-                <a class="dropdown-item" href="#projecte2">
-                  <i class="fa-solid fa-cogs me-1"></i>
-                  Contaminació i meteorologia
-                </a>
-              </li>
-            </ul>
-          </li>
-
-        </ul>
-
-        <!-- Botó per canviar el tema -->
-        <button id="themeToggle" class="ms-2"
-          type="button"
-          aria-label="Canviar entre mode clar i fosc">
-          <i class="fa-solid fa-moon"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Contingut principal -->
-  <main class="container py-5">
-
-    <header class="content-section">
-      <h1 class="display-5 fw-bold mb-4">
-        Benvinguts als projectes
-      </h1>
-
-      <p class="lead">
-        Soc Malak, de 4t d'ESO, de l'
-        <a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/"
-          target="_blank" rel="noopener noreferrer">
-          Institut Pompeu Fabra
-        </a>,
-        i faig la matèria de Digitalització.
-      </p>
-
-      <p>
-        Durant el curs treballarem diferents projectes relacionats
-        amb la digitalització. Aprendrem a buscar informació de manera
-        crítica, a analitzar-la i a presentar-la correctament.
-        També aprendrem a crear i dissenyar pàgines web i a desenvolupar
-        diferents projectes digitals.
-      </p>
-    </header>
-
-    <!-- Presentació dels projectes -->
-    <section class="content-section">
-      <h2 class="h3 mb-3">Els apartats dels meus projectes són:</h2>
-
-      <ul>
-        <li>
-          Comparativa del plàtan (<i>Musa × paradisiaca</i>)
-          de cultiu ecològic i convencional.
+          <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
+            <li>
+              <a class="dropdown-item" href="ia/index.html">
+                <i class="fa-solid fa-code me-1"></i>
+                IA i Google Acadèmic
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="#projecte1">
+                <i class="fa-solid fa-database me-1"></i>
+                Comparació de fonts
+              </a>
+            </li>
+          </ul>
         </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#projecte2"
+            id="proj2Dropdown" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-folder-open me-1"></i>
+            Projecte 2
+          </a>
+
+          <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
+            <li>
+              <a class="dropdown-item" href="#projecte2">
+                <i class="fa-solid fa-chart-line me-1"></i>
+                Anàlisi de dades
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="#projecte2">
+                <i class="fa-solid fa-cogs me-1"></i>
+                Contaminació i meteorologia
+              </a>
+            </li>
+          </ul>
+        </li>
+
       </ul>
-    </section>
 
-    <!-- Projecte del primer trimestre -->
-    <section class="content-section" id="projecte1">
-      <h2 class="h3">
-        <i class="fa-solid fa-magnifying-glass me-2"></i>
-        1r trimestre: IA i Google Acadèmic
-      </h2>
-
-      <p>
-        L'objectiu és desenvolupar un esperit
-        <strong>crític i científic</strong> en la recerca d'informació,
-        comparant les dades de
-        <a href="https://scholar.google.com/?hl=ca"
-          target="_blank" rel="noopener noreferrer">
-          Google Acadèmic
-        </a>
-        amb les respostes d'un model de llenguatge gran,
-        conegut com a LLM (<i>Large Language Model</i>).
-      </p>
-
-      <p>
-        Alguns exemples d'aquest tipus d'eina són ChatGPT, Gemini,
-        Claude, Copilot, Grok i Perplexity. Aquests models poden
-        ajudar a comprendre informació, però també poden cometre
-        errors. Per això, cal contrastar les seves respostes amb
-        fonts fiables i articles científics.
-      </p>
-
-      <p>
-        Un LLM no és una intel·ligència artificial general (IAG).
-        Els models actuals tenen capacitats i limitacions, i no s'han
-        de confondre amb una intel·ligència artificial capaç de fer
-        qualsevol tasca intel·lectual com una persona.
-      </p>
-
-      <p>
-        En aquest projecte compararé la informació sobre el plàtan
-        ecològic i convencional i comprovaré les afirmacions amb
-        estudis científics.
-      </p>
-
-      <a href="ia/index.html" class="btn btn-primary">
-        <i class="fa-solid fa-arrow-up-right-from-square me-2"></i>
-        Anar al projecte d'IA i Google Acadèmic
-      </a>
-    </section>
-
-    <!-- Projecte del segon trimestre -->
-    <section class="content-section" id="projecte2">
-      <h2 class="h3">
-        <i class="fa-solid fa-chart-line me-2"></i>
-        2n trimestre: anàlisi de dades
-      </h2>
-
-      <p>
-        L'objectiu és aprendre a analitzar dades i a extreure
-        conclusions pròpies a partir de la informació disponible.
-      </p>
-
-      <p>
-        Cada estudiant analitzarà la contaminació d'una ciutat
-        catalana diferent des de l'1 de gener de 1991 fins al
-        31 de desembre de 2026, amb dades horàries i diàries.
-      </p>
-
-      <p>
-        També analitzarem com influeix la meteorologia en la
-        contaminació, utilitzant dades cada mitja hora dels anys noranta.
-      </p>
-
-      <p>
-        Finalment, relacionarem aquestes dades amb les infeccions
-        respiratòries registrades diàriament des de l'1 de gener
-        de 2012 als centres d'atenció primària de la ciutat corresponent,
-        sempre que les dades necessàries estiguin disponibles.
-      </p>
-    </section>
-
-  </main>
-
-  <!-- Peu de pàgina -->
-  <footer class="border-top py-4 mt-4">
-    <div class="container text-center">
-      <p class="mb-1">Web de Malak Nadouri</p>
-      <p class="small mb-0">
-        Projectes de Digitalització · Institut Pompeu Fabra
-      </p>
+      <button id="themeToggle" class="ms-2" type="button"
+        aria-label="Canviar entre mode clar i fosc">
+        <i class="fa-solid fa-moon"></i>
+      </button>
     </div>
-  </footer>
+  </div>
+</nav>
 
-  <!-- Bootstrap -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<main class="container py-5">
 
-  <!-- Mode clar i fosc -->
-  <script>
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = themeToggle.querySelector('i');
+  <header class="content-section">
+    <h1 class="display-5 fw-bold mb-4">
+      Benvinguts als projectes
+    </h1>
 
-    themeToggle.addEventListener('click', () => {
-      const isDark =
-        document.body.getAttribute('data-bs-theme') === 'dark';
+    <p class="lead">
+      Soc Malak, de 4t d'ESO, de l'
+      <a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/"
+        target="_blank" rel="noopener noreferrer">
+        Institut Pompeu Fabra
+      </a>,
+      i faig la matèria de Digitalització.
+    </p>
 
-      document.body.setAttribute(
-        'data-bs-theme',
-        isDark ? 'light' : 'dark'
-      );
+    <p>
+      Durant el curs treballarem diferents projectes relacionats
+      amb la digitalització. Aprendrem a buscar informació de manera
+      crítica, a analitzar-la i a presentar-la correctament.
+      També aprendrem a crear i dissenyar pàgines web i a desenvolupar
+      diferents projectes digitals.
+    </p>
+  </header>
 
-      themeIcon.classList.toggle('fa-moon', isDark);
-      themeIcon.classList.toggle('fa-sun', !isDark);
-    });
-  </script>
+  <section class="content-section">
+    <h2 class="h3 mb-3">Els apartats dels meus projectes són:</h2>
+    <ul>
+      <li>
+        Comparativa del plàtan (<i>Musa × paradisiaca</i>)
+        de cultiu ecològic i convencional.
+      </li>
+    </ul>
+  </section>
+
+  <section class="content-section" id="projecte1">
+    <h2 class="h3">
+      <i class="fa-solid fa-magnifying-glass me-2"></i>
+      1r trimestre: IA i Google Acadèmic
+    </h2>
+
+    <p>
+      L'objectiu és desenvolupar un esperit
+      <strong>crític i científic</strong> en la recerca d'informació,
+      comparant les dades de
+      <a href="https://scholar.google.com/?hl=ca"
+        target="_blank" rel="noopener noreferrer">
+        Google Acadèmic
+      </a>
+      amb les respostes d'un model de llenguatge gran,
+      conegut com a LLM (<i>Large Language Model</i>).
+    </p>
+
+    <p>
+      Alguns exemples d'aquest tipus d'eina són ChatGPT, Gemini,
+      Claude, Copilot, Grok i Perplexity. Aquests models poden
+      ajudar a comprendre informació, però també poden cometre
+      errors. Per això, cal contrastar les seves respostes amb
+      fonts fiables i articles científics.
+    </p>
+
+    <p>
+      Un LLM no és una intel·ligència artificial general (IAG).
+      Els models actuals tenen capacitats i limitacions, i no s'han
+      de confondre amb una intel·ligència artificial capaç de fer
+      qualsevol tasca intel·lectual com una persona.
+    </p>
+
+    <p>
+      En aquest projecte compararé la informació sobre el plàtan
+      ecològic i convencional i comprovaré les afirmacions amb
+      estudis científics.
+    </p>
+
+    <a href="ia/index.html" class="btn btn-primary">
+      <i class="fa-solid fa-arrow-up-right-from-square me-2"></i>
+      Anar al projecte d'IA i Google Acadèmic
+    </a>
+  </section>
+
+  <section class="content-section" id="projecte2">
+    <h2 class="h3">
+      <i class="fa-solid fa-chart-line me-2"></i>
+      2n trimestre: anàlisi de dades
+    </h2>
+
+    <p>
+      L'objectiu és aprendre a analitzar dades i a extreure
+      conclusions pròpies a partir de la informació disponible.
+    </p>
+
+    <p>
+      Cada estudiant analitzarà la contaminació d'una ciutat
+      catalana diferent des de l'1 de gener de 1991 fins al
+      31 de desembre de 2026, amb dades horàries i diàries.
+    </p>
+
+    <p>
+      També analitzarem com influeix la meteorologia en la
+      contaminació, utilitzant dades cada mitja hora dels anys noranta.
+    </p>
+
+    <p>
+      Finalment, relacionarem aquestes dades amb les infeccions
+      respiratòries registrades diàriament des de l'1 de gener
+      de 2012 als centres d'atenció primària de la ciutat corresponent,
+      sempre que les dades necessàries estiguin disponibles.
+    </p>
+  </section>
+
+</main>
+
+<footer class="border-top py-4 mt-4">
+  <div class="container text-center">
+    <p class="mb-1">Web de Malak Nadouri</p>
+    <p class="small mb-0">
+      Projectes de Digitalització · Institut Pompeu Fabra
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = themeToggle.querySelector('i');
+
+  themeToggle.addEventListener('click', () => {
+    const isDark =
+      document.body.getAttribute('data-bs-theme') === 'dark';
+
+    document.body.setAttribute(
+      'data-bs-theme',
+      isDark ? 'light' : 'dark'
+    );
+
+    themeIcon.classList.toggle('fa-moon', isDark);
+    themeIcon.classList.toggle('fa-sun', !isDark);
+  });
+</script>
 
 </body>
 </html>
