@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f2c94c">
 
-  <title>Compara IA i Google Acadèmic | Malak Nadouri</title>
+  <title>Estudi del plàtan ecològic i convencional | Malak Nadouri</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
@@ -89,23 +89,29 @@
       border-color: #a98200;
     }
 
-    .btn-banana {
-      background-color: #558b2f;
-      border-color: #558b2f;
-      color: white !important;
+    .banana-hero {
+      text-align: center;
+      padding: 35px 20px;
+      background: linear-gradient(135deg, #fff1a8, #ffe16a, #fff8dc);
+      border-radius: 18px;
+      margin-bottom: 2rem;
     }
 
-    .btn-banana:hover {
-      background-color: #38651e;
-      border-color: #38651e;
+    .banana-hero .banana {
+      font-size: 5rem;
+    }
+
+    .banana-hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
     }
 
     .project-card {
+      background: #fffef9;
       border: 1px solid #f0df9e;
       border-radius: 14px;
       padding: 22px;
       height: 100%;
-      background: #fffef9;
       transition: transform .25s, box-shadow .25s;
     }
 
@@ -115,7 +121,7 @@
     }
 
     .project-icon {
-      font-size: 2.4rem;
+      font-size: 2.5rem;
       margin-bottom: 12px;
     }
 
@@ -124,16 +130,16 @@
       color: #403000;
     }
 
-    /* MODE FOSC */
-
     body[data-bs-theme="dark"] {
       background-color: #242117;
       color: #f8f0d0;
     }
 
-    body[data-bs-theme="dark"] .content-section {
+    body[data-bs-theme="dark"] .content-section,
+    body[data-bs-theme="dark"] .project-card {
       background-color: #353020;
       color: #f8f0d0;
+      border-color: #66572c;
     }
 
     body[data-bs-theme="dark"] h1,
@@ -158,13 +164,8 @@
       color: white;
     }
 
-    body[data-bs-theme="dark"] .project-card {
-      background: #403a29;
-      border-color: #77652e;
-    }
-
-    body[data-bs-theme="dark"] .text-muted {
-      color: #d2c9a9 !important;
+    body[data-bs-theme="dark"] .banana-hero {
+      background: linear-gradient(135deg, #51472a, #76601e, #353020);
     }
 
     @media (max-width: 576px) {
@@ -175,6 +176,10 @@
 
       .content-section {
         padding: 18px;
+      }
+
+      .banana-hero h1 {
+        font-size: 1.6rem;
       }
     }
 
@@ -189,7 +194,7 @@
 
 <body data-bs-theme="light">
 
-<!-- MENÚ PRINCIPAL -->
+<!-- MENÚ -->
 
 <nav class="navbar navbar-expand-lg shadow sticky-top">
   <div class="container-fluid">
@@ -210,93 +215,47 @@
 
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-        <!-- PROJECTE IA -->
-
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#projecte1"
-            id="proj1Dropdown" role="button"
-            data-bs-toggle="dropdown" aria-expanded="false">
-
-            <i class="fa-solid fa-microscope me-1"></i>
-            Projecte IA
-
+        <li class="nav-item">
+          <a class="nav-link" href="#inici">
+            <i class="fa-solid fa-house me-1"></i>
+            Inici
           </a>
-
-          <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
-
-            <li>
-              <a class="dropdown-item" href="ia/index.html">
-                <i class="fa-solid fa-grape me-1"></i>
-                IA i Google Acadèmic
-              </a>
-            </li>
-
-          </ul>
         </li>
 
-        <!-- PROJECTE T -->
-
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#projecteT"
-            id="projTDropdown" role="button"
+          <a class="nav-link dropdown-toggle" href="#investigacio"
+            id="projectDropdown" role="button"
             data-bs-toggle="dropdown" aria-expanded="false">
-
-            <i class="fa-solid fa-folder-open me-1"></i>
-            Projecte T
-
+            <i class="fa-solid fa-microscope me-1"></i>
+            Investigació
           </a>
 
-          <ul class="dropdown-menu" aria-labelledby="projTDropdown">
-
+          <ul class="dropdown-menu" aria-labelledby="projectDropdown">
             <li>
               <a class="dropdown-item" href="T/index.html">
                 🍌 Estudi del plàtan
               </a>
             </li>
-
-          </ul>
-        </li>
-
-        <!-- SEGON TRIMESTRE -->
-
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#projecte2"
-            id="proj2Dropdown" role="button"
-            data-bs-toggle="dropdown" aria-expanded="false">
-
-            <i class="fa-solid fa-chart-line me-1"></i>
-            Projecte 2
-
-          </a>
-
-          <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
-
             <li>
-              <a class="dropdown-item" href="#projecte2">
-                <i class="fa-solid fa-chart-line me-1"></i>
-                Anàlisi de dades
+              <a class="dropdown-item" href="#objectius">
+                <i class="fa-solid fa-bullseye me-1"></i>
+                Objectius
               </a>
             </li>
-
             <li>
-              <a class="dropdown-item" href="#projecte2">
-                <i class="fa-solid fa-cloud-sun me-1"></i>
-                Contaminació i meteorologia
+              <a class="dropdown-item" href="#metodologia">
+                <i class="fa-solid fa-flask me-1"></i>
+                Metodologia
               </a>
             </li>
-
           </ul>
         </li>
 
       </ul>
 
-      <!-- CANVI DE TEMA -->
-
       <button id="themeToggle" class="ms-2" type="button"
         aria-label="Canviar entre mode clar i fosc">
-
         <i class="fa-solid fa-moon"></i>
-
       </button>
 
     </div>
@@ -304,269 +263,98 @@
 </nav>
 
 
-<!-- CONTINGUT PRINCIPAL -->
+<!-- PRESENTACIÓ -->
 
 <main class="container py-5">
 
-  <!-- PRESENTACIÓ -->
+  <header class="banana-hero" id="inici">
 
-  <header class="content-section">
+    <div class="banana">🍌</div>
 
-    <h1 class="display-5 fw-bold mb-4">
-      Benvinguts als projectes
-    </h1>
+    <h1>Estudi del plàtan ecològic i convencional</h1>
 
     <p class="lead">
-      Soc Malak, de 4t d'ESO, de l'
-      <a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/"
-        target="_blank" rel="noopener noreferrer">
-        Institut Pompeu Fabra
-      </a>,
-      i faig la matèria de Digitalització.
+      Una investigació científica sobre la composició nutricional
+      i les diferències entre els dos sistemes de cultiu.
     </p>
 
-    <p>
-      Durant el curs treballarem diferents projectes relacionats
-      amb la digitalització. Aprendrem a buscar informació de manera
-      crítica, a analitzar-la i a presentar-la correctament.
-      També aprendrem a crear i dissenyar pàgines web i a desenvolupar
-      diferents projectes digitals.
-    </p>
+    <a href="T/index.html" class="btn btn-primary btn-lg mt-3">
+      Accedir a la investigació
+      <i class="fa-solid fa-arrow-right ms-2"></i>
+    </a>
 
   </header>
 
 
-  <!-- PRESENTACIÓ DELS PROJECTES -->
+  <!-- PRESENTACIÓ DE L'ALUMNA -->
 
   <section class="content-section">
 
-    <h2 class="h3 mb-4">
-      Els apartats dels meus projectes són:
+    <h2 class="h3 mb-3">
+      Benvinguts al meu projecte
     </h2>
+
+    <p class="lead">
+      Soc Malak Nadouri, alumna de 4t d'ESO de l'Institut Pompeu Fabra,
+      i aquest és el meu projecte de Digitalització.
+    </p>
+
+    <p>
+      En aquesta pàgina presentaré una investigació sobre el plàtan
+      (<i>Musa</i> spp.), comparant els fruits procedents de cultius
+      ecològics i convencionals.
+    </p>
+
+    <p>
+      L'objectiu és aprendre a buscar informació científica,
+      interpretar dades, comparar resultats i elaborar conclusions
+      basades en estudis publicats.
+    </p>
+
+  </section>
+
+
+  <!-- OBJECTIUS -->
+
+  <section class="content-section" id="objectius">
+
+    <h2 class="h3 mb-3">
+      <i class="fa-solid fa-bullseye me-2"></i>
+      Objectius de la investigació
+    </h2>
+
+    <p>
+      La finalitat principal és estudiar si el sistema de cultiu
+      pot influir en les característiques nutricionals del plàtan.
+    </p>
 
     <div class="row g-4">
 
-      <!-- TARGETA IA -->
-
       <div class="col-md-6">
-
         <div class="project-card">
-
-          <div class="project-icon">🍇</div>
-
-          <h3>Projecte IA</h3>
-
+          <div class="project-icon">🍃</div>
+          <h3>Cultiu ecològic</h3>
           <p>
-            Comparativa del raïm ecològic i convencional,
-            utilitzant intel·ligència artificial i Google Acadèmic.
+            Estudiar la composició nutricional del plàtan produït
+            mitjançant sistemes de producció ecològica.
           </p>
-
-          <a href="ia/index.html" class="btn btn-primary">
-            Accedir al projecte IA
-            <i class="fa-solid fa-arrow-right ms-2"></i>
-          </a>
-
         </div>
-
       </div>
 
-
-      <!-- TARGETA T -->
-
       <div class="col-md-6">
-
         <div class="project-card">
-
-          <div class="project-icon">🍌</div>
-
-          <h3>Projecte T</h3>
-
+          <div class="project-icon">🌱</div>
+          <h3>Cultiu convencional</h3>
           <p>
-            Estudi comparatiu del plàtan ecològic i convencional,
-            amb informació científica i anàlisi estadística.
+            Analitzar les dades del plàtan produït mitjançant
+            sistemes de cultiu convencionals.
           </p>
-
-          <a href="T/index.html" class="btn btn-banana">
-            Accedir al projecte T
-            <i class="fa-solid fa-arrow-right ms-2"></i>
-          </a>
-
         </div>
-
       </div>
 
     </div>
 
-  </section>
+    <h3 class="mt-4">Objectius específics</h3>
 
-
-  <!-- PROJECTE IA -->
-
-  <section class="content-section" id="projecte1">
-
-    <h2 class="h3 mb-3">
-      <i class="fa-solid fa-magnifying-glass me-2"></i>
-      1r trimestre: IA i Google Acadèmic
-    </h2>
-
-    <p>
-      L'objectiu és desenvolupar un esperit
-      <strong>crític i científic</strong> en la recerca d'informació,
-      comparant les dades de
-      <a href="https://scholar.google.com/?hl=ca"
-        target="_blank" rel="noopener noreferrer">
-        Google Acadèmic
-      </a>
-      amb les respostes d'un model de llenguatge gran,
-      conegut com a LLM (<i>Large Language Model</i>).
-    </p>
-
-    <p>
-      Alguns exemples d'aquest tipus d'eina són ChatGPT, Gemini,
-      Claude, Copilot, Grok i Perplexity. Aquests models poden
-      ajudar a comprendre informació, però també poden cometre
-      errors. Per això, cal contrastar les seves respostes amb
-      fonts fiables i articles científics.
-    </p>
-
-    <p>
-      Un LLM no és una intel·ligència artificial general (IAG).
-      Els models actuals tenen capacitats i limitacions, i no s'han
-      de confondre amb una intel·ligència artificial capaç de fer
-      qualsevol tasca intel·lectual com una persona.
-    </p>
-
-    <p>
-      En aquest projecte es compara la informació sobre el raïm
-      ecològic i convencional i es comproven les afirmacions
-      amb estudis científics.
-    </p>
-
-    <a href="ia/index.html" class="btn btn-primary">
-      <i class="fa-solid fa-arrow-up-right-from-square me-2"></i>
-      Anar al projecte d'IA i Google Acadèmic
-    </a>
-
-  </section>
-
-
-  <!-- PROJECTE T -->
-
-  <section class="content-section" id="projecteT">
-
-    <h2 class="h3 mb-3">
-      🍌 Projecte T: estudi del plàtan
-    </h2>
-
-    <p>
-      Aquest projecte estudia les possibles diferències entre
-      el plàtan ecològic i el convencional.
-    </p>
-
-    <p>
-      Es comparen diferents components nutricionals i compostos
-      antioxidants mitjançant informació extreta d'articles
-      científics i de Google Acadèmic.
-    </p>
-
-    <p>
-      També s'utilitzen eines estadístiques per analitzar les
-      dades i estudiar si existeixen diferències significatives
-      entre els dos tipus de cultiu.
-    </p>
-
-    <a href="T/index.html" class="btn btn-banana">
-      <i class="fa-solid fa-arrow-up-right-from-square me-2"></i>
-      Anar a la investigació del plàtan
-    </a>
-
-  </section>
-
-
-  <!-- SEGON TRIMESTRE -->
-
-  <section class="content-section" id="projecte2">
-
-    <h2 class="h3">
-      <i class="fa-solid fa-chart-line me-2"></i>
-      2n trimestre: anàlisi de dades
-    </h2>
-
-    <p>
-      L'objectiu és aprendre a analitzar dades i a extreure
-      conclusions pròpies a partir de la informació disponible.
-    </p>
-
-    <p>
-      Cada estudiant analitzarà la contaminació d'una ciutat
-      catalana diferent des de l'1 de gener de 1991 fins al
-      31 de desembre de 2026, amb dades horàries i diàries.
-    </p>
-
-    <p>
-      També analitzarem com influeix la meteorologia en la
-      contaminació, utilitzant dades cada mitja hora dels anys noranta.
-    </p>
-
-    <p>
-      Finalment, relacionarem aquestes dades amb les infeccions
-      respiratòries registrades diàriament des de l'1 de gener
-      de 2012 als centres d'atenció primària de la ciutat corresponent,
-      sempre que les dades necessàries estiguin disponibles.
-    </p>
-
-  </section>
-
-</main>
-
-
-<!-- PEU DE PÀGINA -->
-
-<footer class="border-top py-4 mt-4">
-
-  <div class="container text-center">
-
-    <p class="mb-1">
-      Web de Malak Nadouri
-    </p>
-
-    <p class="small mb-0">
-      Projectes de Digitalització · Institut Pompeu Fabra
-    </p>
-
-  </div>
-
-</footer>
-
-
-<!-- BOOTSTRAP -->
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-
-<!-- MODE CLAR I FOSC -->
-
-<script>
-
-  const themeToggle = document.getElementById('themeToggle');
-  const themeIcon = themeToggle.querySelector('i');
-
-  themeToggle.addEventListener('click', () => {
-
-    const isDark =
-      document.body.getAttribute('data-bs-theme') === 'dark';
-
-    document.body.setAttribute(
-      'data-bs-theme',
-      isDark ? 'light' : 'dark'
-    );
-
-    themeIcon.classList.toggle('fa-moon', isDark);
-    themeIcon.classList.toggle('fa-sun', !isDark);
-
-  });
-
-</script>
-
-</body>
-</html>
+    <ul>
+      <li>Comparar les vitamines presents en el plàtan.</li>
