@@ -3,275 +3,1016 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5c842">
-<title>Anàlisi científica de la banana | Malak</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#090a12">
+
+<title>Anàlisi estadística de la banana | DIGI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']]
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
 <style>
-:root{--bg:#fffdf5;--ink:#292719;--muted:#716d5d;--line:#e7ddbf;--yellow:#f5c842;--gold:#b88713}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.8}
-body.dark{--bg:#151515;--ink:#f7f1df;--muted:#c5bea9;--line:#49422e}
-a{color:#8b6500}
-.dark a{color:#f3ce61}
-.container{width:min(92%,1100px);margin:auto}
-header{padding:85px 20px;text-align:center;background:radial-gradient(circle at 80% 20%,#fff0ad,transparent 35%),linear-gradient(135deg,#ffe88a,#f5c842)}
-header h1{font-family:"Playfair Display",serif;font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.15}
-header p{max-width:760px;margin:15px auto;color:#51421c}
-.tag{display:inline-block;padding:7px 15px;border-radius:30px;background:#fff8df;border:1px solid #e3bd4d;font-size:.76rem;font-weight:800;letter-spacing:1px}
-nav{position:sticky;top:0;z-index:10;background:rgba(255,253,245,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.dark nav{background:rgba(25,25,22,.96)}
-nav .container{display:flex;gap:22px;overflow-x:auto;padding:13px 0;white-space:nowrap}
-nav a{text-decoration:none;color:var(--ink);font-size:.85rem;font-weight:700}
-main{padding:35px 0 90px}
-section{margin:50px 0}
-h2{font-family:"Playfair Display",serif;font-size:clamp(1.7rem,3vw,2.3rem);border-left:4px solid var(--yellow);padding-left:15px}
-h3{font-family:"Playfair Display",serif;margin-top:25px}
-p{margin:12px 0}
-.card{margin:20px 0;padding:25px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 12px 32px #51431a0c}
-.dark .card{background:#22221d}
-.note{border-left:4px solid #d5a91c}
-.warning{border-left:4px solid #c78a54}
-.result{border-left:4px solid #6f9c56}
-.small{color:var(--muted);font-size:.88rem}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;margin:20px 0}
-table{width:100%;min-width:560px;border-collapse:collapse}
-th{background:#e8bd37;color:#292719;text-align:left;padding:14px}
-td{padding:13px;border-top:1px solid var(--line)}
-tr:nth-child(even) td{background:#f9f4e4}
-.dark tr:nth-child(even) td{background:#29271e}
-.chart-card{padding:22px}
-canvas{max-height:380px}
-.formula{padding:20px;border-radius:13px;background:#fff5d5;border:1px solid #e7d28a;overflow-x:auto}
-.dark .formula{background:#302b1b;border-color:#65562c}
-.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.stat{padding:20px;border:1px solid var(--line);border-radius:13px}
-.stat strong{display:block;font-size:1.5rem;color:#a47700}
-.dark .stat strong{color:#f5d16b}
-footer{padding:35px 20px;text-align:center;background:#292719;color:#eee5c8}
-button{border:1px solid #c9a83f;border-radius:25px;padding:7px 12px;background:transparent;color:var(--ink)}
-@media(max-width:650px){header{padding:60px 17px}.card{padding:18px}.statgrid{grid-template-columns:1fr}}
+:root {
+  --bg: #090a12;
+  --surface: rgba(255,255,255,.045);
+  --text: #f5f4fa;
+  --muted: #aaa9bb;
+  --silver: #d8d9e5;
+  --purple: #a78bfa;
+  --purple2: #7652bd;
+  --line: rgba(255,255,255,.13);
+  --gold: #d6bd8b;
+  --max: 1150px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 75% 5%, rgba(125,90,190,.19), transparent 35%),
+    radial-gradient(ellipse at 5% 55%, rgba(90,95,150,.12), transparent 35%),
+    #090a12;
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.8;
+}
+
+a {
+  color: var(--purple);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: #d2c3ff;
+}
+
+.container {
+  width: min(91%, var(--max));
+  margin: auto;
+}
+
+/* PROGRÉS */
+
+.progress {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #7652bd, #c4b5fd, #e5e7eb);
+}
+
+/* CAPÇALERA */
+
+header {
+  padding: 90px 20px 80px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at center, rgba(125,90,190,.22), transparent 65%),
+    linear-gradient(145deg, #10111d, #090a12);
+}
+
+.header-content {
+  max-width: 900px;
+  margin: auto;
+}
+
+.tag {
+  display: inline-block;
+  padding: 8px 19px;
+  border: 1px solid rgba(167,139,250,.4);
+  border-radius: 50px;
+  background: rgba(167,139,250,.09);
+  color: #d2c3ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+header h1 {
+  margin: 28px 0 20px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.4rem, 6vw, 4.7rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: transparent;
+  background: linear-gradient(110deg, #fff, #b8b7c9 55%, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+header p {
+  max-width: 730px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.author {
+  margin-top: 27px;
+  color: var(--silver);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* NAVEGACIÓ */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: rgba(9,10,18,.91);
+  backdrop-filter: blur(20px);
+}
+
+nav .container {
+  display: flex;
+  gap: 25px;
+  padding: 16px 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+nav a {
+  color: #c3c0d3;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+nav a:hover {
+  color: var(--purple);
+}
+
+/* CONTINGUT */
+
+main {
+  padding: 35px 0 90px;
+}
+
+section {
+  margin-bottom: 65px;
+}
+
+h2 {
+  margin: 65px 0 25px;
+  padding-left: 20px;
+  border-left: 3px solid var(--purple);
+  color: var(--silver);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+h3 {
+  margin: 30px 0 15px;
+  color: #c7b5fa;
+  font-family: "Playfair Display", serif;
+  font-size: 1.3rem;
+}
+
+p {
+  margin: 12px 0;
+}
+
+strong {
+  color: #eeeafc;
+}
+
+ul {
+  padding-left: 23px;
+}
+
+li {
+  margin: 9px 0;
+  color: #c7c5d3;
+}
+
+/* TARGETES */
+
+.card {
+  margin: 22px 0;
+  padding: 27px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+  box-shadow: 0 15px 45px rgba(0,0,0,.18);
+  backdrop-filter: blur(12px);
+}
+
+.note {
+  border-left: 3px solid var(--gold);
+}
+
+.info {
+  border-left: 3px solid #8e7acb;
+}
+
+.warning {
+  border-left: 3px solid #d38b91;
+}
+
+.purple {
+  border-left: 3px solid var(--purple);
+  background: rgba(128,91,190,.09);
+}
+
+.result {
+  border: 1px solid rgba(167,139,250,.32);
+  background: linear-gradient(145deg, rgba(115,82,163,.16), rgba(255,255,255,.025));
+}
+
+.small {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+/* TAULES */
+
+.table-wrap {
+  margin: 25px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+table {
+  width: 100%;
+  min-width: 570px;
+  border-collapse: collapse;
+  background: #11121e;
+  font-size: .92rem;
+}
+
+th {
+  padding: 16px 13px;
+  background: linear-gradient(110deg, #4f3a79, #7652a3);
+  color: white;
+  text-align: center;
+}
+
+td {
+  padding: 15px 13px;
+  border: 1px solid rgba(255,255,255,.075);
+  color: #d8d6e2;
+  text-align: center;
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(167,139,250,.055);
+}
+
+/* FÓRMULES */
+
+.formula {
+  margin: 20px 0;
+  padding: 25px;
+  overflow-x: auto;
+  border: 1px solid rgba(167,139,250,.23);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(111,78,160,.12), rgba(255,255,255,.025));
+}
+
+.formula-title {
+  margin-bottom: 15px;
+  color: #c7b5fa;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+mjx-container {
+  color: #eeeafc !important;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* RESULTATS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.stat {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+}
+
+.stat span {
+  display: block;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 8px;
+  color: #c7b5fa;
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+}
+
+/* COMPARACIÓ */
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.columns > div {
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+}
+
+.columns h3 {
+  margin-top: 0;
+}
+
+.conclusion {
+  border-top: 3px solid var(--purple) !important;
+}
+
+/* PEU */
+
+footer {
+  padding: 45px 20px;
+  border-top: 1px solid var(--line);
+  background: #080910;
+  color: var(--muted);
+  text-align: center;
+  font-size: .9rem;
+}
+
+footer strong {
+  color: var(--silver);
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+}
+
+/* BOTONS */
+
+.button {
+  display: inline-block;
+  margin: 8px 5px;
+  padding: 11px 20px;
+  border: 1px solid rgba(167,139,250,.4);
+  border-radius: 30px;
+  background: rgba(167,139,250,.12);
+  color: #e2d8ff;
+  font-weight: 700;
+}
+
+.button:hover {
+  background: rgba(167,139,250,.25);
+  text-decoration: none;
+}
+
+/* ADAPTACIÓ */
+
+@media(max-width:700px) {
+  header {
+    padding: 65px 18px;
+  }
+
+  .grid,
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 19px;
+  }
+
+  h2 {
+    margin-top: 45px;
+  }
+
+  nav .container {
+    gap: 20px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
+
 <body>
+
+<div class="progress" id="progress"></div>
+
 <header>
-<div class="tag">INVESTIGACIÓ CIENTÍFICA · DIGI</div>
-<h1>🍌 Anàlisi de la banana ecològica i convencional</h1>
-<p>Estudi de la qualitat del fruit, els compostos bioactius i les diferències observades durant la maduració de la varietat Prata-Anã.</p>
-<p><strong>Malak · Recerca digital</strong></p>
+  <div class="header-content">
+    <div class="tag">Investigació científica · DIGI</div>
+
+    <h1>🍌 Anàlisi estadística de la banana</h1>
+
+    <p>
+      Comparació de la banana ecològica i convencional
+      a partir de l'estudi de la qualitat, els compostos
+      bioactius i els canvis durant la maduració.
+    </p>
+
+    <div class="author">PROJECTE DIGI · RECERCA CIENTÍFICA</div>
+  </div>
 </header>
 
 <nav>
-<div class="container">
-<a href="../index.html">Inici</a>
-<a href="../ia/index.html">IA</a>
-<a href="#objectiu">Objectiu</a>
-<a href="#metode">Metodologia</a>
-<a href="#resultats">Resultats</a>
-<a href="#grafica">Gràfic</a>
-<a href="#analisi">Anàlisi</a>
-<a href="#conclusions">Conclusions</a>
-<a href="#bibliografia">Bibliografia</a>
-</div>
+  <div class="container">
+    <a href="#context">Context</a>
+    <a href="#article">Article</a>
+    <a href="#resultats">Resultats</a>
+    <a href="#welch">Test de Welch</a>
+    <a href="#interpretacio">Interpretació</a>
+    <a href="#conclusions">Conclusions</a>
+    <a href="#bibliografia">Bibliografia</a>
+  </div>
 </nav>
 
 <main class="container">
 
-<section id="objectiu">
-<h2>01. Context i objectiu de la investigació</h2>
-<div class="card note">
-<strong>Objectiu general</strong>
-<p>Aquesta investigació té com a objectiu comparar les característiques de la banana ecològica i convencional i estudiar si el sistema de cultiu pot influir en la qualitat del fruit i en alguns compostos bioactius.</p>
-<p>Per fer-ho, s'utilitza com a font principal un article científic que estudia la varietat de banana Prata-Anã (<em>Musa</em> spp.) en diferents etapes de maduració.</p>
-</div>
-<div class="card">
-<strong>Article científic principal</strong>
-<p>Oliveira i col·laboradors (2019) van estudiar la qualitat després de la collita, els compostos bioactius i alguns marcadors relacionats amb l'estrès oxidatiu en bananas procedents de cultiu ecològic i convencional.</p>
-<p>La investigació va observar tres etapes de maduració: fruit verd, fruit en canvi de color i fruit madur.</p>
-<p><a href="https://doi.org/10.22077/jhpr.2018.1743.1027" target="_blank" rel="noopener">Consultar l'article original i el DOI ↗</a></p>
-</div>
-</section>
+<!-- 01 CONTEXT -->
 
-<section id="metode">
-<h2>02. Metodologia</h2>
-<div class="card">
-<h3>Tipus d'investigació</h3>
-<p>Es tracta d'una anàlisi documental i comparativa basada en un article científic publicat al <em>Journal of Horticulture and Postharvest Research</em>.</p>
-<h3>Què compara l'article?</h3>
+<section id="context">
+
+<h2>01. Context de la investigació</h2>
+
+<div class="card note">
+<strong>Objectiu de l'estudi</strong>
+
+<p>
+L'objectiu d'aquesta investigació és comparar la banana
+ecològica i la convencional per observar si el sistema
+de cultiu pot influir en les seves característiques
+físiques, químiques i bioactives.
+</p>
+
+<p>
+Per fer aquesta comparació s'ha seleccionat un article
+científic que estudia la varietat de banana
+<strong>Prata-Anã</strong>, cultivada mitjançant sistemes
+ecològics i convencionals.
+</p>
+</div>
+
+<div class="card info">
+<strong>Què s'analitza?</strong>
+
 <ul>
-<li>Dos sistemes de cultiu: ecològic i convencional.</li>
-<li>La varietat de banana Prata-Anã.</li>
-<li>Tres fases de maduració: verda, canvi de color i madura.</li>
-<li>Paràmetres de qualitat fisicoquímica i compostos bioactius.</li>
-</ul>
-<h3>Variables estudiades</h3>
-<ul>
-<li>Pes i mida del fruit.</li>
+<li>Qualitat física del fruit.</li>
+<li>Compostos fenòlics.</li>
 <li>Acidesa titulable.</li>
 <li>Sòlids solubles.</li>
-<li>Compostos fenòlics.</li>
-<li>Activitat de l'enzim fenilalanina amoníac-liasa (PAL).</li>
-<li>Activitat antioxidant i marcadors d'oxidació.</li>
+<li>Activitat d'alguns enzims antioxidants.</li>
+<li>Canvis durant les diferents fases de maduració.</li>
 </ul>
 </div>
-<div class="card warning">
-<strong>Nota metodològica</strong>
-<p>Aquesta pàgina resumeix els resultats que es poden verificar en la fitxa i el resum de l'article. No s'han inventat nombres de mostres, mitjanes, desviacions estàndard ni valors p que no constin en les dades consultades.</p>
-</div>
+
 </section>
+
+<!-- 02 ARTICLE -->
+
+<section id="article">
+
+<h2>02. Article científic seleccionat</h2>
+
+<div class="card">
+<strong>Títol de l'article</strong>
+
+<p>
+<em>
+Organic versus conventional ‘Prata-Anã’ banana:
+effects on quality, bioactive compounds and oxidative markers.
+</em>
+</p>
+
+<p>
+L'article va ser publicat l'any 2019 a la revista
+<em>Journal of Horticulture and Postharvest Research</em>.
+Els autors són Oliveira i els seus col·laboradors.
+</p>
+
+<p>
+L'estudi compara bananas de la varietat Prata-Anã
+procedents de cultius ecològics i convencionals.
+Els fruits s'analitzen en tres fases de maduració:
+verda, canvi de color i madura.
+</p>
+
+<a href="https://doi.org/10.22077/jhpr.2018.1743.1027"
+   target="_blank" rel="noopener">
+Consultar l'article científic (DOI) ↗
+</a>
+</div>
+
+<div class="card warning">
+<strong>Per què és important la maduració?</strong>
+
+<p>
+La composició de la banana canvia a mesura que madura.
+Per això, no és correcte comparar dos fruits sense tenir
+en compte si es troben en la mateixa fase de maduració.
+</p>
+
+<p>
+L'estudi diferencia tres fases per poder observar
+aquests canvis.
+</p>
+</div>
+
+</section>
+
+<!-- 03 RESULTATS -->
 
 <section id="resultats">
-<h2>03. Resultats publicats</h2>
-<p>Els autors descriuen diferències entre els dos sistemes de cultiu. Els percentatges següents són els que apareixen en el resum de l'article.</p>
+
+<h2>03. Resultats publicats a l'article</h2>
+
+<p>
+L'article descriu diferències entre les bananas
+ecològiques i convencionals en algunes característiques.
+Els resultats depenen de la fase de maduració i del
+paràmetre analitzat.
+</p>
+
 <div class="table-wrap">
 <table>
-<thead><tr><th>Característica</th><th>Etapa</th><th>Resultat descrit</th><th>Sistema amb valor superior</th></tr></thead>
+<thead>
+<tr>
+<th>Característica estudiada</th>
+<th>Fase de maduració</th>
+<th>Resultat descrit</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Compostos fenòlics</td><td>Verda</td><td>58% superior</td><td>Ecològic</td></tr>
-<tr><td>Acidesa titulable</td><td>Canvi de color</td><td>82% superior</td><td>Convencional</td></tr>
-<tr><td>Sòlids solubles</td><td>Canvi de color</td><td>58% superior</td><td>Convencional</td></tr>
-<tr><td>Pes del fruit</td><td>Madur</td><td>48% superior</td><td>Convencional</td></tr>
+<tr>
+<td>Compostos fenòlics</td>
+<td>Verda</td>
+<td>58% superiors en l'ecològica</td>
+</tr>
+<tr>
+<td>Acidesa titulable</td>
+<td>Canvi de color</td>
+<td>82% superior en la convencional</td>
+</tr>
+<tr>
+<td>Sòlids solubles</td>
+<td>Canvi de color</td>
+<td>58% superiors en la convencional</td>
+</tr>
+<tr>
+<td>Pes del fruit</td>
+<td>Madura</td>
+<td>48% superior en la convencional</td>
+</tr>
 </tbody>
 </table>
 </div>
+
+<p class="small">
+Els percentatges indiquen diferències descrites en
+l'estudi concret. No són valors universals per a totes
+les varietats de banana ni per a tots els cultius.
+</p>
+
+<div class="card info">
+<strong>Què ens indiquen aquests resultats?</strong>
+
+<p>
+En la fase verda, les bananas ecològiques presenten
+un contingut de compostos fenòlics superior.
+En canvi, en la fase de canvi de color, alguns
+paràmetres són superiors en les convencionals.
+</p>
+
+<p>
+Això mostra que les diferències entre els dos sistemes
+no són iguals per a totes les característiques.
+</p>
+</div>
+
+</section>
+
+<!-- 04 TEST DE WELCH -->
+
+<section id="welch">
+
+<h2>04. Anàlisi estadística: test t de Welch</h2>
+
+<div class="card">
+<p>
+El test t de Welch és una prova estadística que permet
+comparar les mitjanes de dos grups independents.
+És especialment útil quan no podem assumir que les
+variàncies dels dos grups siguin iguals.
+</p>
+
+<p>
+En aquesta investigació podria servir per comparar
+una característica concreta de les bananas ecològiques
+i convencionals, sempre que disposem de les dades
+numèriques necessàries.
+</p>
+</div>
+
+<h3>4.1. Hipòtesis estadístiques</h3>
+
+<div class="card purple">
+
+<p><strong>Hipòtesi nul·la (H₀):</strong></p>
+
+<p>
+No existeix una diferència entre les mitjanes dels
+dos sistemes de cultiu.
+</p>
+
+\[
+H_0:\mu_{eco}=\mu_{conv}
+\]
+
+<p><strong>Hipòtesi alternativa (H₁):</strong></p>
+
+<p>
+Existeix una diferència entre les mitjanes dels
+dos sistemes de cultiu.
+</p>
+
+\[
+H_1:\mu_{eco}\neq\mu_{conv}
+\]
+
+</div>
+
+<h3>4.2. Fórmula de l'estadístic t</h3>
+
+<div class="formula">
+
+<div class="formula-title">Fórmula de Welch</div>
+
+\[
+t=
+\frac{\bar{x}_1-\bar{x}_2}
+{\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}}
+\]
+
+<p><strong>On:</strong></p>
+
+<ul>
+<li>\(\bar{x}_1\): mitjana de la banana ecològica.</li>
+<li>\(\bar{x}_2\): mitjana de la banana convencional.</li>
+<li>\(s_1\): desviació estàndard del grup ecològic.</li>
+<li>\(s_2\): desviació estàndard del grup convencional.</li>
+<li>\(n_1\): nombre d'observacions independents del grup ecològic.</li>
+<li>\(n_2\): nombre d'observacions independents del grup convencional.</li>
+</ul>
+
+</div>
+
+<div class="card info">
+<strong>Què calcula aquesta fórmula?</strong>
+
+<p>
+La fórmula divideix la diferència entre les dues
+mitjanes per l'error estàndard de la diferència.
+El resultat és el valor de l'estadístic t.
+</p>
+
+<p>
+Aquest valor s'utilitza posteriorment per valorar
+si la diferència observada és estadísticament
+significativa.
+</p>
+</div>
+
+<h3>4.3. Fórmula dels graus de llibertat</h3>
+
+<div class="formula">
+
+<div class="formula-title">Graus de llibertat de Welch</div>
+
+\[
+df=
+\frac{
+\left(\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}\right)^2
+}{
+\frac{(s_1^2/n_1)^2}{n_1-1}
++
+\frac{(s_2^2/n_2)^2}{n_2-1}
+}
+\]
+
+<p>
+Els graus de llibertat permeten determinar la
+distribució t que s'utilitza per calcular el
+valor p o comparar el resultat amb un valor crític.
+</p>
+
+</div>
+
+<h3>4.4. Dades necessàries per fer el càlcul</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Dada</th>
+<th>Banana ecològica</th>
+<th>Banana convencional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mitjana</td>
+<td>Cal consultar les dades numèriques</td>
+<td>Cal consultar les dades numèriques</td>
+</tr>
+<tr>
+<td>Desviació estàndard</td>
+<td>Cal consultar les dades numèriques</td>
+<td>Cal consultar les dades numèriques</td>
+</tr>
+<tr>
+<td>Nombre d'observacions independents</td>
+<td>Cal confirmar-ho</td>
+<td>Cal confirmar-ho</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="card warning">
+<strong>Limitació de l'anàlisi estadística</strong>
+
+<p>
+L'article consultat descriu diferències percentuals
+entre els dos sistemes de cultiu, però aquests
+percentatges no són suficients per calcular directament
+el test t de Welch.
+</p>
+
+<p>
+Per calcular-lo correctament necessitem les mitjanes,
+les desviacions estàndard i el nombre d'observacions
+independents de cada grup per a una mateixa característica
+i una mateixa fase de maduració.
+</p>
+
+<p>
+Per tant, no presentem un valor t ni un valor p inventats.
+Caldria disposar de les dades numèriques completes
+i comprovar quin tipus de repeticions es van utilitzar.
+</p>
+</div>
+
+</section>
+
+<!-- 05 INTERPRETACIÓ -->
+
+<section id="interpretacio">
+
+<h2>05. Interpretació dels resultats</h2>
+
+<div class="columns">
+
+<div>
+<h3>🍃 Banana ecològica</h3>
+
+<p>
+En la fase verda, l'estudi descriu un contingut
+de compostos fenòlics un 58% superior respecte
+a la banana convencional.
+</p>
+
+<p>
+També s'hi observa activitat de l'enzim
+fenilalanina amoníac-liasa durant el desenvolupament
+del fruit.
+</p>
+</div>
+
+<div>
+<h3>Banana convencional</h3>
+
+<p>
+En la fase de canvi de color, l'estudi descriu
+una acidesa titulable un 82% superior i un contingut
+de sòlids solubles un 58% superior.
+</p>
+
+<p>
+En la fase madura, el pes del fruit convencional
+és un 48% superior segons els resultats publicats.
+</p>
+</div>
+
+</div>
+
 <div class="card result">
-<strong>Observació principal</strong>
-<p>La banana ecològica va presentar més compostos fenòlics en la fase verda. En canvi, la banana convencional va mostrar valors superiors d'acidesa i sòlids solubles en la fase de canvi de color, i un pes superior en la fase madura.</p>
+<strong>Interpretació general</strong>
+
+<p>
+Les diferències depenen de la característica
+analitzada i de la fase de maduració.
+No podem afirmar que un sistema de cultiu sigui
+millor en tots els aspectes.
+</p>
+
 </div>
+
 </section>
 
-<section id="grafica">
-<h2>04. Representació gràfica</h2>
-<p>El gràfic representa els percentatges de diferència descrits pels investigadors. El color verd identifica els resultats superiors del sistema ecològic i el groc els del sistema convencional.</p>
-<div class="card chart-card">
-<canvas id="resultChart" role="img" aria-label="Diferències percentuals descrites a l'article per a banana ecològica i convencional"></canvas>
-</div>
-<p class="small">Les barres representen diferències percentuals de característiques diferents, no una puntuació general de qualitat. No s'han de sumar ni interpretar com si fossin la mateixa variable.</p>
-</section>
-
-<section id="analisi">
-<h2>05. Anàlisi i interpretació</h2>
-<div class="card">
-<h3>Què són els compostos fenòlics?</h3>
-<p>Són substàncies naturals presents en les plantes. Formen part dels mecanismes de defensa vegetal i alguns tenen activitat antioxidant en proves de laboratori.</p>
-<h3>Què són els sòlids solubles?</h3>
-<p>Són substàncies dissoltes en el suc del fruit. La seva mesura s'utilitza sovint per estimar el contingut de sucres i altres compostos solubles, però no equival exactament a mesurar només el sucre.</p>
-<h3>Què és l'acidesa titulable?</h3>
-<p>És una mesura de l'acidesa total del fruit determinada mitjançant una valoració química. Pot influir en el gust i en les característiques del producte.</p>
-<h3>Què és l'activitat PAL?</h3>
-<p>La fenilalanina amoníac-liasa és un enzim relacionat amb la síntesi de compostos fenòlics en les plantes. L'article descriu activitat PAL durant el desenvolupament de les bananas ecològiques.</p>
-</div>
-
-<div class="card">
-<h3>Per què no fem un test t de Welch?</h3>
-<p>El test t de Welch necessita, com a mínim, les mitjanes, les desviacions estàndard i el nombre d'observacions independents de cada grup.</p>
-<div class="formula">
-<strong>Fórmula de Welch</strong>
-<p>\(t=\dfrac{\bar{x}_1-\bar{x}_2}{\sqrt{\dfrac{s_1^2}{n_1}+\dfrac{s_2^2}{n_2}}}\)</p>
-</div>
-<p>El resum consultat de l'article no proporciona totes aquestes dades numèriques per a cada variable. Per tant, no seria correcte inventar un valor de t, uns graus de llibertat o un valor p.</p>
-</div>
-
-<div class="card">
-<h3>Comparació percentual</h3>
-<p>Els percentatges publicats permeten descriure diferències relatives. Per exemple, quan l'article indica que els compostos fenòlics són un 58% superiors en la banana ecològica verda, està descrivint una diferència relativa respecte del grup de comparació.</p>
-<div class="formula">
-<strong>Expressió general del canvi percentual</strong>
-<p>\(\text{Diferència percentual}=\dfrac{\text{valor A}-\text{valor B}}{\text{valor B}}\times100\)</p>
-</div>
-<p class="small">En aquesta pàgina s'han reproduït els percentatges que resumeixen els autors. No s'han reconstruït valors absoluts que no apareixen en el resum.</p>
-</div>
-</section>
-
-<section id="nutricio">
-<h2>06. Composició nutricional general de la banana</h2>
-<p>A banda de la comparació entre sistemes de cultiu, és útil conèixer la composició general de la banana crua.</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Nutrient</th><th>Quantitat aproximada per 100 g</th></tr></thead>
-<tbody>
-<tr><td>Energia</td><td>89 kcal</td></tr>
-<tr><td>Hidrats de carboni</td><td>22,84 g</td></tr>
-<tr><td>Fibra</td><td>2,6 g</td></tr>
-<tr><td>Potassi</td><td>358 mg</td></tr>
-<tr><td>Magnesi</td><td>27 mg</td></tr>
-<tr><td>Vitamina C</td><td>8,7 mg</td></tr>
-<tr><td>Vitamina B6</td><td>0,37 mg</td></tr>
-</tbody>
-</table>
-</div>
-<p class="small">Font: USDA, composició de banana crua, per 100 g de part comestible. Són valors de referència generals, no resultats de la comparació ecològica-convencional.</p>
-<a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR27/reports/sr27fg09.pdf" target="_blank" rel="noopener">Consultar la base de dades nutricional de l'USDA ↗</a>
-</section>
+<!-- 06 CONCLUSIONS -->
 
 <section id="conclusions">
-<h2>07. Conclusions</h2>
-<div class="card result">
-<strong>Conclusió general</strong>
-<p>L'estudi de la varietat Prata-Anã mostra que el sistema de cultiu pot estar relacionat amb diferències en algunes característiques de la banana, però aquestes diferències depenen de la variable estudiada i de l'etapa de maduració.</p>
-<p>La banana ecològica va destacar pel contingut de compostos fenòlics en la fase verda. La convencional va presentar valors superiors d'acidesa i sòlids solubles durant el canvi de color, i un pes superior en la fase madura.</p>
-<p>Per tant, no es pot afirmar que un sistema sigui millor en tots els aspectes. Cal tenir en compte la varietat, la maduració i les condicions de l'estudi.</p>
+
+<h2>06. Conclusions</h2>
+
+<div class="card conclusion">
+
+<p>
+L'article científic estudiat mostra que el sistema
+de cultiu pot estar relacionat amb algunes diferències
+en la qualitat i els compostos bioactius de la banana.
+</p>
+
+<p>
+Les bananas ecològiques presenten un contingut
+de compostos fenòlics superior en la fase verda,
+mentre que les convencionals presenten valors
+superiors en alguns altres paràmetres i fases
+de maduració.
+</p>
+
+<p>
+Per tant, els resultats no permeten afirmar que
+la banana ecològica sigui sempre millor que la
+convencional, sinó que cada característica s'ha
+d'estudiar per separat.
+</p>
+
 </div>
+
 <div class="card warning">
-<strong>Limitacions</strong>
+<strong>Limitacions de la investigació</strong>
+
 <ul>
-<li>La investigació principal se centra en una varietat concreta: Prata-Anã.</li>
-<li>Els resultats corresponen a tres fases de maduració determinades.</li>
-<li>Els percentatges resumits no permeten reconstruir totes les dades originals.</li>
-<li>No es pot calcular un test t de Welch sense les dades estadístiques necessàries.</li>
-<li>Els resultats no es poden generalitzar automàticament a totes les varietats de banana.</li>
+<li>L'estudi analitza una varietat concreta: Prata-Anã.</li>
+<li>Els resultats corresponen a unes condicions de cultiu determinades.</li>
+<li>La maduració influeix en les característiques del fruit.</li>
+<li>Els percentatges publicats no substitueixen les dades individuals necessàries per fer un test t.</li>
+<li>No es pot generalitzar el resultat a totes les bananas.</li>
 </ul>
+
 </div>
+
 </section>
+
+<!-- 07 APRENENTATGES -->
+
+<section>
+
+<h2>07. Què hem après?</h2>
+
+<div class="card">
+
+<ul>
+<li>La mitjana resumeix un conjunt de resultats.</li>
+<li>La desviació estàndard indica la dispersió de les dades.</li>
+<li>El test t de Welch permet comparar dues mitjanes independents.</li>
+<li>Els graus de llibertat serveixen per determinar la distribució t adequada.</li>
+<li>El valor p ajuda a valorar la significació estadística.</li>
+<li>Una diferència observada no sempre permet generalitzar els resultats.</li>
+<li>És important utilitzar dades reals i no inventar resultats.</li>
+</ul>
+
+</div>
+
+</section>
+
+<!-- 08 BIBLIOGRAFIA -->
 
 <section id="bibliografia">
+
 <h2>08. Bibliografia</h2>
+
 <div class="card">
-<p>Oliveira, A., Lopes, M. M., de Souza, K. O., Oliveira, L. D. S., Moura, C. F., & de Miranda, M. R. (2019). Organic versus conventional ‘Prata-Anã’ banana: Effects on quality, bioactive compounds and oxidative markers. <em>Journal of Horticulture and Postharvest Research, 2</em>(1), 1–12.</p>
-<a href="https://doi.org/10.22077/jhpr.2018.1743.1027" target="_blank" rel="noopener">https://doi.org/10.22077/jhpr.2018.1743.1027</a>
-<hr>
-<p>U.S. Department of Agriculture. (2018). <em>Bananas, raw</em>. USDA National Nutrient Database for Standard Reference, Release 27.</p>
-<a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR27/reports/sr27fg09.pdf" target="_blank" rel="noopener">Consultar les dades nutricionals</a>
+
+<p>
+Oliveira, A., Lopes, M. M., de Souza, K. O., de Siqueira
+Oliveira, L., Moura, C. F. H., & de Miranda, M. R. A.
+(2019). Organic versus conventional ‘Prata-Anã’ banana:
+Effects on quality, bioactive compounds and oxidative
+markers. <em>Journal of Horticulture and Postharvest
+Research, 2</em>(1), 1–12.
+</p>
+
+<a href="https://doi.org/10.22077/jhpr.2018.1743.1027"
+   target="_blank" rel="noopener">
+https://doi.org/10.22077/jhpr.2018.1743.1027 ↗
+</a>
+
+<p class="small">
+Article científic utilitzat per comparar les
+característiques de la banana ecològica i convencional.
+</p>
+
 </div>
+
+<div class="card">
+
+<strong>Altres recursos de consulta</strong>
+
+<p>
+<a href="https://scholar.google.com/"
+   target="_blank" rel="noopener">
+Google Acadèmic ↗
+</a>
+</p>
+
+<p>
+<a href="https://fdc.nal.usda.gov/"
+   target="_blank" rel="noopener">
+USDA FoodData Central ↗
+</a>
+</p>
+
+</div>
+
 </section>
 
-<div class="text-center">
-<a href="../index.html">← Tornar a l'inici</a> &nbsp; | &nbsp;
-<a href="../ia/index.html">Veure l'apartat d'IA →</a>
+<div style="text-align:center;margin:45px 0">
+
+<a class="button" href="../index.html">← Tornar a l'inici</a>
+
+<a class="button" href="../ia/index.html">Veure apartat d'IA →</a>
+
 </div>
+
 </main>
 
 <footer>
-<strong>Malak · Projecte DIGI</strong>
-<p>Investigació de la banana ecològica i convencional · <em>Musa</em> spp.</p>
-<p>© 2026 · Recerca científica</p>
+<strong>Projecte DIGI · Banana</strong>
+<p>Comparació de la banana ecològica i convencional</p>
+<p><em>Musa</em> spp. · Investigació científica i estadística</p>
+<p>© 2026</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-new Chart(document.getElementById("resultChart"),{
-type:"bar",
-data:{
-labels:[
-"Compostos fenòlics · verda · ecològica",
-"Acidesa · canvi de color · convencional",
-"Sòlids solubles · canvi de color · convencional",
-"Pes · madura · convencional"
-],
-datasets:[{
-label:"Diferència publicada (%)",
-data:[58,82,58,48],
-backgroundColor:["#5e9b55","#e5bd39","#e5bd39","#e5bd39"],
-borderRadius:8
-}]
-},
-options:{
-indexAxis:"y",
-responsive:true,
-plugins:{legend:{display:false}},
-scales:{x:{beginAtZero:true,max:100,ticks:{callback:value=>value+"%"}}}
-}
+const progress = document.getElementById("progress");
+
+window.addEventListener("scroll", () => {
+  const total =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const percentage =
+    total > 0 ? (window.scrollY / total) * 100 : 0;
+
+  progress.style.width = percentage + "%";
 });
 </script>
+
 </body>
 </html>
-
