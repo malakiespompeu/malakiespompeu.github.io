@@ -3,24 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Estudi del plàtan ecològic i convencional</title>
+
+  <meta name="description" content="Projecte científic sobre la comparació del plàtan ecològic i convencional, la seva composició nutricional i els sistemes de cultiu.">
+
+  <meta name="theme-color" content="#fff0a8">
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
 
   <style>
     :root {
-      --yellow: #ffd84d;
+      --yellow: #ffe16b;
       --gold: #d6a900;
+      --gold-dark: #a98200;
       --dark: #29230d;
-      --cream: #fff8dc;
+      --cream: #fffdf5;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #fffdf5;
-      color: #29230d;
-      transition: .3s;
+      background: var(--cream);
+      color: var(--dark);
+      transition: background .3s, color .3s;
     }
 
     body.dark {
@@ -28,92 +41,166 @@
       color: #f8f1d5;
     }
 
+    /* NAVEGACIÓ */
+
     nav {
-      background: #fff0a8;
-      padding: 15px 7%;
+      background: rgba(255, 240, 168, .96);
+      padding: 17px 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 15px;
+      box-shadow: 0 3px 15px #0000000d;
     }
 
-    body.dark nav { background: #302b19; }
+    body.dark nav {
+      background: #302b19;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 900;
+      color: #795b00;
+    }
+
+    body.dark .logo {
+      color: #ffdc61;
+    }
 
     nav a {
       color: inherit;
       text-decoration: none;
       font-weight: bold;
       margin: 0 10px;
+      transition: color .2s;
     }
+
+    nav a:hover {
+      color: var(--gold-dark);
+    }
+
+    .theme-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      background: var(--gold);
+      color: white;
+      cursor: pointer;
+    }
+
+    /* PORTADA */
 
     .hero {
       margin: 25px auto;
-      width: 96%;
-      min-height: 310px;
-      padding: 35px 20px;
-      border-radius: 12px;
-      background: linear-gradient(120deg, #ffe16b, #fff4bd);
+      width: 94%;
+      min-height: 390px;
+      padding: 55px 25px;
+      border-radius: 22px;
+      background: linear-gradient(120deg, #ffe16b, #fff4bd, #ffeb91);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      box-shadow: 0 8px 25px #0002;
+      box-shadow: 0 12px 35px #00000012;
     }
 
-    .hero .banana { font-size: 65px; }
+    .banana {
+      font-size: 75px;
+      margin-bottom: 10px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
 
     .hero h1 {
-      font-size: clamp(28px, 4vw, 42px);
+      font-size: clamp(29px, 5vw, 48px);
       font-weight: 900;
       color: #795b00;
-      margin: 15px 0;
+      margin: 12px 0;
+      max-width: 1000px;
     }
 
-    .hero p { font-size: 18px; color: #554719; }
+    .hero p {
+      font-size: 18px;
+      color: #554719;
+      max-width: 850px;
+      line-height: 1.7;
+    }
 
     .main-btn {
-      background: #d6a900;
+      background: var(--gold);
       color: white;
-      padding: 13px 22px;
-      border-radius: 9px;
+      padding: 14px 24px;
+      border-radius: 10px;
       text-decoration: none;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
       margin-top: 15px;
       display: inline-block;
+      transition: .25s;
+      border: 2px solid transparent;
     }
 
-    .main-btn:hover { background: #a98200; color: white; }
+    .main-btn:hover {
+      background: var(--gold-dark);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px #0002;
+    }
+
+    /* SECCIONS */
 
     .section {
-      max-width: 1100px;
-      margin: 55px auto;
-      padding: 0 22px;
+      max-width: 1150px;
+      margin: 75px auto;
+      padding: 0 25px;
     }
 
     .section h2 {
       text-align: center;
-      font-weight: 800;
+      font-weight: 900;
       color: #b28b00;
-      margin-bottom: 25px;
+      margin-bottom: 30px;
+      font-size: clamp(25px, 4vw, 34px);
     }
 
-    body.dark .section h2 { color: #ffdc61; }
+    body.dark .section h2 {
+      color: #ffdc61;
+    }
+
+    .section-description {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      line-height: 1.9;
+      font-size: 17px;
+    }
+
+    /* TARGETES */
 
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
     }
 
     .card-custom {
       background: white;
-      padding: 25px;
-      border-radius: 14px;
-      box-shadow: 0 5px 18px #0001;
+      padding: 30px;
+      border-radius: 17px;
+      box-shadow: 0 6px 22px #0000000c;
       border: 1px solid #f1df9b;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .card-custom:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px #00000015;
     }
 
     body.dark .card-custom {
@@ -121,103 +208,297 @@
       border-color: #51451f;
     }
 
-    .card-custom h3 { color: #b28b00; }
+    .card-custom h3 {
+      color: #b28b00;
+      font-size: 23px;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    body.dark .card-custom h3 {
+      color: #ffdc61;
+    }
+
+    .card-custom p {
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    /* PARTS DEL PROJECTE */
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .project-card .main-btn {
+      margin-top: auto;
+    }
+
+    /* PEU DE PÀGINA */
 
     footer {
       text-align: center;
-      padding: 28px;
+      padding: 35px 20px;
       background: #fff0a8;
-      margin-top: 60px;
+      margin-top: 80px;
+      line-height: 1.8;
     }
 
-    body.dark footer { background: #302b19; }
+    body.dark footer {
+      background: #302b19;
+    }
 
-    button {
-      border: 0;
-      border-radius: 8px;
-      padding: 9px 13px;
-      background: #d6a900;
-      color: white;
-      cursor: pointer;
+    footer strong {
+      font-size: 18px;
+    }
+
+    /* ACCESSIBILITAT I MÒBILS */
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #795b00;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav div {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      nav a {
+        margin: 5px;
+      }
+
+      .hero {
+        min-height: 340px;
+        padding: 35px 18px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .section {
+        margin: 55px auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
 
-<nav>
-  <strong>🍌 PROJECTE PLÀTAN</strong>
-  <div>
-    <a href="index.html">Inici</a>
-    <a href="IA/index.html">IA</a>
-    <a href="T/index.html">Investigació</a>
-    <button onclick="document.body.classList.toggle('dark')">
-      <i class="fa-solid fa-moon"></i>
-    </button>
-  </div>
-</nav>
+  <!-- NAVEGACIÓ -->
+  <nav aria-label="Navegació principal">
 
-<header class="hero">
-  <div class="banana">🍌</div>
-  <h1>Estudi del plàtan ecològic i convencional</h1>
-  <p>Una investigació científica sobre la composició nutricional i les diferències entre els dos sistemes de cultiu.</p>
-  <a href="T/index.html" class="main-btn">
-    Accedir a la investigació <i class="fa-solid fa-arrow-right"></i>
-  </a>
-</header>
-
-<section class="section">
-  <h2>Presentació del projecte</h2>
-  <p class="text-center">
-    Aquest projecte té com a objectiu estudiar el plàtan i comparar
-    el cultiu ecològic amb el convencional. Ens interessa conèixer
-    la seva composició nutricional i investigar si existeixen
-    diferències entre els dos tipus de producció.
-  </p>
-</section>
-
-<section class="section">
-  <h2>Objectius de la investigació</h2>
-  <div class="cards">
-    <div class="card-custom">
-      <h3><i class="fa-solid fa-seedling"></i> Cultiu ecològic</h3>
-      <p>Conèixer les característiques del sistema de producció ecològic i les seves pràctiques agrícoles.</p>
+    <div class="logo">
+      🍌 PROJECTE PLÀTAN
     </div>
 
-    <div class="card-custom">
-      <h3><i class="fa-solid fa-tractor"></i> Cultiu convencional</h3>
-      <p>Estudiar com funciona la producció convencional i quines pràctiques agrícoles utilitza.</p>
+    <div>
+      <a href="./index.html">Inici</a>
+      <a href="./IA/index.html">IA</a>
+      <a href="./T/index.html">Investigació</a>
+
+      <button
+        class="theme-btn"
+        id="themeToggle"
+        type="button"
+        aria-label="Canviar el tema de color"
+        aria-pressed="false">
+        <i class="fa-solid fa-moon"></i>
+      </button>
     </div>
 
-    <div class="card-custom">
-      <h3><i class="fa-solid fa-microscope"></i> Comparació</h3>
-      <p>Investigar la composició nutricional dels plàtans i comparar les dades disponibles.</p>
-    </div>
-  </div>
-</section>
+  </nav>
 
-<section class="section">
-  <h2>Les dues parts del projecte</h2>
-  <div class="cards">
-    <div class="card-custom">
-      <h3>🤖 Investigació amb IA</h3>
-      <p>Consulta la informació obtinguda amb intel·ligència artificial sobre el plàtan.</p>
-      <a href="IA/index.html" class="main-btn">Veure apartat IA</a>
-    </div>
+  <main>
 
-    <div class="card-custom">
-      <h3>📚 Investigació científica</h3>
-      <p>Consulta l'apartat dedicat a la recerca científica i a les fonts acadèmiques.</p>
-      <a href="T/index.html" class="main-btn">Veure investigació</a>
-    </div>
-  </div>
-</section>
+    <!-- PORTADA -->
+    <header class="hero">
 
-<footer>
-  <strong>Projecte científic: plàtan ecològic i convencional 🍌</strong>
-  <p class="mb-0 mt-2">Treball de recerca · DIGI</p>
-</footer>
+      <div class="banana">🍌</div>
+
+      <h1>Estudi del plàtan ecològic i convencional</h1>
+
+      <p>
+        Una investigació científica sobre la composició nutricional
+        i les diferències entre els dos sistemes de cultiu.
+      </p>
+
+      <a href="./T/index.html" class="main-btn">
+        Accedir a la investigació
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+    </header>
+
+    <!-- PRESENTACIÓ -->
+    <section class="section" id="presentacio">
+
+      <h2>Presentació del projecte</h2>
+
+      <p class="section-description">
+        Aquest projecte té com a objectiu estudiar el plàtan i comparar
+        el cultiu ecològic amb el convencional. Ens interessa conèixer
+        la seva composició nutricional i investigar si existeixen
+        diferències entre els dos tipus de producció.
+      </p>
+
+    </section>
+
+    <!-- OBJECTIUS -->
+    <section class="section" id="objectius">
+
+      <h2>Objectius de la investigació</h2>
+
+      <div class="cards">
+
+        <article class="card-custom">
+
+          <h3>
+            <i class="fa-solid fa-seedling"></i>
+            Cultiu ecològic
+          </h3>
+
+          <p>
+            Conèixer les característiques del sistema de producció
+            ecològic i les seves pràctiques agrícoles.
+          </p>
+
+        </article>
+
+        <article class="card-custom">
+
+          <h3>
+            <i class="fa-solid fa-tractor"></i>
+            Cultiu convencional
+          </h3>
+
+          <p>
+            Estudiar com funciona la producció convencional
+            i quines pràctiques agrícoles utilitza.
+          </p>
+
+        </article>
+
+        <article class="card-custom">
+
+          <h3>
+            <i class="fa-solid fa-microscope"></i>
+            Comparació
+          </h3>
+
+          <p>
+            Investigar la composició nutricional dels plàtans
+            i comparar les dades disponibles.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- PARTS DEL PROJECTE -->
+    <section class="section" id="investigacions">
+
+      <h2>Les dues parts del projecte</h2>
+
+      <div class="cards">
+
+        <article class="card-custom project-card">
+
+          <h3>
+            🤖 Investigació amb IA
+          </h3>
+
+          <p>
+            Consulta la informació obtinguda amb intel·ligència
+            artificial sobre el plàtan i la seva composició.
+          </p>
+
+          <a href="./IA/index.html" class="main-btn">
+            Veure apartat IA
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        </article>
+
+        <article class="card-custom project-card">
+
+          <h3>
+            📚 Investigació científica
+          </h3>
+
+          <p>
+            Consulta l'apartat dedicat a la recerca científica,
+            les fonts acadèmiques i l'anàlisi de la informació.
+          </p>
+
+          <a href="./T/index.html" class="main-btn">
+            Veure investigació
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- PEU DE PÀGINA -->
+  <footer>
+
+    <strong>
+      Projecte científic: plàtan ecològic i convencional 🍌
+    </strong>
+
+    <p class="mb-0 mt-2">
+      Treball de recerca · DIGI
+    </p>
+
+    <p class="mb-0">
+      Estudi comparatiu dels sistemes de cultiu.
+    </p>
+
+  </footer>
+
+  <!-- MODE FOSC -->
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+
+    themeToggle.addEventListener("click", function () {
+
+      const isDark = document.body.classList.toggle("dark");
+
+      themeToggle.innerHTML = isDark
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+
+      themeToggle.setAttribute("aria-pressed", isDark);
+
+    });
+  </script>
 
 </body>
 </html>
-
