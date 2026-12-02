@@ -4,26 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5c542">
-  <meta name="description" content="Anàlisi del plàtan ecològic i convencional amb intel·ligència artificial.">
-  <title>Anàlisi amb IA | Plàtan ecològic i convencional</title>
+  <meta name="description" content="Recerca científica sobre el plàtan ecològic i convencional.">
+  <title>Recerca científica | Plàtan ecològic i convencional</title>
   <style>
     :root{--gold:#f5c542;--gold2:#fff0b3;--ink:#252319;--paper:#fffdf6;--muted:#6d6859;--card:#fff;--line:#eadfbf}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
     body.dark{--paper:#171711;--ink:#f7f1df;--muted:#c3bda9;--card:#242319;--line:#48412c}
-    .wrap{width:min(1050px,92%);margin:auto}header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+    .wrap{width:min(1100px,92%);margin:auto}header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
     nav{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{text-decoration:none;font-weight:900}.brand span{color:#b48600}
     .links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.links a{font-weight:700;text-decoration:none}.links a:hover{color:#a47700}
     button{border:0;border-radius:999px;background:var(--gold);color:#241e0d;padding:10px 16px;font-weight:800;cursor:pointer}
     .hero{padding:65px 0;background:linear-gradient(130deg,#fff1b8,#f5c542);color:#29210b}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.8rem;font-weight:800}
-    h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.1;margin:12px 0}.hero p{max-width:740px;font-size:1.1rem}
-    main{padding:45px 0}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:25px;margin:20px 0;box-shadow:0 10px 28px #5c481010}
-    h2{font-size:1.65rem;margin:0 0 12px}h3{margin-bottom:5px}.muted{color:var(--muted)}
+    h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.1;margin:12px 0}.hero p{max-width:760px;font-size:1.1rem}
+    main{padding:42px 0}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:25px;margin:20px 0;box-shadow:0 10px 28px #5c481010}
+    h2{font-size:1.65rem;margin:0 0 12px}h3{margin:20px 0 7px}.muted{color:var(--muted)}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.mini{background:var(--gold2);color:#302608;border-radius:16px;padding:18px}
-    .mini strong{display:block;font-size:1.1rem}.tag{display:inline-block;background:var(--gold2);color:#493700;border-radius:30px;padding:5px 12px;font-size:.85rem;font-weight:800}
-    .notice{border-left:5px solid var(--gold);padding:15px 18px;background:var(--card);border-radius:8px}
-    a{color:inherit} .back{display:inline-block;margin:12px 0;font-weight:800;text-decoration:none;color:#a47700}
+    .mini strong{display:block;font-size:1.1rem}.notice{border-left:5px solid var(--gold);padding:15px 18px;background:var(--card);border-radius:8px}
+    table{width:100%;border-collapse:collapse;margin:18px 0;min-width:650px}th,td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}th{background:var(--gold2);color:#302608}
+    .table-scroll{overflow-x:auto;border-radius:12px}.tag{display:inline-block;background:var(--gold2);color:#493700;border-radius:30px;padding:5px 12px;font-size:.85rem;font-weight:800}
+    .back{display:inline-block;margin:12px 0;font-weight:800;text-decoration:none;color:#a47700}
     footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem}
-    @media(max-width:600px){nav{padding:14px 0}.links{gap:12px}}
+    @media(max-width:600px){nav{padding:14px 0}.links{gap:12px}.panel{padding:19px}}
   </style>
 </head>
 <body>
@@ -32,8 +33,8 @@
     <a class="brand" href="../index.html">🍌 <span>PLÀTAN</span> · PROJECTE</a>
     <div class="links">
       <a href="../index.html">Inici</a>
-      <a href="./index.html">IA</a>
-      <a href="../t/index.html">Recerca científica</a>
+      <a href="../ia/index.html">Intel·ligència artificial</a>
+      <a href="./index.html">Recerca científica</a>
       <button id="theme" type="button">◐ Tema</button>
     </div>
   </nav>
@@ -41,62 +42,88 @@
 
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Apartat 01 · Intel·ligència artificial</div>
-    <h1>Què ens aporta la IA?</h1>
-    <p>En aquest apartat s'organitza la informació obtinguda mitjançant una eina d'intel·ligència artificial sobre el plàtan ecològic i el convencional. Aquesta informació s'ha de contrastar amb fonts científiques.</p>
-    <span class="tag">Anàlisi i contrast d'informació</span>
+    <div class="eyebrow">Apartat 02 · Investigació</div>
+    <h1>La recerca científica</h1>
+    <p>Estudiem què indiquen les publicacions científiques sobre la composició del plàtan ecològic i convencional, i com es poden comparar els resultats de manera rigorosa.</p>
+    <span class="tag">Fonts · Dades · Comparació</span>
   </div>
 </section>
 
 <main class="wrap">
   <section class="panel">
-    <h2>Objectiu</h2>
-    <p>L'objectiu és utilitzar la intel·ligència artificial com a eina de suport per identificar possibles diferències entre el plàtan ecològic i el convencional, especialment pel que fa a la composició nutricional i als compostos bioactius.</p>
-    <p class="muted">La IA ajuda a orientar la recerca, però no substitueix els articles científics ni les dades experimentals.</p>
+    <h2>1. Objectiu de la recerca</h2>
+    <p>Comparar la informació científica disponible sobre el plàtan ecològic i el convencional, centrant-nos en els components nutricionals i els compostos bioactius que hagin estat analitzats en estudis fiables.</p>
+    <p class="muted">Perquè la comparació sigui vàlida, cal tenir en compte la varietat del plàtan, el grau de maduració, l'origen, les condicions de conservació i el mètode d'anàlisi.</p>
   </section>
 
   <section class="panel">
-    <h2>Aspectes que s'investiguen</h2>
-    <div class="grid">
-      <div class="mini"><strong>Vitamines</strong>Vitamina C i vitamines del grup B, quan les fonts aportin dades comparables.</div>
-      <div class="mini"><strong>Minerals</strong>Potassi, magnesi i altres minerals analitzats en els estudis.</div>
-      <div class="mini"><strong>Fibra i sucres</strong>Components nutricionals que poden variar segons la varietat i la maduració.</div>
-      <div class="mini"><strong>Compostos bioactius</strong>Polifenols i altres substàncies estudiades per la seva activitat antioxidant.</div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>Com s'ha d'utilitzar la informació de la IA?</h2>
+    <h2>2. Metodologia</h2>
     <ol>
-      <li>Formular preguntes clares sobre els mateixos components per als dos tipus de plàtan.</li>
-      <li>Guardar les respostes i indicar quina eina s'ha utilitzat i quan s'ha consultat.</li>
-      <li>Comprovar les afirmacions amb articles científics i fonts fiables.</li>
-      <li>Descartar o marcar les afirmacions que no es puguin verificar.</li>
-      <li>Comparar només dades que utilitzin unitats, mostres i mètodes compatibles.</li>
+      <li>Buscar articles científics relacionats amb el plàtan i els sistemes de producció ecològic i convencional.</li>
+      <li>Seleccionar estudis que indiquin clarament quines mostres s'han analitzat i quin mètode s'ha utilitzat.</li>
+      <li>Extreure les dades dels components que siguin rellevants per a l'objectiu del treball.</li>
+      <li>Registrar les unitats, la mida de la mostra i la informació estadística disponible.</li>
+      <li>Comparar els resultats només quan les condicions dels estudis permetin fer-ho.</li>
     </ol>
   </section>
 
   <section class="panel">
-    <h2>Resultats obtinguts amb IA</h2>
-    <p>Afegeix aquí les respostes reals que hagis obtingut. Perquè l'apartat sigui rigorós, no presentis com a resultat una dada que no aparegui a la resposta original o que no s'hagi pogut comprovar.</p>
-    <div class="notice"><strong>Espai per completar:</strong> enganxa aquí un resum de les respostes de la IA, les preguntes que li has fet i la data de consulta.</div>
+    <h2>3. Components estudiats</h2>
+    <div class="grid">
+      <div class="mini"><strong>Vitamines</strong>Vitamina C i vitamines del grup B, si els articles en presenten dades.</div>
+      <div class="mini"><strong>Minerals</strong>Potassi, magnesi i altres minerals mesurats.</div>
+      <div class="mini"><strong>Fibra i sucres</strong>Components relacionats amb la composició nutricional.</div>
+      <div class="mini"><strong>Polifenols</strong>Compostos bioactius estudiats en relació amb l'activitat antioxidant.</div>
+    </div>
+  </section>
+
+  <section class="panel" id="comparacio">
+    <h2>4. Taula comparativa de resultats</h2>
+    <p>Completa la taula amb les dades extretes dels articles científics. Mantén les unitats originals i indica la referència de cada dada.</p>
+    <div class="notice"><strong>Important:</strong> no s'han d'omplir les caselles amb estimacions. Si un article no aporta una dada, escriu «No disponible».</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Plàtan ecològic</th><th>Plàtan convencional</th><th>Unitat</th><th>Font</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Vitamina C</td><td>Per completar</td><td>Per completar</td><td>Segons l'article</td><td>Referència</td></tr>
+          <tr><td>Vitamina B</td><td>Per completar</td><td>Per completar</td><td>Segons l'article</td><td>Referència</td></tr>
+          <tr><td>Potassi</td><td>Per completar</td><td>Per completar</td><td>Segons l'article</td><td>Referència</td></tr>
+          <tr><td>Magnesi</td><td>Per completar</td><td>Per completar</td><td>Segons l'article</td><td>Referència</td></tr>
+          <tr><td>Fibra</td><td>Per completar</td><td>Per completar</td><td>Segons l'article</td><td>Referència</td></tr>
+          <tr><td>Polifenols</td><td>Per completar</td><td>Per completar</td><td>Segons l'article</td><td>Referència</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="panel">
-    <h2>Limitacions de la intel·ligència artificial</h2>
+    <h2>5. Anàlisi estadística</h2>
+    <p>Si les dades disponibles ho permeten, es pot utilitzar una prova t de Student per estudiar si la diferència entre dues mitjanes és estadísticament significativa.</p>
     <ul>
-      <li>Pot donar informació incompleta o incorrecta.</li>
-      <li>Pot barrejar resultats de varietats o condicions de cultiu diferents.</li>
-      <li>No sempre identifica clarament l'origen de les dades.</li>
-      <li>Una resposta de la IA no és una prova científica per si mateixa.</li>
+      <li><strong>Mitjana:</strong> valor mitjà de les observacions.</li>
+      <li><strong>Desviació estàndard (SD):</strong> indica com de disperses són les dades.</li>
+      <li><strong>Mida de la mostra (N):</strong> nombre d'observacions analitzades.</li>
+      <li><strong>Valor p:</strong> ajuda a valorar si la diferència observada és compatible amb la hipòtesi nul·la, segons el nivell de significació establert.</li>
     </ul>
+    <div class="notice">No es pot calcular ni interpretar una prova t correctament sense les dades adequades i sense comprovar que les condicions de la prova es compleixen. No inventis valors de p.</div>
   </section>
 
   <section class="panel">
-    <h2>Conclusió de l'apartat</h2>
-    <p>La intel·ligència artificial és útil per començar una investigació, ordenar idees i proposar aspectes que cal estudiar. Tot i això, les conclusions del projecte s'han de basar en dades verificables i en fonts científiques.</p>
-    <a class="back" href="../t/index.html">Continuar cap a la recerca científica →</a>
+    <h2>6. Conclusions</h2>
+    <p>Escriu aquí les conclusions que es puguin justificar amb les dades de la taula i els articles consultats. Indica si els estudis coincideixen, si hi ha resultats diferents i quines limitacions poden afectar la comparació.</p>
+    <p class="muted">Una conclusió correcta també pot ser que les dades disponibles no permeten afirmar que un tipus de plàtan tingui més nutrients que l'altre.</p>
   </section>
+
+  <section class="panel">
+    <h2>7. Bibliografia</h2>
+    <p>Afegeix aquí totes les publicacions realment consultades, amb les dades necessàries per identificar-les. Utilitza el format APA 7 i inclou el DOI o l'enllaç quan estigui disponible.</p>
+    <div class="notice"><strong>Plantilla APA 7:</strong><br>Cognom, A. A., &amp; Cognom, B. B. (Any). Títol de l'article. <em>Nom de la revista, volum</em>(número), pàgines. DOI</div>
+    <p><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Obrir Google Acadèmic per cercar articles científics ↗</a></p>
+  </section>
+
+  <a class="back" href="../ia/index.html">← Tornar a l'apartat d'IA</a><br>
   <a class="back" href="../index.html">← Tornar a l'inici</a>
 </main>
 
@@ -106,3 +133,4 @@
 </script>
 </body>
 </html>
+
