@@ -3,410 +3,120 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffdf5">
-
-  <title>Intel·ligència artificial | Malak</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>La banana i la IA</title>
 
   <style>
-    :root {
-      --yellow: #f5c842;
-      --yellow-dark: #e5b72d;
-      --cream: #fffdf5;
-      --text: #252525;
-      --muted: #6d6a60;
-      --card: #ffffff;
-      --border: #eee5c9;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
     body {
       margin: 0;
-      background: var(--cream);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      transition: background .3s, color .3s;
+      font-family: Arial, sans-serif;
+      color: #555;
+      background: white;
+      line-height: 1.6;
     }
 
-    h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
+    header {
+      padding: 12px 32px;
+      border-bottom: 1px solid #eee;
+      font-size: 23px;
+      color: #705681;
     }
 
-    .navbar {
-      background: rgba(255, 253, 245, .96);
-      border-bottom: 1px solid var(--border);
-      padding: 15px 0;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      backdrop-filter: blur(12px);
-    }
-
-    .navbar-brand {
-      font-weight: 700;
-      color: var(--text);
-      font-size: 1.15rem;
-    }
-
-    .navbar-brand:hover {
-      color: var(--yellow-dark);
-    }
-
-    .nav-link {
-      color: var(--text);
-      font-weight: 500;
-      margin-left: 12px;
-    }
-
-    .nav-link:hover {
-      color: #b88c12;
-    }
-
-    .theme-btn {
-      background: var(--yellow);
-      border: none;
-      border-radius: 30px;
-      padding: 9px 16px;
-      font-family: inherit;
-      font-weight: 600;
-      color: #252525;
-      transition: .2s;
-    }
-
-    .theme-btn:hover {
-      background: var(--yellow-dark);
-      transform: translateY(-2px);
-    }
-
-    .hero {
-      padding: 85px 0 75px;
-      background:
-        radial-gradient(circle at 85% 20%, rgba(245, 200, 66, .22), transparent 28%),
-        linear-gradient(135deg, #fffdf5 0%, #fff6d8 100%);
-    }
-
-    .hero-label {
-      display: inline-block;
-      background: #fff0b8;
-      color: #745600;
-      padding: 8px 15px;
-      border-radius: 30px;
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4.3rem);
-      line-height: 1.12;
-      font-weight: 800;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 span {
-      color: #d6a817;
-    }
-
-    .hero p {
-      max-width: 720px;
-      font-size: 1.08rem;
-      line-height: 1.8;
-      color: var(--muted);
-    }
-
-    .banana-decoration {
-      font-size: 110px;
+    nav {
       text-align: center;
-      filter: drop-shadow(0 12px 12px rgba(0,0,0,.10));
-    }
-
-    section {
-      padding: 70px 0;
-    }
-
-    .section-label {
-      color: #b88c12;
-      font-size: .8rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 4vw, 2.7rem);
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .section-text {
-      color: var(--muted);
-      line-height: 1.8;
-      max-width: 800px;
-    }
-
-    .info-box {
-      background: #fff5d5;
-      border: 1px solid #f1dfaa;
-      border-radius: 18px;
-      padding: 27px;
-      height: 100%;
-    }
-
-    .info-box h3 {
-      font-size: 1.35rem;
-      margin-bottom: 12px;
-    }
-
-    .info-box p {
-      color: #625c4b;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    .info-icon {
-      font-size: 32px;
-      margin-bottom: 15px;
-    }
-
-    .data-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 25px;
-      height: 100%;
-      box-shadow: 0 8px 25px rgba(80, 60, 0, .04);
-    }
-
-    .data-card h3 {
-      font-size: 1.3rem;
-      margin-bottom: 12px;
-    }
-
-    .data-card p {
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 0;
-    }
-
-    .table-wrap {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      overflow-x: auto;
-    }
-
-    .table {
-      margin: 0;
-      vertical-align: middle;
-    }
-
-    .table thead th {
-      background: #fff2c5;
-      color: #594512;
-      border-bottom: 1px solid #eadcae;
       padding: 14px;
+      border-bottom: 1px solid #eee;
     }
 
-    .table td {
-      padding: 13px;
-      color: var(--text);
+    nav a {
+      color: #705681;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 15px;
     }
 
-    .chart-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 25px;
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 930px;
+      margin: 38px auto;
+      padding: 0 22px;
+    }
+
+    .presentacio {
       text-align: center;
+      margin-bottom: 45px;
     }
 
-    .chart-box img {
-      display: block;
-      width: 100%;
-      max-width: 850px;
-      height: auto;
-      margin: 15px auto;
-      border-radius: 12px;
+    h1 {
+      color: #554064;
+      font-size: 30px;
+      font-weight: 500;
+      margin-bottom: 25px;
     }
 
-    .chart-placeholder {
-      border: 2px dashed #dfc77b;
-      background: #fff9e8;
-      border-radius: 15px;
-      padding: 35px 20px;
-      color: #78652e;
-    }
-
-    .note {
-      background: #fff5d5;
-      border-left: 5px solid var(--yellow);
-      border-radius: 10px;
-      padding: 18px 22px;
-      color: #625c4b;
-      line-height: 1.7;
-    }
-
-    .source-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      line-height: 1.8;
-    }
-
-    .source-box a {
-      color: #9b7410;
-      overflow-wrap: anywhere;
-    }
-
-    .bottom-nav {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+    h2 {
+      color: #705681;
+      font-size: 22px;
+      font-weight: 500;
       margin-top: 35px;
     }
 
-    .main-btn {
-      display: inline-block;
-      background: var(--yellow);
-      color: #252525;
-      text-decoration: none;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      transition: .2s;
+    p {
+      font-size: 16px;
+      margin-bottom: 18px;
     }
 
-    .main-btn:hover {
-      background: var(--yellow-dark);
-      color: #252525;
-      transform: translateY(-2px);
+    img {
+      display: block;
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      margin: 30px auto;
+      border-radius: 5px;
+    }
+
+    .enllacos {
+      margin-top: 35px;
+      text-align: center;
+    }
+
+    .enllacos a {
+      display: inline-block;
+      color: #705681;
+      border: 1px solid #d9cddd;
+      padding: 10px 20px;
+      margin: 8px;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    .enllacos a:hover {
+      background: #f5f0f7;
     }
 
     footer {
-      background: #252525;
-      color: #f8f2df;
-      padding: 25px 0;
       text-align: center;
-      font-size: .9rem;
+      border-top: 1px solid #eee;
+      padding: 20px;
+      margin-top: 50px;
+      color: #888;
+      font-size: 14px;
     }
 
-    footer p {
-      margin: 0;
-    }
-
-    /* MODE FOSC */
-
-    body.dark {
-      --cream: #171717;
-      --text: #f5f1e5;
-      --muted: #c1bbad;
-      --card: #242424;
-      --border: #3b382e;
-      background: var(--cream);
-      color: var(--text);
-    }
-
-    body.dark .navbar {
-      background: rgba(23, 23, 23, .96);
-      border-color: #3b382e;
-    }
-
-    body.dark .navbar-brand,
-    body.dark .nav-link {
-      color: var(--text);
-    }
-
-    body.dark .hero {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(245, 200, 66, .12), transparent 28%),
-        linear-gradient(135deg, #1b1b1b 0%, #292518 100%);
-    }
-
-    body.dark .hero-label {
-      background: #4a3b13;
-      color: #f5d875;
-    }
-
-    body.dark .hero p,
-    body.dark .section-text,
-    body.dark .data-card p {
-      color: var(--muted);
-    }
-
-    body.dark .info-box {
-      background: #302b1d;
-      border-color: #514522;
-    }
-
-    body.dark .info-box p {
-      color: #d0c7ae;
-    }
-
-    body.dark .info-box h3 {
-      color: #f5f1e5;
-    }
-
-    body.dark .data-card,
-    body.dark .table-wrap,
-    body.dark .chart-box,
-    body.dark .source-box {
-      background: var(--card);
-      border-color: var(--border);
-    }
-
-    body.dark .table thead th {
-      background: #4a3b13;
-      color: #f5d875;
-      border-color: #5b4b1d;
-    }
-
-    body.dark .table td {
-      color: var(--text);
-      background: #242424;
-      border-color: #3b382e;
-    }
-
-    body.dark .chart-placeholder {
-      background: #302b1d;
-      border-color: #66551e;
-      color: #e8d48e;
-    }
-
-    body.dark .note {
-      background: #302b1d;
-      color: #d0c7ae;
-    }
-
-    body.dark .source-box a {
-      color: #f5d875;
-    }
-
-    @media (max-width: 768px) {
-      .hero {
-        padding: 60px 0;
+    @media (max-width: 600px) {
+      header {
         text-align: center;
       }
 
-      .banana-decoration {
-        font-size: 85px;
-        margin-top: 25px;
+      nav a {
+        display: inline-block;
+        margin: 5px 8px;
       }
 
-      section {
-        padding: 50px 0;
+      h1 {
+        font-size: 25px;
       }
     }
   </style>
@@ -414,412 +124,133 @@
 
 <body>
 
-  <!-- MENÚ -->
-  <nav class="navbar navbar-expand-lg">
-    <div class="container">
-      <a class="navbar-brand" href="../index.html">🍌 MALAK · DIGI</a>
+  <header>La banana</header>
 
-      <button class="navbar-toggler" type="button"
-        data-bs-toggle="collapse" data-bs-target="#menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html">Inici</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="./index.html">Intel·ligència artificial</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../t/index.html">Recerca científica</a>
-          </li>
-          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-            <button class="theme-btn" id="themeToggle">🌙 Mode fosc</button>
-          </li>
-        </ul>
-      </div>
-    </div>
+  <nav>
+    <a href="../index.html">Inici</a>
+    <a href="./index.html">Intel·ligència artificial</a>
+    <a href="../t/index.html">Recerca científica</a>
   </nav>
 
-  <!-- PORTADA -->
-  <header class="hero">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-9">
-          <span class="hero-label">PART 1 · INTEL·LIGÈNCIA ARTIFICIAL</span>
+  <main>
 
-          <h1>
-            Què ens diu la IA sobre la <span>banana?</span>
-          </h1>
+    <div class="presentacio">
+      <h1>Informació sobre la banana amb intel·ligència artificial</h1>
 
-          <p>
-            En aquesta part del treball hem utilitzat la intel·ligència artificial
-            per buscar informació sobre la composició de la banana. Ens interessa
-            saber quins nutrients conté i si hi pot haver diferències entre les
-            bananes ecològiques i les convencionals.
-          </p>
-        </div>
-
-        <div class="col-lg-3">
-          <div class="banana-decoration">🍌</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- INTRODUCCIÓ -->
-  <section>
-    <div class="container">
-      <p class="section-label">Introducció</p>
-      <h2 class="section-title">Per què hem utilitzat la IA?</h2>
-
-      <p class="section-text">
-        Per començar la investigació, hem fet servir la intel·ligència artificial
-        com una eina per trobar i organitzar informació. Ens ha ajudat a conèixer
-        millor els nutrients de la banana i a entendre quins aspectes podíem
-        comparar.
-      </p>
-
-      <p class="section-text">
-        Tot i això, la informació que dona una IA s'ha de revisar. Per aquest
-        motiu, no hem de considerar totes les seves respostes com a dades
-        científiques comprovades. També és important consultar articles i fonts
-        fiables.
+      <p>
+        En aquesta part del treball hem utilitzat la intel·ligència artificial
+        per buscar informació sobre la banana i conèixer millor els nutrients
+        que conté.
       </p>
     </div>
-  </section>
 
-  <!-- NUTRIENTS -->
-  <section style="background:#fff9e8;">
-    <div class="container">
-      <div class="text-center mb-5">
-        <p class="section-label">Composició de la banana</p>
-        <h2 class="section-title">Quins nutrients podem trobar-hi?</h2>
+    <h2>Quins nutrients té la banana?</h2>
 
-        <p class="section-text mx-auto">
-          La banana conté diferents nutrients i substàncies que formen part
-          de la seva composició. Aquests són alguns dels que hem tingut en compte
-          en el treball.
-        </p>
-      </div>
+    <p>
+      La banana conté diferents nutrients que formen part d'una alimentació
+      variada. Alguns dels més coneguts són el potassi, el magnesi i les
+      vitamines C i B6.
+    </p>
 
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-4">
-          <div class="data-card">
-            <div class="info-icon">🍊</div>
-            <h3>Vitamina C</h3>
-            <p>
-              Ajuda a protegir les cèl·lules i participa en el funcionament
-              normal del sistema immunitari.
-            </p>
-          </div>
-        </div>
+    <p>
+      També conté fibra i altres substàncies vegetals, com els polifenols
+      i els carotenoides.
+    </p>
 
-        <div class="col-md-6 col-lg-4">
-          <div class="data-card">
-            <div class="info-icon">🌿</div>
-            <h3>Vitamina B6</h3>
-            <p>
-              Intervé en diferents processos del cos, com el metabolisme
-              de les proteïnes i el funcionament del sistema nerviós.
-            </p>
-          </div>
-        </div>
+    <h2>Les vitamines</h2>
 
-        <div class="col-md-6 col-lg-4">
-          <div class="data-card">
-            <div class="info-icon">⚡</div>
-            <h3>Potassi</h3>
-            <p>
-              És un mineral important per al funcionament dels músculs
-              i per mantenir l'equilibri de líquids.
-            </p>
-          </div>
-        </div>
+    <p>
+      La vitamina C és una substància que ajuda a protegir les cèl·lules.
+      La vitamina B6 participa en diferents funcions del nostre organisme,
+      com el metabolisme de les proteïnes.
+    </p>
 
-        <div class="col-md-6 col-lg-4">
-          <div class="data-card">
-            <div class="info-icon">🛡️</div>
-            <h3>Polifenols</h3>
-            <p>
-              Són compostos vegetals que poden tenir activitat antioxidant.
-              Es troben de manera natural en diferents fruites.
-            </p>
-          </div>
-        </div>
+    <h2>Els minerals</h2>
 
-        <div class="col-md-6 col-lg-4">
-          <div class="data-card">
-            <div class="info-icon">🥕</div>
-            <h3>Carotenoides</h3>
-            <p>
-              Són pigments naturals presents en alguns aliments vegetals.
-              Alguns tenen activitat antioxidant.
-            </p>
-          </div>
-        </div>
+    <p>
+      Un dels minerals més coneguts de la banana és el potassi. També hi
+      trobem magnesi, que participa en el funcionament normal dels músculs.
+    </p>
 
-        <div class="col-md-6 col-lg-4">
-          <div class="data-card">
-            <div class="info-icon">🧬</div>
-            <h3>Altres minerals</h3>
-            <p>
-              La banana també conté minerals com el magnesi i petites
-              quantitats d'altres elements.
-            </p>
-          </div>
-        </div>
-      </div>
+    <h2>Els compostos antioxidants</h2>
+
+    <p>
+      La banana també conté compostos vegetals com els polifenols i alguns
+      carotenoides. Aquestes substàncies poden tenir activitat antioxidant.
+    </p>
+
+    <h2>Comparació entre els dos tipus de cultiu</h2>
+
+    <p>
+      Una de les preguntes del nostre treball és si les bananes ecològiques
+      tenen una composició diferent de les convencionals.
+    </p>
+
+    <p>
+      No podem dir directament que una sigui millor que l'altra. La composició
+      pot canviar segons el tipus de banana, la maduració i les condicions
+      en què s'ha cultivat.
+    </p>
+
+    <h2>Valors nutricionals orientatius</h2>
+
+    <p>
+      A continuació es mostren alguns valors nutricionals aproximats de la
+      banana crua per cada 100 grams. Són valors generals i no una comparació
+      entre cultiu ecològic i convencional.
+    </p>
+
+    <p>
+      Energia: 89 kcal<br>
+      Hidrats de carboni: 22,8 g<br>
+      Fibra: 2,6 g<br>
+      Potassi: 358 mg<br>
+      Magnesi: 27 mg<br>
+      Vitamina C: 8,7 mg<br>
+      Vitamina B6: 0,367 mg
+    </p>
+
+    <p>
+      Font de consulta nutricional:
+      <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">
+        USDA FoodData Central
+      </a>.
+    </p>
+
+    <h2>Gràfic de les dades</h2>
+
+    <p>
+      Aquest gràfic serveix per veure les dades de manera més visual
+      i poder comparar millor els valors que hem recollit.
+    </p>
+
+    <img src="./grafico-banana.png"
+         alt="Gràfic de les dades nutricionals de la banana"
+         onerror="this.style.display='none'; document.getElementById('avis').style.display='block';">
+
+    <p id="avis" style="display:none; text-align:center; color:#888;">
+      Encara falta afegir la imatge del gràfic amb el nom grafico-banana.png.
+    </p>
+
+    <h2>Què hem après?</h2>
+
+    <p>
+      Amb aquesta part hem après que la banana conté diferents nutrients
+      i que hi ha diversos aspectes que podem estudiar. La intel·ligència
+      artificial ens ha ajudat a començar la investigació, però també
+      és important comprovar la informació amb fonts científiques.
+    </p>
+
+    <div class="enllacos">
+      <a href="../index.html">Tornar a l'inici</a>
+      <a href="../t/index.html">Continuar amb la recerca científica</a>
     </div>
-  </section>
 
-  <!-- COMPARACIÓ -->
-  <section>
-    <div class="container">
-      <p class="section-label">Comparació</p>
-      <h2 class="section-title">Ecològica o convencional?</h2>
+  </main>
 
-      <p class="section-text mb-4">
-        Una de les coses que volem investigar és si la manera de conrear
-        les bananes pot influir en la seva composició. Per fer-ho, hem de
-        comparar dades de mostres que s'hagin estudiat en condicions semblants.
-      </p>
-
-      <div class="row g-4">
-        <div class="col-md-6">
-          <div class="info-box">
-            <div class="info-icon">🌱</div>
-            <h3>Banana ecològica</h3>
-            <p>
-              Es produeix seguint les normes de l'agricultura ecològica,
-              que estableixen quins productes i pràctiques es poden utilitzar
-              durant el cultiu.
-            </p>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="info-box">
-            <div class="info-icon">🌾</div>
-            <h3>Banana convencional</h3>
-            <p>
-              Es conrea amb els mètodes habituals de l'agricultura convencional,
-              que poden incloure fertilitzants i productes fitosanitaris
-              autoritzats.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="note mt-4">
-        <strong>Una cosa important:</strong> no podem afirmar que una banana
-        sempre tingui més nutrients que l'altra només pel seu tipus de cultiu.
-        Els resultats també poden dependre de la varietat, la maduració,
-        el sòl i altres condicions.
-      </div>
-    </div>
-  </section>
-
-  <!-- DADES -->
-  <section style="background:#fff9e8;">
-    <div class="container">
-      <p class="section-label">Informació nutricional</p>
-      <h2 class="section-title">Valors nutricionals de la banana</h2>
-
-      <p class="section-text mb-4">
-        Per tenir una idea general de la composició de la banana, podem consultar
-        bases de dades nutricionals. La taula següent mostra alguns nutrients
-        habituals d'una banana crua per cada 100 grams.
-      </p>
-
-      <div class="table-wrap">
-        <div class="table-responsive">
-          <table class="table table-bordered">
-            <thead>
-              <tr>
-                <th>Nutrient</th>
-                <th>Quantitat aproximada per 100 g</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr>
-                <td>Energia</td>
-                <td>89 kcal</td>
-              </tr>
-              <tr>
-                <td>Hidrats de carboni</td>
-                <td>22,8 g</td>
-              </tr>
-              <tr>
-                <td>Fibra</td>
-                <td>2,6 g</td>
-              </tr>
-              <tr>
-                <td>Potassi</td>
-                <td>358 mg</td>
-              </tr>
-              <tr>
-                <td>Magnesi</td>
-                <td>27 mg</td>
-              </tr>
-              <tr>
-                <td>Vitamina C</td>
-                <td>8,7 mg</td>
-              </tr>
-              <tr>
-                <td>Vitamina B6</td>
-                <td>0,367 mg</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <p class="section-text mt-3">
-        Aquests valors són orientatius i corresponen a banana crua en general.
-        No són una comparació directa entre producció ecològica i convencional.
-      </p>
-    </div>
-  </section>
-
-  <!-- GRÀFIC -->
-  <section>
-    <div class="container">
-      <p class="section-label">Resultats visuals</p>
-      <h2 class="section-title">Gràfic de les dades</h2>
-
-      <p class="section-text mb-4">
-        En aquest apartat podem veure les dades representades en un gràfic.
-        Això ens permet observar millor els valors i comparar-los d'una manera
-        més visual.
-      </p>
-
-      <div class="chart-box">
-        <h3>Comparació nutricional de la banana</h3>
-
-        <img
-          src="./grafico-banana.png"
-          alt="Gràfic de comparació nutricional de la banana"
-          onerror="this.style.display='none'; document.getElementById('chartFallback').style.display='block';"
-        >
-
-        <div id="chartFallback" class="chart-placeholder" style="display:none;">
-          <div style="font-size:38px; margin-bottom:10px;">📊</div>
-          <strong>Encara falta afegir el gràfic</strong>
-          <p class="mb-0 mt-2">
-            Desa la imatge amb el nom <strong>grafico-banana.png</strong>
-            dins d'aquesta mateixa carpeta.
-          </p>
-        </div>
-
-        <p class="text-muted mt-3 mb-0">
-          La imatge del gràfic s'ha de desar dins de la carpeta IA.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONCLUSIÓ -->
-  <section style="background:#fff9e8;">
-    <div class="container">
-      <p class="section-label">Què hem après?</p>
-      <h2 class="section-title">Conclusió d'aquesta part</h2>
-
-      <p class="section-text">
-        Amb aquesta primera part hem pogut conèixer millor els nutrients
-        de la banana i veure quins aspectes podem estudiar. La intel·ligència
-        artificial ens ha servit per començar a buscar informació i ordenar-la.
-      </p>
-
-      <p class="section-text">
-        Tot i això, encara necessitem consultar estudis científics per comprovar
-        si les diferències que trobem entre les bananes ecològiques i les
-        convencionals estan realment demostrades.
-      </p>
-
-      <div class="note mt-4">
-        La informació de la IA és un punt de partida. Per arribar a conclusions
-        més segures, cal comparar-la amb dades d'investigacions científiques.
-      </div>
-
-      <div class="bottom-nav">
-        <a href="../index.html" class="main-btn">← Tornar a l'inici</a>
-        <a href="../t/index.html" class="main-btn">Continuar amb la recerca →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FONTS -->
-  <section>
-    <div class="container">
-      <p class="section-label">Fonts consultades</p>
-      <h2 class="section-title">D'on hem tret la informació?</h2>
-
-      <div class="source-box">
-        <p>
-          Per consultar informació nutricional general, es pot utilitzar
-          la base de dades FoodData Central del Departament d'Agricultura
-          dels Estats Units (USDA).
-        </p>
-
-        <p class="mb-0">
-          <strong>USDA FoodData Central:</strong><br>
-          <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">
-            https://fdc.nal.usda.gov/
-          </a>
-        </p>
-      </div>
-
-      <p class="section-text mt-3">
-        Les dades nutricionals s'han de revisar a la font original abans
-        d'utilitzar-les com a resultats definitius del treball.
-      </p>
-    </div>
-  </section>
-
-  <!-- PEU DE PÀGINA -->
   <footer>
-    <div class="container">
-      <p>Malak · Projecte DIGI · Estudi de la banana (Musa spp.)</p>
-    </div>
+    Malak · Projecte DIGI · Estudi de la banana
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script>
-    const themeToggle = document.getElementById("themeToggle");
-
-    function updateThemeButton() {
-      if (document.body.classList.contains("dark")) {
-        themeToggle.textContent = "☀️ Mode clar";
-      } else {
-        themeToggle.textContent = "🌙 Mode fosc";
-      }
-    }
-
-    const savedTheme = localStorage.getItem("banana-theme");
-
-    if (savedTheme === "dark") {
-      document.body.classList.add("dark");
-    }
-
-    updateThemeButton();
-
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-
-      if (document.body.classList.contains("dark")) {
-        localStorage.setItem("banana-theme", "dark");
-      } else {
-        localStorage.setItem("banana-theme", "light");
-      }
-
-      updateThemeButton();
-    });
-  </script>
 
 </body>
 </html>
