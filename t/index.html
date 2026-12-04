@@ -28,7 +28,9 @@ window.MathJax = {
     --gris: #f5f5f5;
     --text: #1a1a1a;
   }
+
   * { box-sizing: border-box; }
+
   body {
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     max-width: 1000px;
@@ -38,9 +40,27 @@ window.MathJax = {
     color: var(--text);
     background: #fafafa;
   }
-  h1 { color: var(--verd-fosc); border-bottom: 3px solid var(--verd); padding-bottom: .3rem; font-size: 1.4rem; }
-  h2 { color: var(--verd); margin-top: 1.8rem; font-size: 1.15rem; border-left: 4px solid var(--verd); padding-left: .6rem; }
-  h3 { color: var(--verd-fosc); font-size: 1.02rem; margin-top: 1.2rem; }
+
+  h1 {
+    color: var(--verd-fosc);
+    border-bottom: 3px solid var(--verd);
+    padding-bottom: .3rem;
+    font-size: 1.4rem;
+  }
+
+  h2 {
+    color: var(--verd);
+    margin-top: 1.8rem;
+    font-size: 1.15rem;
+    border-left: 4px solid var(--verd);
+    padding-left: .6rem;
+  }
+
+  h3 {
+    color: var(--verd-fosc);
+    font-size: 1.02rem;
+    margin-top: 1.2rem;
+  }
 
   .box {
     background: #fff;
@@ -50,10 +70,28 @@ window.MathJax = {
     border-radius: 0 8px 8px 0;
     box-shadow: 0 1px 4px rgba(0,0,0,.08);
   }
-  .box.nota { background: var(--groc); border-left-color: var(--taronja); font-size: .93rem; }
-  .box.result { background: var(--verd-clar); border-left-color: var(--verd-fosc); font-weight: 600; }
-  .box.avís { background: var(--vermell-clar); border-left-color: var(--vermell); }
-  .box.info { background: var(--blau-clar); border-left-color: var(--blau); }
+
+  .box.nota {
+    background: var(--groc);
+    border-left-color: var(--taronja);
+    font-size: .93rem;
+  }
+
+  .box.result {
+    background: var(--verd-clar);
+    border-left-color: var(--verd-fosc);
+    font-weight: 600;
+  }
+
+  .box.avís {
+    background: var(--vermell-clar);
+    border-left-color: var(--vermell);
+  }
+
+  .box.info {
+    background: var(--blau-clar);
+    border-left-color: var(--blau);
+  }
 
   .taula-wrap {
     overflow-x: auto;
@@ -63,12 +101,14 @@ window.MathJax = {
     background: #fff;
     margin: 1rem 0;
   }
+
   table.resum {
     border-collapse: collapse;
     width: 100%;
     min-width: 520px;
     font-size: .92rem;
   }
+
   table.resum th,
   table.resum td {
     border: 1px solid #c8e6c9;
@@ -76,13 +116,20 @@ window.MathJax = {
     text-align: center;
     white-space: nowrap;
   }
+
   table.resum thead th {
     background: var(--verd);
     color: #fff;
     font-size: .9rem;
   }
-  table.resum tbody tr:nth-child(even) { background: var(--gris); }
-  table.resum tbody tr:hover { background: var(--verd-clar); }
+
+  table.resum tbody tr:nth-child(even) {
+    background: var(--gris);
+  }
+
+  table.resum tbody tr:hover {
+    background: var(--verd-clar);
+  }
 
   table.comparacio {
     border-collapse: collapse;
@@ -90,23 +137,45 @@ window.MathJax = {
     min-width: 540px;
     font-size: .92rem;
   }
+
   table.comparacio th,
   table.comparacio td {
     border: 1px solid #c8e6c9;
     padding: .5rem .6rem;
     text-align: center;
   }
+
   table.comparacio thead th {
     background: #37474f;
     color: #fff;
     font-size: .9rem;
   }
-  table.comparacio tbody tr.bil td:first-child { border-left: 4px solid var(--blau); }
-  table.comparacio tbody tr.uni td:first-child { border-left: 4px solid var(--vermell); }
-  table.comparacio tbody tr.bil { background: #e3f2fd; }
-  table.comparacio tbody tr.uni { background: #ffebee; }
-  .ok { color: #2e7d32; font-weight: 700; }
-  .no { color: #c62828; font-weight: 700; }
+
+  table.comparacio tbody tr.bil td:first-child {
+    border-left: 4px solid var(--blau);
+  }
+
+  table.comparacio tbody tr.uni td:first-child {
+    border-left: 4px solid var(--vermell);
+  }
+
+  table.comparacio tbody tr.bil {
+    background: #e3f2fd;
+  }
+
+  table.comparacio tbody tr.uni {
+    background: #ffebee;
+  }
+
+  .ok {
+    color: #2e7d32;
+    font-weight: 700;
+  }
+
+  .no {
+    color: #c62828;
+    font-weight: 700;
+  }
 
   .calc {
     background: #fff;
@@ -116,6 +185,7 @@ window.MathJax = {
     margin: .8rem 0;
     overflow-x: auto;
   }
+
   .calc .et {
     font-size: .8rem;
     text-transform: uppercase;
@@ -131,72 +201,126 @@ window.MathJax = {
     gap: 1rem;
     margin: 1rem 0;
   }
+
   .dues-cols > div {
     background: #fff;
     border-radius: 8px;
     padding: 1rem;
     box-shadow: 0 1px 4px rgba(0,0,0,.08);
   }
-  .dues-cols .bil { border-top: 4px solid var(--blau); }
-  .dues-cols .uni { border-top: 4px solid var(--vermell); }
-  .dues-cols h4 { margin: 0 0 .5rem; font-size: 1rem; }
-  .dues-cols .bil h4 { color: var(--blau); }
-  .dues-cols .uni h4 { color: var(--vermell); }
-  @media (max-width: 640px) { .dues-cols { grid-template-columns: 1fr; } }
+
+  .dues-cols .bil {
+    border-top: 4px solid var(--blau);
+  }
+
+  .dues-cols .uni {
+    border-top: 4px solid var(--vermell);
+  }
+
+  .dues-cols h4 {
+    margin: 0 0 .5rem;
+    font-size: 1rem;
+  }
+
+  .dues-cols .bil h4 {
+    color: var(--blau);
+  }
+
+  .dues-cols .uni h4 {
+    color: var(--vermell);
+  }
+
+  @media (max-width: 640px) {
+    .dues-cols {
+      grid-template-columns: 1fr;
+    }
+  }
 
   @media (max-width: 600px) {
-    body { font-size: 15px; padding: 0 .6rem; }
-    h1 { font-size: 1.15rem; }
-    table.resum, table.comparacio { font-size: .82rem; min-width: 460px; }
-    table.resum th, table.resum td,
-    table.comparacio th, table.comparacio td { padding: .35rem .35rem; }
+    body {
+      font-size: 15px;
+      padding: 0 .6rem;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+    }
+
+    table.resum,
+    table.comparacio {
+      font-size: .82rem;
+      min-width: 460px;
+    }
+
+    table.resum th,
+    table.resum td,
+    table.comparacio th,
+    table.comparacio td {
+      padding: .35rem .35rem;
+    }
   }
 </style>
 </head>
+
 <body>
 
 <h1>Estudi de la banana ecològica i convencional</h1>
 
 <div class="box nota">
-  <strong>Context.</strong> Jo Nehal he trobat un article científic en <em>Google Acadèmic</em> que compara la qualitat nutricional i el contingut de compostos antioxidants de les
-  <strong>bananes ecològiques i convencionals</strong>.
 
-  En aquest estudi analitzaré si existeixen diferències entre les dues formes de producció de la banana, especialment pel que fa al contingut de compostos fenòlics i altres components nutricionals.
+  <strong>Context.</strong>
 
-  Comprovaré si les diferències que presenta l'article s'ajusten a un test estadístic, per exemple, la T de Student.
+  Jo, Malak, estudiaré les diferències entre la banana ecològica
+  i la convencional a partir d'articles científics trobats a
+  <em>Google Acadèmic</em>.
 
-  Per calcular la T de Student, necessitem 3 dades:
-  la mitjana de cada grup, la variabilitat de cada grup (SD = standard deviation, SEM = standard error of the mean) i el nombre d'aliments que s'han analitzat de cada grup (N).
+  L'objectiu és comprovar si existeixen diferències en la composició
+  nutricional de les dues formes de cultiu.
 
-  Per exemple, en el meu article de la banana, buscaré una taula o un gràfic on apareguin aquestes dades.
+  Em centraré especialment en les vitamines, els minerals,
+  els polifenols i els compostos antioxidants.
 
-  Aquesta és la imatge de la fórmula de la T de Student:
+  Per estudiar les dades estadísticament utilitzaré el test t de
+  Student o el test t de Welch, segons les característiques
+  de les mostres.
 
-  <img src="t.student.png" alt="Fórmula de la T de Student" style="max-width:100%;">
+  Per fer aquests càlculs necessitem tres dades principals:
+  la mitjana de cada grup, la variabilitat de cada grup
+  (SD = desviació estàndard) i el nombre de mostres (n).
 
-  L'article ha de donar la <strong>mitjana</strong>, la <strong>desviació estàndard (SD)</strong> i la <strong>mida de mostra (n)</strong> per a cada grup.
+  També cal conèixer si les dades de l'article permeten fer
+  una comparació estadística correcta.
 
-  Pots veure les dades de l'article en la següent captura de pantalla:
+</div>
 
-  <img src="taula.1.png" alt="Taula de dades de l'article científic" style="max-width:100%;">
+<div class="box info">
+  <strong>Article científic.</strong>
+
+  En aquest apartat s'incorporarà un estudi real sobre la
+  composició nutricional de la banana ecològica i convencional.
+
+  La referència bibliogràfica, els autors, l'any de publicació
+  i el DOI s'afegiran després de comprovar l'article original.
 
   <p>
-  La taula anterior prové de l'article científic que citem en estil APA7, que és molt utilitzat en educació i psicologia perquè va ser creat per l'Associació Americana de Psicologia. En la seva setena edició.
-  Enginyeria utilitza l'estil de cites IEEE, que és de l'Institut d'Enginyers Elèctrics i Electrònics.
-  Publicar en una revista científica pot suposar uns 3.000 $, encara que hi ha revistes gratuïtes i revistes híbrides en què pots decidir pagar o no pagar. Si pagues, tothom té accés a la revista i al teu article concret; si no ho fas, les persones poden haver de pagar per veure'l.
+    <strong>Referència APA7:</strong>
+    Pendent de completar amb l'article científic seleccionat.
   </p>
 
   <p>
-  <strong>Referència bibliogràfica:</strong> Aquí s'ha d'afegir l'autor, l'any, el títol i el DOI de l'article científic utilitzat per estudiar les bananes ecològiques i convencionals.
+    <strong>DOI:</strong>
+    Pendent de verificar.
   </p>
 </div>
 
 <!-- ============================================================ -->
 <h2>1. Dades extretes de l'article</h2>
 
-<div class="box info">
-  <strong>Important:</strong> Les dades següents s'han d'omplir amb els valors reals de l'article científic sobre la banana. No s'han d'utilitzar dades d'altres fruites.
-</div>
+<p>
+  En aquesta taula es recolliran les dades de l'article científic.
+  Les mitjanes, les desviacions estàndard i el nombre de mostres
+  s'han d'obtenir de l'estudi original.
+</p>
 
 <div class="taula-wrap">
   <table class="resum">
@@ -209,141 +333,224 @@ window.MathJax = {
         <th>Variància \(s^2\)</th>
       </tr>
     </thead>
+
     <tbody>
       <tr>
         <td>Ecològic (A)</td>
-        <td>Per completar</td>
-        <td>Per completar</td>
-        <td>Per completar</td>
-        <td>Per completar</td>
+        <td>Pendent</td>
+        <td>Pendent</td>
+        <td>Pendent</td>
+        <td>Pendent</td>
       </tr>
+
       <tr>
         <td>Convencional (B)</td>
-        <td>Per completar</td>
-        <td>Per completar</td>
-        <td>Per completar</td>
-        <td>Per completar</td>
+        <td>Pendent</td>
+        <td>Pendent</td>
+        <td>Pendent</td>
+        <td>Pendent</td>
       </tr>
     </tbody>
   </table>
 </div>
 
 <p>
-La variància es calcula elevant la desviació estàndard al quadrat:
-\(s^2 = SD^2\).
+  Les dades es podran expressar en mg/100 g, segons el nutrient
+  estudiat. És important utilitzar la mateixa unitat per als
+  dos grups.
 </p>
 
 <!-- ============================================================ -->
 <h2>2. Càlcul del test t de Welch</h2>
 
+<p>
+  El test t de Welch permet comparar les mitjanes de dos grups
+  independents quan no podem assumir que tenen la mateixa variància.
+</p>
+
 <div class="calc">
-  <div class="et">Estadístic t</div>
+  <div class="et">Estadístic t de Welch</div>
+
   \[
-  t = \frac{\bar{x}_A-\bar{x}_B}
-  {\sqrt{\dfrac{s_A^2}{n_A}+\dfrac{s_B^2}{n_B}}}
+  t =
+  \frac{\bar{x}_A-\bar{x}_B}
+  {\sqrt{\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}}}
   \]
 
   On:
+
   <ul>
     <li>\(\bar{x}_A\): mitjana de la banana ecològica.</li>
     <li>\(\bar{x}_B\): mitjana de la banana convencional.</li>
-    <li>\(s_A^2\): variància de la banana ecològica.</li>
-    <li>\(s_B^2\): variància de la banana convencional.</li>
-    <li>\(n_A\) i \(n_B\): nombre de mostres de cada grup.</li>
+    <li>\(s_A\) i \(s_B\): desviacions estàndard.</li>
+    <li>\(n_A\) i \(n_B\): nombre de mostres.</li>
   </ul>
 </div>
 
 <div class="calc">
   <div class="et">Graus de llibertat de Welch</div>
+
   \[
   df =
   \frac{
-  \left(\dfrac{s_A^2}{n_A}+\dfrac{s_B^2}{n_B}\right)^2
+  \left(\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}\right)^2
   }{
-  \dfrac{(s_A^2/n_A)^2}{n_A-1}
+  \frac{(s_A^2/n_A)^2}{n_A-1}
   +
-  \dfrac{(s_B^2/n_B)^2}{n_B-1}
+  \frac{(s_B^2/n_B)^2}{n_B-1}
   }
   \]
 
-  Aquest resultat permet determinar els graus de llibertat necessaris per consultar la taula de la distribució t.
+  El resultat servirà per consultar el valor crític de la
+  distribució t de Student.
+</div>
+
+<div class="box nota">
+  <strong>Important:</strong>
+
+  No es poden calcular els resultats numèrics fins que tinguem
+  les dades reals de l'article. Tampoc es pot afirmar que una
+  banana té més nutrients que l'altra sense comprovar els resultats.
 </div>
 
 <!-- ============================================================ -->
 <h2>3. Comparació amb la taula t (α = 0,05)</h2>
+
+<p>
+  Utilitzarem un nivell de significació del 5 %.
+  Això significa que compararem el resultat estadístic amb
+  el valor crític corresponent.
+</p>
 
 <div class="taula-wrap">
   <table class="comparacio">
     <thead>
       <tr>
         <th>Tipus de contrast</th>
-        <th>Valor crític \(t_{crit}\)</th>
+        <th>Valor crític</th>
         <th>Comparació</th>
         <th>Decisió</th>
       </tr>
     </thead>
+
     <tbody>
       <tr class="bil">
-        <td><strong>Bilateral</strong><br><span style="font-size:.8rem">(α/2 = 0,025)</span></td>
-        <td>Per calcular</td>
-        <td>Per calcular</td>
-        <td>Per determinar</td>
+        <td>
+          <strong>Bilateral</strong><br>
+          <span style="font-size:.8rem">
+            (α = 0,05)
+          </span>
+        </td>
+
+        <td>Pendent</td>
+        <td>Pendent</td>
+        <td>Pendent</td>
       </tr>
+
       <tr class="uni">
-        <td><strong>Unilateral</strong><br><span style="font-size:.8rem">(α = 0,05)</span></td>
-        <td>Per calcular</td>
-        <td>Per calcular</td>
-        <td>Per determinar</td>
+        <td>
+          <strong>Unilateral</strong><br>
+          <span style="font-size:.8rem">
+            (α = 0,05)
+          </span>
+        </td>
+
+        <td>Pendent</td>
+        <td>Pendent</td>
+        <td>Pendent</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-<p>
-La decisió dependrà del valor de t calculat, dels graus de llibertat i del tipus de contrast utilitzat.
-</p>
-
 <!-- ============================================================ -->
 <h2>4. Conclusions</h2>
 
 <div class="dues-cols">
+
   <div class="bil">
     <h4>Conclusió bilateral</h4>
+
     <p>
-      Amb un contrast <strong>bilateral</strong> (α = 0,05), compararem el valor de t calculat amb el valor crític corresponent.
+      El contrast bilateral permet comprovar si existeix
+      alguna diferència entre la banana ecològica i la
+      convencional, sense indicar prèviament quina hauria
+      de tenir més nutrients.
     </p>
+
     <p>
-      Si el valor absolut de t no supera el valor crític, no rebutjarem H₀. Per tant, no hi haurà evidència estadística suficient per afirmar que existeixen diferències en el contingut nutricional o antioxidant entre les bananes ecològiques i convencionals.
+      La conclusió dependrà del valor de t i del nivell
+      de significació obtingut en els càlculs.
     </p>
   </div>
+
   <div class="uni">
     <h4>Conclusió unilateral</h4>
+
     <p>
-      Si <strong>abans de veure les dades</strong> haguéssim formulat una hipòtesi direccional, per exemple:
-      \(H_1: \mu_{eco} > \mu_{conv}\), podríem utilitzar un contrast unilateral.
+      El contrast unilateral permet comprovar si un dels
+      dos grups presenta valors superiors a l'altre,
+      sempre que aquesta hipòtesi s'hagi establert
+      abans d'analitzar les dades.
     </p>
+
     <p>
-      Si el valor de t supera el valor crític, rebutjarem H₀ i conclourem que hi ha evidència estadística que la banana ecològica presenta un valor superior en la variable nutricional estudiada.
+      No es pot afirmar que la banana ecològica tingui
+      més nutrients sense tenir proves estadístiques
+      que ho demostrin.
     </p>
   </div>
+
 </div>
 
 <!-- ============================================================ -->
 <h2>5. Lliçó didàctica</h2>
 
 <div class="box avís">
-  <strong>⚠️ El mateix conjunt de dades pot donar conclusions diferents segons el tipus de contrast!</strong>
+
+  <strong>La importància de l'estadística en una investigació científica.</strong>
+
   <ul style="margin:.5rem 0 0">
-    <li><strong>Bilateral</strong> → més conservador, perquè permet detectar diferències en qualsevol direcció.</li>
-    <li><strong>Unilateral</strong> → permet comprovar una hipòtesi en una direcció concreta, però només és vàlid si la direcció s'havia decidit abans de mirar les dades.</li>
-    <li>Triar unilateral <em>després</em> de veure que el bilateral no és significatiu és <strong>mala praxi</strong> (infla el risc d'error tipus I).</li>
+    <li>
+      <strong>Mitjana:</strong> indica el valor mitjà de les dades.
+    </li>
+
+    <li>
+      <strong>Desviació estàndard:</strong> indica com de disperses
+      estan les dades.
+    </li>
+
+    <li>
+      <strong>Mida de mostra:</strong> indica quants aliments
+      s'han analitzat.
+    </li>
+
+    <li>
+      <strong>Test t de Student:</strong> permet comparar
+      les mitjanes de dos grups.
+    </li>
+
+    <li>
+      <strong>Significació estadística:</strong> ajuda a valorar
+      si una diferència observada podria explicar-se per l'atzar.
+    </li>
   </ul>
+
 </div>
 
 <div class="box result">
-  <strong>Resum en una línia:</strong> Compararem les bananes ecològiques i convencionals mitjançant el test t de Welch per determinar si existeixen diferències significatives en el contingut nutricional o antioxidant.
-  La conclusió dependrà de les dades reals de l'article científic i del tipus de contrast utilitzat.
+
+  <strong>Resum final:</strong>
+
+  L'objectiu d'aquest estudi és comparar la banana ecològica
+  i la convencional mitjançant dades científiques i eines
+  estadístiques.
+
+  Els resultats i les conclusions definitives s'afegiran
+  quan s'hagin verificat les dades de l'article científic.
+
 </div>
 
 </body>
 </html>
+
