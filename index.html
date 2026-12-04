@@ -1,395 +1,217 @@
 <!DOCTYPE html>
+<!--Aquest és un comentari html destinat a humans. HTML significa Llenguatge de Marques de HiperText.
+HiperText significa que va més enllà del text, imatges, videos, enllaços, gifs, stickers, audios, etc.-->
+
 <html lang="ca">
+  <!--La llengua utilitzada dins del còdi és català, si fos espanyol seria "es", anglès "en", alemany "de", francès "fr" -->
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projecte DIGI | La banana</title>
+  <!--Tots els HTML és divideixen en 2 parts "head" i "body". El head conté informació per la màquina i el body
+  conté informació per la persona-->
+  <meta charset="UTF-8">
+  <!--Meta vol dir metainformació es a dir informació sobre l'informació, Charset vol dir conjunt (set) de caràcters
+  (char) i (UTF.8) és un format que permet que surtin lletres com la "Ç" o la "Ñ" o "els accents" i un milió de caràcters i
+  emoticones diferents. UTF significa Unicode Transformation Formats de 8 bits.-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--És una metainformació que diu que tot el que veurem en aquesta pàgina s'adaptarà al tamany del dispositiu perquè
+  width és l'amplada i device-width vol dir que es veurà bé en un mòbil, tablet, PC, cinema, etc. Això es diu disseny
+  adaptable o "responsive design"-->
+ 
+  <title>Comparem IA i Google Acadèmic</title>
+  <!--"Title" es el títol de la pestanya del navegador-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!--La línia anterior fa que sigui posible crear un menú desplegable amb bootstrap i que les línies 26-74 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <!--Les pàgines web que començen amb "CDN" Content Delivery Network són molt importants en informàtica
+  i en codi perquè fan posible incloure en el nostre còdi una biblioteca. En aquest cas la biblioteca és
+  del tipus "CSS" Cascade Style Sheet= fulls D'estils en Cascada. Ho sabem perquè acaba en .CSS.
+  CSS és un llenguatge de programació diferent a HTML. Amb CSS podem canviar l'estil de la web, per
+  exemple: tipus de lletra, marges, la mida de la lletra, els colors, estil, etc. En canvi, amb HTML
+  programem només l'esquelet o l'estructura bàsica que uneix tot. Per últim, existeix el Javascript
+  que permet el comportament interactiu i els canvis. La suma de HTML+Javascript+CSS permet fer
+  quelsevol web. Els videojocs tindran molt Javascript. Per exemple: si nosaltres fosim una pàgina web
+  seriem l'esquelet seria = HTML, després CSS seria la nostra roba inclós la nostra carn i el Javascript
+  ens permetria respirar, moure, estudiar, etc. En una casa seria HTML = les bigues i les parets,
+  l'estil seria la pintura de les parets, i el Javascript seria l'alarma, el timbre, els llums o el rec
+  automàtic.-->
+  <style>
+    /*L'etiqueta de dalt significa que canviem de llenguatge i ara escrivim en CSS. Ara els comentaris
+    es posen amb un "asterisc" i una "barra inclinada" a diferència del comentaris de HTML. Que és
+    posava menor que "signe d'administració <!-- -->. Si porta asterisc barra en un comentari multilineal i si
+    porta només dos barres a l'inici és un comentari d'una linia per Javascript.*/
+    /*L'estructura del CSS no té menor que i major que. Sempre té l'estructura
+    etiqueta {
+    propietat1: valor1;
+    propietat2: valor2
+    }
+   
+    Exemples:
+    En el còdi HTML jo he escrit un títol: <h1> Estudiem la banana </h1>
+    h1 és una etiqueta de HTML que permet fer títols més grans, h2 faria el títol més petits fins h6 molt petit.
+    En el còdi CSS El que fem es modificar el HTML, si vul modificar el títol h1 en escriure:
+    h1{
+    color:pink;
+    font size:32px;
+    font family:100sans-serif;
+    }
+    Amb això hem aconseguit canviar l'estil del títol, concretament el color ara es rosa, abans era negre,
+    la mida és 32pixels i el tipus de lletra és sans-serif*/
+    /*Només hi han tres families de lletra, serien: sans-serif, serif i monospace. Els tres tipus de lletres de forma
+    diferent i tenen caracteristiques diferénts. La paraula Serif tradueix a vegades con "Serifa" però el nom correcte es "gràcia"
+    i serien els adornaments que tenen les lletres */
+ 
+   
+    /* 1. Submenús en mode fosc */
+    body[data-bs-theme="dark"] .dropdown-menu {
+      background-color: #2c2c2c !important;
+      border-color: #444;
+    }
+    body[data-bs-theme="dark"] .dropdown-item {
+      color: #f8f9fa !important;
+    }
+    body[data-bs-theme="dark"] .dropdown-item:hover,
+    body[data-bs-theme="dark"] .dropdown-item:focus {
+      background-color: #3c3c3c !important;
+      color: #ffffff !important;
+    }
 
-<style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: white;
-  color: #333;
-  line-height: 1.6;
-}
+    /* 2. Botó mode fosc/clar només icona */
+    #themeToggle {
+      border: none;
+      background: transparent;
+      font-size: 1.3rem;
+      color: inherit;
+    }
 
-header {
-  text-align: center;
-  padding: 45px 20px;
-  background: #fffbea;
-}
+    /* 3. Hamburguesa blanca en mode fosc */
+    .navbar-toggler {
+      border: none;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    body[data-bs-theme="dark"] .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
 
-header h1 {
-  color: #d6a900;
-  font-size: 35px;
-}
-
-.banana {
-  font-size: 65px;
-}
-
-header p {
-  max-width: 700px;
-  margin: auto;
-}
-
-nav {
-  background: #fff2bd;
-  padding: 15px;
-  text-align: center;
-}
-
-nav a {
-  color: #574600;
-  text-decoration: none;
-  margin: 10px;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: #d6a900;
-}
-
-main {
-  max-width: 950px;
-  margin: auto;
-  padding: 25px 20px;
-}
-
-section {
-  margin-bottom: 45px;
-}
-
-h2 {
-  color: #d6a900;
-  border-bottom: 2px solid #f3df8a;
-  padding-bottom: 8px;
-}
-
-h3 {
-  color: #a78300;
-}
-
-p {
-  font-size: 15px;
-}
-
-.tabla {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-}
-
-.tabla th {
-  background: #ffefad;
-  color: #594800;
-}
-
-.tabla th, .tabla td {
-  border: 1px solid #e6dcae;
-  padding: 11px;
-  text-align: center;
-}
-
-.tabla tr:nth-child(even) {
-  background: #fffdf3;
-}
-
-.bloque {
-  background: #fffbea;
-  padding: 18px;
-  margin: 15px 0;
-  border-left: 4px solid #e8c43e;
-}
-
-.boton {
-  display: inline-block;
-  background: #ffe99b;
-  color: #594800;
-  padding: 10px 17px;
-  text-decoration: none;
-  border-radius: 5px;
-  margin-top: 10px;
-  font-weight: bold;
-}
-
-.boton:hover {
-  background: #f5d65d;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #fff8df;
-  margin-top: 40px;
-  font-size: 13px;
-}
-
-@media(max-width:600px) {
-  header h1 {
-    font-size: 27px;
-  }
-
-  nav a {
-    display: inline-block;
-    margin: 6px;
-  }
-
-  .tabla {
-    font-size: 12px;
-  }
-
-  .tabla th, .tabla td {
-    padding: 7px 4px;
-  }
-}
-</style>
+    /* 4. Logo circular i adaptatiu */
+    .logo {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+    }
+    @media (max-width: 576px) {
+      .logo {
+        width: 30px;
+        height: 30px;
+      }
+    }
+    @media (min-width: 992px) {
+      .logo {
+        width: 50px;
+        height: 50px;
+      }
+    }
+  </style>
 </head>
+<body data-bs-theme="light">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top">
+    <div class="container-fluid">
+      <!-- 5. Logo i text -->
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="logo.png" alt="Logo" class="logo rounded-circle me-2">
+        <span class="fw-bold">Web De Nehal</span>
+      </a>
 
-<body>
+      <!-- Botó menú mòbil -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-<header>
-  <div class="banana">🍌</div>
-  <h1>La banana ecològica i convencional</h1>
-  <p>
-    Projecte d'investigació per comparar les característiques
-    nutricionals de la banana ecològica i convencional.
-  </p>
-  <p><strong>Projecte DIGI · 4t d'ESO</strong></p>
-</header>
+      <!-- Menú -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <!-- Prpjecte 1 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-diagram-project me-1"></i>Primer trimestre
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
+              <li><a class="dropdown-item" href="https://nelhatmi.github.io/ia"><i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació </a></li>
+              <li><a class="dropdown-item" href="https://nelhatmi.github.io/t"><i class="fa-solid fa-database me-1"></i> Analitzem informació </a></li>
+            </ul>
+          </li>
+          <!-- Projecte 2 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-folder-open me-1"></i> Segon trimestre
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
+              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-chart-line me-1"></i> Projecte 2.1</a></li>
+              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-cogs me-1"></i> Projecte 2.2</a></li>
+            </ul>
+          </li>
+        </ul>
+        <!-- Botó mode clar/fosc -->
+        <button id="themeToggle" class="ms-2"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
 
-<nav>
-  <a href="#projecte">Inici</a>
-  <a href="#objectius">Objectius</a>
-  <a href="#trimestres">Trimestres</a>
-  <a href="#metode">Metodologia</a>
-  <a href="#taules">Taules</a>
-  <a href="#recursos">Recursos</a>
-  <a href="ia/index.html">IA</a>
-  <a href="t/index.html">Estadística</a>
-</nav>
+  <!-- Contingut -->
+  <main class="container py-5">
+    <h1 class="display-5 fw-bold mb-4">Benvinguts als Projectes</h1>
+    <p class="lead">Soc Nehal de 4t ESO de l'<a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/">Institut Pompeu Fabra</a> de la matèria Digitalització</p>
+    Els temes que farem els tres trimestres són:
+    <ul>
+      <li><u>1r Trimestre</u>: l'objectiu és tenir un <b>esperit crític i científic</b> en la recerca d'informació comparant la informació
+        de <a href="https://scholar.google.com/?hl=ca">Google Acadèmic </a>
+        amb un model de llenguatge gegant
+           <i> LLM (Large Language Model) </i> que no és
+          intel·ligència artificial general perquè no existeix, perquè és intel·ligència artificial estreta.
+      Cada estudiant estudiarà una fruita o verdura diferent i compararem la banana ecològica i convencional.
+      En el meu cas, investigaré si hi ha diferències en els nutrients beneficiosos de la banana, com les vitamines,
+      els minerals, els sucres i la fibra.
 
-<main>
+      També estudiaré les diferències entre els fertilitzants i els pesticides que s'utilitzen en cada tipus de cultiu,
+      els possibles residus químics que poden quedar a la fruita i l'impacte ambiental de la producció.
 
-<section id="projecte">
-  <h2>1. Presentació del projecte</h2>
+      Per fer aquesta investigació compararé la informació obtinguda de Google Acadèmic, on consultaré articles
+      i estudis científics, amb les explicacions de ChatGPT, que m'ajudarà a comprendre els conceptes,
+      resumir la informació i organitzar les dades.
 
-  <p>
-    Aquest treball estudia la banana (<em>Musa</em> spp.)
-    i compara dos tipus de producció: l'ecològica i la
-    convencional.
-  </p>
+      Finalment, contrastaré les dues fonts per desenvolupar conclusions pròpies basades en l'evidència científica.</li>
 
-  <p>
-    La investigació utilitza informació de ChatGPT i
-    Google Acadèmic per estudiar diferents components
-    nutricionals i comprovar si existeixen diferències.
-  </p>
-</section>
+      <li><u>2n Trimestre</u>: l'objectiu és saber analitzar dades i treure conclusions pròpies.
+        Cada estudiant analitzarà la contaminació de una ciutat catalana diferent
+        des de l'1 de gener de 1991 fins al 31 de desembre de 2026, hora a hora i dia a dia.
+        També analitzarem com influencia la meteorología amb dades cada mitja hora desde els anys 90
+      Per últim ho relacionarem amb les infeccions respiratòries registrades cada dia des del 1 de gener de 2012
+      dels centres d'atenció primària de la meva ciutat que serà...</li>
 
-<section id="objectius">
-  <h2>2. Objectius</h2>
+       <li><u>3r Trimestre</u>: l'objectiu és ser creatiu utilitzant eines molt avançades de aprenentatge automàtic com ml5.js
+         que permetrà que quan jo miro la càmara del meu ordinador detecti els sentiments de la meva cara i canvii la forma o la cara del personatge de còmic que he triat.
+    </ul>
+    <p class="lead">Aquesta és una plantilla web amb menú desplegable, icones Font Awesome, mode clar i fosc, i disseny responsiu per mòbil i ordinador utilitzant Bootstrap 5.3.8.
+      Aquest és el punt de partida per editar tot i fer projectes amb el professor Francesc Pérez.</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Mode clar/fosc amb canvi d'icona
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('i');
 
-  <div class="bloque">
-    <h3>Cultiu ecològic</h3>
-    <p>
-      Estudiar les característiques de les bananas
-      produïdes amb agricultura ecològica.
-    </p>
-  </div>
-
-  <div class="bloque">
-    <h3>Cultiu convencional</h3>
-    <p>
-      Estudiar les característiques de les bananas
-      produïdes amb agricultura convencional.
-    </p>
-  </div>
-
-  <h3>Components que s'investigaran</h3>
-
-  <ul>
-    <li>Vitamines, especialment vitamina C i vitamines B.</li>
-    <li>Minerals com el potassi, el magnesi i el ferro.</li>
-    <li>Polifenols.</li>
-    <li>Carotenoides.</li>
-    <li>Altres compostos antioxidants.</li>
-  </ul>
-</section>
-
-<section id="trimestres">
-  <h2>3. Els tres trimestres</h2>
-
-  <h3>Primer trimestre: investigació científica</h3>
-  <p>
-    Comparació de la informació de ChatGPT amb els articles
-    científics de Google Acadèmic.
-  </p>
-  <a href="ia/index.html" class="boton">Veure apartat IA</a>
-
-  <h3>Segon trimestre: estadística</h3>
-  <p>
-    Organització de les dades en taules i gràfics,
-    càlcul de mitjanes i comparació de resultats.
-  </p>
-  <a href="t/index.html" class="boton">Veure estadística</a>
-
-  <h3>Tercer trimestre: creativitat</h3>
-  <p>
-    Creació d'un projecte final aplicant els coneixements
-    digitals adquirits durant el curs.
-  </p>
-</section>
-
-<section id="metode">
-  <h2>4. Metodologia</h2>
-
-  <ol>
-    <li>Buscar informació sobre la banana.</li>
-    <li>Consultar ChatGPT i Google Acadèmic.</li>
-    <li>Comprovar les dades amb els articles originals.</li>
-    <li>Organitzar els resultats en taules i gràfics.</li>
-    <li>Comparar els resultats i redactar conclusions.</li>
-  </ol>
-</section>
-
-<section id="taules">
-  <h2>5. Taules de la investigació</h2>
-
-  <p>
-    En aquesta investigació es compararan diferents
-    components de la banana. Les dades definitives
-    s'obtindran dels articles científics consultats.
-  </p>
-
-  <h3>Taula 1. Components estudiats</h3>
-
-  <table class="tabla">
-    <tr>
-      <th>Component</th>
-      <th>Què s'estudia?</th>
-    </tr>
-    <tr>
-      <td>Vitamina C</td>
-      <td>Contingut de vitamina</td>
-    </tr>
-    <tr>
-      <td>Potassi</td>
-      <td>Contingut mineral</td>
-    </tr>
-    <tr>
-      <td>Magnesi</td>
-      <td>Contingut mineral</td>
-    </tr>
-    <tr>
-      <td>Polifenols</td>
-      <td>Compostos vegetals</td>
-    </tr>
-    <tr>
-      <td>Carotenoides</td>
-      <td>Pigments naturals</td>
-    </tr>
-  </table>
-
-  <h3>Taula 2. Comparació dels cultius</h3>
-
-  <table class="tabla">
-    <tr>
-      <th>Característica</th>
-      <th>Ecològica</th>
-      <th>Convencional</th>
-    </tr>
-    <tr>
-      <td>Sistema de cultiu</td>
-      <td>Producció ecològica</td>
-      <td>Producció convencional</td>
-    </tr>
-    <tr>
-      <td>Vitamines</td>
-      <td>Consultar estudis</td>
-      <td>Consultar estudis</td>
-    </tr>
-    <tr>
-      <td>Minerals</td>
-      <td>Consultar estudis</td>
-      <td>Consultar estudis</td>
-    </tr>
-    <tr>
-      <td>Antioxidants</td>
-      <td>Consultar estudis</td>
-      <td>Consultar estudis</td>
-    </tr>
-  </table>
-
-  <p>
-    <em>Nota: aquestes taules són de classificació.
-    No representen resultats experimentals ni diferències
-    demostrades entre els dos cultius.</em>
-  </p>
-</section>
-
-<section>
-  <h2>6. Importància de la investigació</h2>
-
-  <p>
-    ChatGPT pot ajudar a trobar i entendre informació,
-    però les seves respostes s'han de comprovar.
-    Per això, compararé les seves dades amb articles
-    científics de Google Acadèmic.
-  </p>
-
-  <p>
-    D'aquesta manera podré analitzar la informació,
-    detectar possibles errors i elaborar conclusions
-    basades en dades reals.
-  </p>
-</section>
-
-<section id="recursos">
-  <h2>7. Recursos utilitzats</h2>
-
-  <p>
-    <strong>Google Acadèmic:</strong> cercador d'articles
-    científics.
-  </p>
-  <a class="boton" href="https://scholar.google.com/"
-     target="_blank" rel="noopener">Google Acadèmic</a>
-
-  <p>
-    <strong>ChatGPT:</strong> eina d'intel·ligència
-    artificial utilitzada per comparar informació.
-  </p>
-  <a class="boton" href="https://chatgpt.com/"
-     target="_blank" rel="noopener">ChatGPT</a>
-
-  <p>
-    <strong>USDA:</strong> base de dades sobre la
-    composició nutricional dels aliments.
-  </p>
-  <a class="boton" href="https://fdc.nal.usda.gov/"
-     target="_blank" rel="noopener">USDA FoodData Central</a>
-</section>
-
-<section>
-  <h2>8. Conclusió</h2>
-
-  <p>
-    Amb aquest projecte vull aprendre a investigar,
-    comparar informació científica i utilitzar dades
-    per arribar a conclusions pròpies sobre la banana
-    ecològica i convencional.
-  </p>
-</section>
-
-</main>
-
-<footer>
-  <strong>🍌 Projecte DIGI · La banana</strong>
-  <p>Investigació científica · 4t d'ESO · 2026</p>
-  <p><em>Musa</em> spp.</p>
-</footer>
-
+    themeToggle.addEventListener('click', () => {
+      if (document.body.getAttribute('data-bs-theme') === 'dark') {
+        document.body.setAttribute('data-bs-theme', 'light');
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+      } else {
+        document.body.setAttribute('data-bs-theme', 'dark');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+      }
+    });
+  </script>
 </body>
 </html>
