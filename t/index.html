@@ -3,43 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf5">
   <title>Recerca científica sobre la banana</title>
 
   <style>
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       color: #555;
-      background: white;
-      line-height: 1.6;
+      background: #fff;
+      line-height: 1.7;
     }
 
     header {
-      padding: 12px 32px;
+      padding: 18px 32px;
       border-bottom: 1px solid #eee;
       color: #c49a19;
-      font-size: 23px;
+      font-size: 24px;
+      font-weight: bold;
     }
 
     nav {
-      padding: 14px;
+      padding: 15px;
       text-align: center;
       border-bottom: 1px solid #eee;
+      background: #fffdf7;
     }
 
     nav a {
-      color: #c49a19;
+      color: #a77d0b;
       text-decoration: none;
       margin: 0 15px;
       font-size: 15px;
     }
 
-    nav a:hover {
-      text-decoration: underline;
-    }
+    nav a:hover { text-decoration: underline; }
 
     main {
-      max-width: 930px;
+      max-width: 1000px;
       margin: 38px auto;
       padding: 0 22px;
     }
@@ -49,58 +52,72 @@
       margin-bottom: 45px;
     }
 
-    h1 {
-      color: #c49a19;
-      font-size: 30px;
-      font-weight: 500;
-      margin-bottom: 25px;
+    h1, h2, h3 { color: #c49a19; font-weight: 500; }
+
+    h1 { font-size: 30px; margin-bottom: 20px; }
+    h2 { font-size: 23px; margin-top: 42px; }
+    h3 { font-size: 18px; margin-top: 25px; }
+
+    p { font-size: 16px; margin-bottom: 18px; }
+
+    .banana {
+      display: block;
+      width: 100%;
+      max-width: 680px;
+      height: 260px;
+      object-fit: cover;
+      margin: 28px auto;
+      border-radius: 8px;
     }
 
-    h2 {
-      color: #c49a19;
-      font-size: 22px;
-      font-weight: 500;
-      margin-top: 35px;
-    }
-
-    h3 {
-      color: #c49a19;
-      font-size: 18px;
-      font-weight: 500;
-    }
-
-    p {
-      font-size: 16px;
-      margin-bottom: 18px;
+    .targeta {
+      background: #fffdf5;
+      border: 1px solid #eee2bd;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 22px 0;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 25px 0;
+      margin: 22px 0;
+      font-size: 15px;
     }
 
     th, td {
-      border: 1px solid #ddd;
-      padding: 12px;
+      border: 1px solid #e5dfce;
+      padding: 11px;
       text-align: left;
     }
 
     th {
-      background: #fff8df;
+      background: #fff5d5;
       color: #8d6a0d;
-      font-weight: 600;
     }
+
+    tr:nth-child(even) { background: #fffdf8; }
+
+    .taula-scroll { overflow-x: auto; }
 
     .formula {
       background: #fffdf5;
       border: 1px solid #eadfb9;
-      padding: 18px;
+      padding: 20px;
       margin: 20px 0;
       text-align: center;
       color: #8d6a0d;
-      font-size: 17px;
+      font-size: 18px;
       overflow-x: auto;
+    }
+
+    .imatge-estudi {
+      width: 100%;
+      height: 480px;
+      border: 1px solid #e5dfce;
+      border-radius: 7px;
+      margin: 15px 0;
+      background: #fffdf5;
     }
 
     .enllacos {
@@ -115,11 +132,14 @@
       padding: 10px 20px;
       margin: 8px;
       text-decoration: none;
-      border-radius: 4px;
+      border-radius: 5px;
     }
 
-    .enllacos a:hover {
-      background: #fff9e6;
+    .enllacos a:hover { background: #fff9e6; }
+
+    .font-petita {
+      color: #888;
+      font-size: 14px;
     }
 
     footer {
@@ -132,227 +152,387 @@
     }
 
     @media (max-width: 600px) {
-      header {
-        text-align: center;
-      }
-
-      nav a {
-        display: inline-block;
-        margin: 5px 8px;
-      }
-
-      h1 {
-        font-size: 25px;
-      }
-
-      table {
-        font-size: 14px;
-      }
+      header { text-align: center; }
+      nav a { display: inline-block; margin: 6px 8px; }
+      h1 { font-size: 25px; }
+      .imatge-estudi { height: 350px; }
+      table { font-size: 13px; }
+      th, td { padding: 8px; }
     }
   </style>
 </head>
 
 <body>
 
-  <header>La banana</header>
+<header>La banana</header>
 
-  <nav>
-    <a href="../index.html">Inici</a>
-    <a href="../ia/index.html">Intel·ligència artificial</a>
-    <a href="./index.html">Recerca científica</a>
-  </nav>
+<nav>
+  <a href="../index.html">Inici</a>
+  <a href="../ia/index.html">Intel·ligència artificial</a>
+  <a href="./index.html">Recerca científica</a>
+</nav>
 
-  <main>
+<main>
 
-    <div class="presentacio">
-      <h1>Comparació a partir d'un estudi científic</h1>
-
-      <p>
-        En aquesta part hem buscat informació científica per comprovar
-        si hi ha diferències entre les bananes ecològiques i les convencionals.
-      </p>
-
-      <img
-        src="https://commons.wikimedia.org/wiki/Special:FilePath/Banana_Bunch.jpg?width=1200"
-        alt="Un grup de bananas"
-        style="display:block; width:100%; max-width:680px; height:230px; object-fit:cover; margin:30px auto; border-radius:5px;">
-    </div>
-
-    <h2>Quin article hem utilitzat?</h2>
+  <div class="presentacio">
+    <h1>Comparació a partir d'un estudi científic</h1>
 
     <p>
-      Per fer aquesta comparació hem utilitzat un estudi publicat l'any 2019
-      sobre les bananes de la varietat Prata-Anã. Els autors comparen fruites
-      procedents de cultiu ecològic i convencional.
+      En aquesta part hem buscat articles científics per comprovar si hi ha
+      diferències entre les bananes ecològiques i les convencionals.
+      Hem comparat la informació de la intel·ligència artificial amb
+      resultats publicats en investigacions científiques.
     </p>
 
-    <p>
-      L'estudi analitza diferents característiques de la banana i també
-      observa els canvis que es produeixen durant la maduració.
-    </p>
+    <img
+      class="banana"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Banana_Bunch.jpg?width=1200"
+      alt="Un grup de bananes">
+  </div>
 
+  <h2>1. Quin article hem utilitzat?</h2>
+
+  <p>
+    Hem utilitzat un estudi publicat l'any 2019 amb el títol
+    <i>Organic versus conventional ‘Prata-Anã’ banana: effects on quality,
+    bioactive compounds and oxidative markers</i>.
+  </p>
+
+  <p>
+    Els investigadors van comparar bananes de la varietat Prata-Anã
+    procedents de cultius ecològics i convencionals. També van estudiar
+    diferents fases de maduració: verda, intermèdia i madura.
+  </p>
+
+  <div class="targeta">
+    <h3>Informació de l'article</h3>
+    <p><b>Any:</b> 2019</p>
+    <p><b>Revista:</b> Journal of Horticulture and Postharvest Research</p>
+    <p><b>Volum:</b> 2, número 1, pàgines 1–12</p>
+    <p><b>Varietat estudiada:</b> Prata-Anã</p>
+    <p><b>Objectiu:</b> comparar la qualitat, els compostos bioactius i altres característiques de les bananes ecològiques i convencionals.</p>
     <p>
       <a href="https://doi.org/10.22077/jhpr.2018.1743.1027"
          target="_blank" rel="noopener">
-        Consultar l'article científic
+        Llegir l'article científic original
       </a>
     </p>
+  </div>
 
-    <h2>Resultats de l'estudi</h2>
+  <h2>2. Imatges de la investigació</h2>
 
-    <p>
-      Segons els resultats publicats, es van trobar algunes diferències
-      entre les bananes ecològiques i les convencionals.
-    </p>
+  <p>
+    A continuació es poden consultar dues pàgines del document científic
+    original. La primera mostra les fases de maduració de les bananes
+    i la segona inclou les taules amb els resultats de l'experiment.
+  </p>
 
+  <h3>Figura 1. Fases de maduració</h3>
+
+  <iframe
+    class="imatge-estudi"
+    src="https://jhpr.birjand.ac.ir/article_935_5bcc4e31ef45b2bdc6e3ab5acb68b725.pdf#page=2"
+    title="Pàgina de l'article amb les fases de maduració"
+    loading="lazy">
+  </iframe>
+
+  <p class="font-petita">
+    Font: Oliveira et al. (2019), pàgina 2 del document original.
+  </p>
+
+  <h3>Taules originals de resultats</h3>
+
+  <iframe
+    class="imatge-estudi"
+    src="https://jhpr.birjand.ac.ir/article_935_5bcc4e31ef45b2bdc6e3ab5acb68b725.pdf#page=6"
+    title="Taules de resultats de l'article científic"
+    loading="lazy">
+  </iframe>
+
+  <p class="font-petita">
+    Font: Oliveira et al. (2019), pàgina 6 del document original.
+  </p>
+
+  <p>
+    Si el document no es mostra correctament, es pot obrir directament
+    des d'aquest enllaç:
+    <a href="https://jhpr.birjand.ac.ir/article_935_5bcc4e31ef45b2bdc6e3ab5acb68b725.pdf"
+       target="_blank" rel="noopener">
+      Consultar el PDF complet
+    </a>.
+  </p>
+
+  <h2>3. Resultats de l'estudi</h2>
+
+  <p>
+    Les taules de l'article presenten els resultats de diferents
+    característiques de la banana. Per exemple, el pes, l'acidesa,
+    els sòlids solubles, la vitamina C i els compostos fenòlics.
+  </p>
+
+  <h3>Pes de les bananes (grams)</h3>
+
+  <div class="taula-scroll">
     <table>
       <thead>
         <tr>
-          <th>Característica</th>
-          <th>Moment</th>
-          <th>Resultat</th>
+          <th>Fase de maduració</th>
+          <th>Ecològica</th>
+          <th>Convencional</th>
         </tr>
       </thead>
-
       <tbody>
         <tr>
-          <td>Compostos fenòlics</td>
-          <td>Fase verda</td>
-          <td>58% més en les ecològiques</td>
+          <td>Verda</td>
+          <td>71,36 g</td>
+          <td>69,09 g</td>
         </tr>
-
         <tr>
-          <td>Acidesa titulable</td>
-          <td>Canvi de color</td>
-          <td>82% més en les convencionals</td>
+          <td>Intermèdia</td>
+          <td>80,86 g</td>
+          <td>109,19 g</td>
         </tr>
-
         <tr>
-          <td>Sòlids solubles</td>
-          <td>Canvi de color</td>
-          <td>58% més en les convencionals</td>
-        </tr>
-
-        <tr>
-          <td>Pes del fruit</td>
-          <td>Fase madura</td>
-          <td>48% més en les convencionals</td>
+          <td>Madura</td>
+          <td>78,49 g</td>
+          <td>160,01 g</td>
         </tr>
       </tbody>
     </table>
+  </div>
 
-    <h2>Què volen dir aquests resultats?</h2>
+  <h3>Vitamina C (mg per 100 g)</h3>
 
+  <div class="taula-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Fase de maduració</th>
+          <th>Ecològica</th>
+          <th>Convencional</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Verda</td>
+          <td>8,77</td>
+          <td>13,03</td>
+        </tr>
+        <tr>
+          <td>Intermèdia</td>
+          <td>8,68</td>
+          <td>8,69</td>
+        </tr>
+        <tr>
+          <td>Madura</td>
+          <td>8,53</td>
+          <td>8,52</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Compostos fenòlics totals (mg GAE per 100 g)</h3>
+
+  <div class="taula-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Fase de maduració</th>
+          <th>Ecològica</th>
+          <th>Convencional</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Verda</td>
+          <td>23,36</td>
+          <td>39,21</td>
+        </tr>
+        <tr>
+          <td>Intermèdia</td>
+          <td>38,56</td>
+          <td>39,97</td>
+        </tr>
+        <tr>
+          <td>Madura</td>
+          <td>53,12</td>
+          <td>54,74</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="font-petita">
+    Font de les dades: taules 1 i 2 d'Oliveira et al. (2019).
+    S'han arrodonit les xifres a dues decimals.
+  </p>
+
+  <h2>4. Què volen dir aquests resultats?</h2>
+
+  <p>
+    En aquesta investigació es poden observar diferències segons
+    la característica que s'analitza i el moment de maduració.
+    Per exemple, les bananes convencionals de les mostres estudiades
+    tenien un pes superior en la fase madura.
+  </p>
+
+  <p>
+    Pel que fa a la vitamina C, els valors de les dues formes de cultiu
+    eren molt semblants en les fases intermèdia i madura.
+    En la fase verda, el valor de les bananes convencionals era superior.
+  </p>
+
+  <p>
+    Els compostos fenòlics són substàncies presents en els vegetals
+    que poden tenir activitat antioxidant. En les dades de la taula,
+    els valors de les bananes convencionals són una mica superiors
+    en les tres fases estudiades.
+  </p>
+
+  <div class="targeta">
+    <h3>Una observació important</h3>
     <p>
-      A la fase verda, les bananes ecològiques van presentar més compostos
-      fenòlics. Aquests compostos són substàncies vegetals que poden tenir
-      activitat antioxidant.
+      L'article presenta una diferència entre una afirmació del resum
+      i les xifres de la taula de compostos fenòlics. Per això, en aquest
+      treball hem prioritzat els valors que apareixen a la taula original
+      i indiquem aquesta discrepància en lloc d'amagar-la.
     </p>
+  </div>
 
+  <h2>5. Un altre estudi sobre els polifenols</h2>
+
+  <p>
+    També hem trobat un article publicat l'any 2020 que compara la
+    concentració de polifenols en diferents fruites ecològiques i
+    convencionals, entre elles la banana Prata.
+  </p>
+
+  <p>
+    Els resultats indiquen que les bananes convencionals presentaven
+    valors més elevats de polifenols solubles. En canvi, les ecològiques
+    presentaven valors més elevats d'altres polifenols després de la
+    hidròlisi.
+  </p>
+
+  <p>
+    Això demostra que els resultats poden canviar segons el tipus de
+    compost que s'analitza. Per tant, no es pot afirmar que les bananes
+    ecològiques sempre tinguin més antioxidants.
+  </p>
+
+  <div class="targeta">
+    <h3>Article científic de 2020</h3>
     <p>
-      En canvi, durant el canvi de color, les bananes convencionals van
-      presentar més acidesa titulable i més sòlids solubles.
+      Brandão, T. V., et al. (2020).
+      <i>Concentração de polifenóis no abacaxi pérola, banana prata,
+      mamão Papaya e melancia orgânicos e convencionais.</i>
+      Brazilian Journal of Health Review, 3(5), 15092–15108.
     </p>
-
     <p>
-      A la fase madura també es va observar que les fruites convencionals
-      tenien més pes en les mostres estudiades.
-    </p>
-
-    <h2>Com podem fer una comparació estadística?</h2>
-
-    <p>
-      Per comparar dos grups de dades podem utilitzar una prova estadística
-      anomenada t de Welch. Serveix per comparar les mitjanes de dos grups
-      sense haver de suposar que tenen la mateixa variància.
-    </p>
-
-    <h3>Fórmula de la prova t de Welch</h3>
-
-    <div class="formula">
-      t = (mitjana 1 - mitjana 2) /
-      √(desviació 1² / n1 + desviació 2² / n2)
-    </div>
-
-    <p>
-      En aquesta fórmula, les mitjanes són els valors mitjans de cada grup,
-      les desviacions indiquen com varien les dades i n és el nombre de
-      mostres que tenim.
-    </p>
-
-    <h2>Podem calcular el resultat amb les dades disponibles?</h2>
-
-    <p>
-      Per fer el càlcul necessitem conèixer les mitjanes, les desviacions
-      estàndard i el nombre de mostres de cada grup.
-    </p>
-
-    <p>
-      Els percentatges que apareixen a la taula no són suficients per
-      calcular correctament la prova. Per això no podem donar un valor
-      de t ni un valor p sense tenir les dades originals.
-    </p>
-
-    <h2>Quines limitacions té l'estudi?</h2>
-
-    <p>
-      Hem de tenir en compte que l'article estudia una varietat concreta
-      de banana, la Prata-Anã. Per tant, no podem afirmar que els mateixos
-      resultats es repeteixin en totes les varietats.
-    </p>
-
-    <p>
-      També és important tenir en compte el grau de maduració, perquè
-      algunes característiques de la fruita canvien amb el temps.
-    </p>
-
-    <h2>Conclusió</h2>
-
-    <p>
-      Després de mirar les dades, podem veure que l'estudi presenta
-      diferències entre les bananes ecològiques i les convencionals
-      en algunes de les característiques analitzades.
-    </p>
-
-    <p>
-      Tot i això, no podem dir que un tipus de banana sigui sempre millor
-      que l'altre. Depèn de quina característica estudiem i de les
-      condicions en què s'ha fet la investigació.
-    </p>
-
-    <p>
-      Aquesta part ens ha servit per comparar la informació que havíem
-      trobat amb la IA amb els resultats d'un estudi científic.
-    </p>
-
-    <h2>Font consultada</h2>
-
-    <p>
-      Oliveira, A., Lopes, M. M., de Souza, K. O., Oliveira, L. S.,
-      Moura, C. F. H., & de Miranda, M. R. A. (2019).
-      Organic versus conventional ‘Prata-Anã’ banana: effects on quality,
-      bioactive compounds and oxidative markers.
-      <i>Journal of Horticulture and Postharvest Research, 2</i>(1), 1–12.
-    </p>
-
-    <p>
-      DOI:
-      <a href="https://doi.org/10.22077/jhpr.2018.1743.1027"
+      <a href="https://doi.org/10.34119/bjhrv3n5-293"
          target="_blank" rel="noopener">
-        https://doi.org/10.22077/jhpr.2018.1743.1027
+        Consultar el segon article
       </a>
     </p>
+  </div>
 
-    <div class="enllacos">
-      <a href="../index.html">Tornar a l'inici</a>
-      <a href="../ia/index.html">Tornar a la part de la IA</a>
-    </div>
+  <h2>6. Com es van analitzar les dades?</h2>
 
-  </main>
+  <p>
+    En l'article de 2019, els investigadors van utilitzar una anàlisi
+    estadística anomenada ANOVA i la prova de Tukey, amb un nivell
+    de significació del 5%.
+  </p>
 
-  <footer>
-    Malak · Projecte DIGI · Estudi de la banana
-  </footer>
+  <p>
+    Aquestes proves permeten comparar els resultats i estudiar si
+    les diferències observades entre els grups són estadísticament
+    significatives.
+  </p>
+
+  <h3>Què és la prova t de Welch?</h3>
+
+  <p>
+    Una altra prova que es pot utilitzar per comparar les mitjanes
+    de dos grups independents és la t de Welch. Aquesta prova és útil
+    quan no podem suposar que els dos grups tenen la mateixa variància.
+    Però no és la prova que utilitza l'article de 2019.
+  </p>
+
+  <div class="formula">
+    t = (mitjana 1 − mitjana 2) /
+    √(desviació 1² / n1 + desviació 2² / n2)
+  </div>
+
+  <p>
+    Per calcular aquesta prova necessitem les mitjanes, les desviacions
+    estàndard i el nombre de mostres de cada grup. No podem calcular
+    un valor t o un valor p fiable només amb els percentatges del resum.
+  </p>
+
+  <h2>7. Limitacions de la investigació</h2>
+
+  <ul>
+    <li>L'estudi analitza una varietat concreta: la Prata-Anã.</li>
+    <li>Les característiques de la banana canvien segons la maduració.</li>
+    <li>Els resultats d'aquest estudi no es poden aplicar automàticament a totes les varietats.</li>
+    <li>Un resultat més elevat en una característica no significa que una banana sigui millor en tots els aspectes.</li>
+  </ul>
+
+  <h2>8. Conclusió</h2>
+
+  <p>
+    Després de consultar els articles científics, hem comprovat que
+    hi ha diferències entre les bananes ecològiques i les convencionals,
+    però aquestes diferències depenen de la característica estudiada
+    i del grau de maduració.
+  </p>
+
+  <p>
+    No podem afirmar que un tipus de banana sigui sempre més nutritiu
+    que l'altre. Alguns valors són superiors en les bananes ecològiques
+    i altres en les convencionals.
+  </p>
+
+  <p>
+    Aquesta recerca ens ha permès contrastar la informació obtinguda
+    amb la intel·ligència artificial amb dades publicades en articles
+    científics. També hem après que és important consultar les taules
+    originals i no quedar-nos només amb el resum d'un article.
+  </p>
+
+  <h2>9. Bibliografia</h2>
+
+  <p>
+    Oliveira, A., Lopes, M. M., de Souza, K. O., Oliveira, L. S.,
+    Moura, C. F. H., & de Miranda, M. R. A. (2019).
+    Organic versus conventional ‘Prata-Anã’ banana: effects on quality,
+    bioactive compounds and oxidative markers.
+    <i>Journal of Horticulture and Postharvest Research, 2</i>(1), 1–12.
+    <a href="https://doi.org/10.22077/jhpr.2018.1743.1027"
+       target="_blank" rel="noopener">https://doi.org/10.22077/jhpr.2018.1743.1027</a>
+  </p>
+
+  <p>
+    Brandão, T. V., et al. (2020).
+    Concentração de polifenóis no abacaxi pérola, banana prata,
+    mamão Papaya e melancia orgânicos e convencionais.
+    <i>Brazilian Journal of Health Review, 3</i>(5), 15092–15108.
+    <a href="https://doi.org/10.34119/bjhrv3n5-293"
+       target="_blank" rel="noopener">https://doi.org/10.34119/bjhrv3n5-293</a>
+  </p>
+
+  <div class="enllacos">
+    <a href="../index.html">Tornar a l'inici</a>
+    <a href="../ia/index.html">Veure la part de la IA</a>
+  </div>
+
+</main>
+
+<footer>
+  Malak · Projecte DIGI · Estudi de la banana
+</footer>
 
 </body>
 </html>
