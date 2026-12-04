@@ -140,11 +140,6 @@
       margin: 20px auto;
     }
 
-    .imatge-estudi {
-      width: 100%;
-      max-width: 850px;
-    }
-
     .apartat-imatge {
       margin-top: 35px;
       margin-bottom: 40px;
@@ -153,6 +148,11 @@
     .apartat-imatge h2 {
       font-size: 1.5rem;
       margin-bottom: 15px;
+    }
+
+    .apartat-imatge img {
+      width: 100%;
+      max-width: 850px;
     }
 
     body[data-bs-theme="dark"] {
@@ -198,7 +198,7 @@
 
 <body data-bs-theme="light">
 
-  <!-- Navbar -->
+  <!-- Barra de navegació -->
   <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top">
     <div class="container-fluid">
 
@@ -207,8 +207,9 @@
         <span class="fw-bold">Web de Malak</span>
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNav" aria-controls="navbarNav"
+        aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
@@ -217,42 +218,48 @@
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button"
-              data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-diagram-project me-1"></i> IA vs Google Acadèmic
+            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown"
+              role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-diagram-project me-1"></i>
+              IA vs Google Acadèmic
             </a>
 
             <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
               <li>
                 <a class="dropdown-item" href="index.html">
-                  <i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació
+                  <i class="fa-solid fa-code me-1"></i>
+                  Comparem fonts d'informació
                 </a>
               </li>
 
               <li>
                 <a class="dropdown-item" href="../t/index.html">
-                  <i class="fa-solid fa-chart-line me-1"></i> Anàlisi estadística
+                  <i class="fa-solid fa-chart-line me-1"></i>
+                  Anàlisi estadística
                 </a>
               </li>
             </ul>
           </li>
 
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button"
-              data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-folder-open me-1"></i> Projecte 2
+            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown"
+              role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-folder-open me-1"></i>
+              Projecte 2
             </a>
 
             <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
               <li>
                 <a class="dropdown-item" href="#">
-                  <i class="fa-solid fa-chart-line me-1"></i> Projecte 2.1
+                  <i class="fa-solid fa-chart-line me-1"></i>
+                  Projecte 2.1
                 </a>
               </li>
 
               <li>
                 <a class="dropdown-item" href="#">
-                  <i class="fa-solid fa-cogs me-1"></i> Projecte 2.2
+                  <i class="fa-solid fa-cogs me-1"></i>
+                  Projecte 2.2
                 </a>
               </li>
             </ul>
@@ -268,7 +275,7 @@
     </div>
   </nav>
 
-  <!-- Contingut -->
+  <!-- Contingut principal -->
   <main class="container py-5">
 
     <h1 class="display-5 fw-bold mb-4">
@@ -350,38 +357,36 @@
       tenir en compte els resultats estadístics de cada estudi.
     </p>
 
-    <!-- Gràfic de la banana -->
+    <!-- Gràfic -->
     <section class="apartat-imatge">
 
       <h2>Gràfic de la banana</h2>
 
       <p class="lead">
-        Aquest gràfic presenta les dades de la investigació sobre
+        Aquest gràfic mostra les dades de la investigació sobre
         la banana ecològica i convencional.
       </p>
 
       <img
         src="grafico-banana.png"
-        alt="Gràfic de la comparació de la banana ecològica i convencional"
-        class="imatge-estudi"
+        alt="Gràfic de la banana ecològica i convencional"
       >
 
     </section>
 
-    <!-- Taula de dades -->
+    <!-- Taula -->
     <section class="apartat-imatge">
 
       <h2>Taula de dades</h2>
 
       <p class="lead">
-        En aquesta taula es recullen les dades utilitzades en
-        la comparació dels dos tipus de producció de banana.
+        Aquesta taula recull les dades utilitzades en la comparació
+        dels dos tipus de producció de banana.
       </p>
 
       <img
         src="tabla1.png"
         alt="Taula de dades de la banana ecològica i convencional"
-        class="imatge-estudi"
       >
 
     </section>
