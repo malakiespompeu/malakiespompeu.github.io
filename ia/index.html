@@ -10,13 +10,11 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
 
   <style>
-    /* 1. Estil general */
     body {
       background-color: #f1f1f1;
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* 2. Barra de navegació */
     .navbar {
       background-color: #ffffff;
       padding: 12px 20px;
@@ -39,7 +37,6 @@
       color: #777 !important;
     }
 
-    /* 3. Submenús en mode fosc */
     body[data-bs-theme="dark"] .dropdown-menu {
       background-color: #2c2c2c !important;
       border-color: #444;
@@ -55,7 +52,6 @@
       color: #ffffff !important;
     }
 
-    /* 4. Botó mode fosc/clar */
     #themeToggle {
       border: none;
       background: transparent;
@@ -69,7 +65,6 @@
       transform: rotate(15deg);
     }
 
-    /* 5. Hamburguesa */
     .navbar-toggler {
       border: none;
     }
@@ -82,7 +77,6 @@
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
 
-    /* 6. Logo */
     .logo {
       width: 40px;
       height: 40px;
@@ -103,7 +97,6 @@
       }
     }
 
-    /* 7. Contingut principal */
     main {
       background-color: #ffffff;
       border-radius: 18px;
@@ -137,7 +130,6 @@
       color: #000000;
     }
 
-    /* 8. Imatges */
     main img {
       max-width: 100%;
       height: auto;
@@ -148,7 +140,21 @@
       margin: 20px auto;
     }
 
-    /* 9. Mode fosc */
+    .imatge-estudi {
+      width: 100%;
+      max-width: 850px;
+    }
+
+    .apartat-imatge {
+      margin-top: 35px;
+      margin-bottom: 40px;
+    }
+
+    .apartat-imatge h2 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
     body[data-bs-theme="dark"] {
       background-color: #151515;
     }
@@ -180,7 +186,6 @@
       border-color: #555555;
     }
 
-    /* 10. Adaptació a mòbils */
     @media (max-width: 576px) {
       main {
         padding: 22px !important;
@@ -197,24 +202,23 @@
   <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top">
     <div class="container-fluid">
 
-      <a class="navbar-brand d-flex align-items-center" href="#">
-        <img src="logo.png" alt="Logo" class="logo rounded-circle me-2">
+      <a class="navbar-brand d-flex align-items-center" href="../index.html">
+        <img src="../logo.png" alt="Logo" class="logo rounded-circle me-2">
         <span class="fw-bold">Web de Malak</span>
       </a>
 
-      <!-- Botó menú mòbil -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- Menú -->
       <div class="collapse navbar-collapse" id="navbarNav">
 
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-          <!-- Projecte 1 -->
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fa-solid fa-diagram-project me-1"></i> IA vs Google Acadèmic
             </a>
 
@@ -226,16 +230,16 @@
               </li>
 
               <li>
-                <a class="dropdown-item" href="#">
-                  <i class="fa-solid fa-database me-1"></i> Projecte 1.2
+                <a class="dropdown-item" href="../t/index.html">
+                  <i class="fa-solid fa-chart-line me-1"></i> Anàlisi estadística
                 </a>
               </li>
             </ul>
           </li>
 
-          <!-- Projecte 2 -->
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fa-solid fa-folder-open me-1"></i> Projecte 2
             </a>
 
@@ -256,7 +260,6 @@
 
         </ul>
 
-        <!-- Botó mode clar/fosc -->
         <button id="themeToggle" class="ms-2" aria-label="Canviar tema">
           <i class="fa-solid fa-moon"></i>
         </button>
@@ -347,22 +350,41 @@
       tenir en compte els resultats estadístics de cada estudi.
     </p>
 
-    <!-- Primera imatge de ChatGPT -->
-    <img src="chatgpt1.png" alt="Primera resposta de ChatGPT sobre la banana ecològica i convencional">
+    <!-- Gràfic de la banana -->
+    <section class="apartat-imatge">
 
-    <p class="lead">
-      Aquesta primera imatge mostrarà la resposta de ChatGPT
-      sobre la comparació de la banana ecològica i convencional.
-    </p>
+      <h2>Gràfic de la banana</h2>
 
-    <!-- Segona imatge de ChatGPT -->
-    <img src="chatgpt2.png" alt="Segona resposta de ChatGPT sobre la investigació de la banana">
+      <p class="lead">
+        Aquest gràfic presenta les dades de la investigació sobre
+        la banana ecològica i convencional.
+      </p>
 
-    <p class="lead">
-      En aquesta segona imatge es podrà observar la informació
-      que proporciona la intel·ligència artificial i comprovar
-      si coincideix amb les dades dels articles científics.
-    </p>
+      <img
+        src="grafico-banana.png"
+        alt="Gràfic de la comparació de la banana ecològica i convencional"
+        class="imatge-estudi"
+      >
+
+    </section>
+
+    <!-- Taula de dades -->
+    <section class="apartat-imatge">
+
+      <h2>Taula de dades</h2>
+
+      <p class="lead">
+        En aquesta taula es recullen les dades utilitzades en
+        la comparació dels dos tipus de producció de banana.
+      </p>
+
+      <img
+        src="tabla1.png"
+        alt="Taula de dades de la banana ecològica i convencional"
+        class="imatge-estudi"
+      >
+
+    </section>
 
     <p class="lead">
       Finalment, compararé les dues fonts d'informació per veure
@@ -397,4 +419,3 @@
 
 </body>
 </html>
-
