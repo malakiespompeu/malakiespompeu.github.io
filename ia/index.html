@@ -1,261 +1,1332 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>La banana i la IA</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffdf5">
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: #555;
-      background: white;
-      line-height: 1.6;
-    }
+<title>Intel·ligència artificial i banana | DIGI</title>
 
-    header {
-      padding: 12px 32px;
-      border-bottom: 1px solid #eee;
-      color: #c49a19;
-      font-size: 23px;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    nav {
-      padding: 14px;
-      text-align: center;
-      border-bottom: 1px solid #eee;
-    }
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    nav a {
-      color: #c49a19;
-      text-decoration: none;
-      margin: 0 15px;
-      font-size: 15px;
-    }
+<style>
+:root {
+  --bg:#fffdf5;
+  --surface:#fff;
+  --surface2:#fff8e4;
+  --text:#302819;
+  --muted:#786b52;
+  --gold:#d6a928;
+  --gold2:#f5c842;
+  --darkgold:#94701c;
+  --line:rgba(167,122,11,.2);
+  --max:1100px;
+}
 
-    nav a:hover {
-      text-decoration: underline;
-    }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-    main {
-      max-width: 930px;
-      margin: 38px auto;
-      padding: 0 22px;
-    }
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
 
-    .presentacio {
-      text-align: center;
-      margin-bottom: 45px;
-    }
+body {
+  background:
+    radial-gradient(ellipse at 80% 5%,rgba(245,200,66,.15),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:"DM Sans",sans-serif;
+  line-height:1.8;
+  overflow-x:hidden;
+}
 
-    h1 {
-      color: #c49a19;
-      font-size: 30px;
-      font-weight: 500;
-      margin-bottom: 25px;
-    }
+a {
+  color:var(--darkgold);
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
 
-    h2 {
-      color: #c49a19;
-      font-size: 22px;
-      font-weight: 500;
-      margin-top: 35px;
-    }
+a:hover {
+  text-decoration:underline;
+}
 
-    p {
-      font-size: 16px;
-      margin-bottom: 18px;
-    }
+.container {
+  width:min(91%,var(--max));
+  margin:auto;
+}
 
-    img {
-      display: block;
-      width: 100%;
-      max-width: 680px;
-      height: auto;
-      margin: 30px auto;
-      border-radius: 5px;
-    }
+.progress {
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  width:0;
+  z-index:200;
+  background:linear-gradient(90deg,#d6a928,#f5c842,#ffe9a1);
+}
 
-    .enllacos {
-      margin-top: 35px;
-      text-align: center;
-    }
+/* CAPÇALERA */
 
-    .enllacos a {
-      display: inline-block;
-      color: #a77d0b;
-      border: 1px solid #e8d99e;
-      padding: 10px 20px;
-      margin: 8px;
-      text-decoration: none;
-      border-radius: 4px;
-    }
+header {
+  padding:75px 20px;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(ellipse at center,rgba(245,200,66,.24),transparent 65%),
+    linear-gradient(145deg,#fff8e4,#fffdf5);
+}
 
-    .enllacos a:hover {
-      background: #fff9e6;
-    }
+.tag {
+  display:inline-block;
+  padding:8px 18px;
+  border:1px solid rgba(167,122,11,.3);
+  border-radius:50px;
+  background:rgba(245,200,66,.17);
+  color:#8c6507;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+}
 
-    footer {
-      text-align: center;
-      border-top: 1px solid #eee;
-      padding: 20px;
-      margin-top: 50px;
-      color: #888;
-      font-size: 14px;
-    }
+.hero-icon {
+  display:block;
+  margin:18px 0 5px;
+  font-size:65px;
+}
 
-    @media (max-width: 600px) {
-      header {
-        text-align: center;
-      }
+header h1 {
+  margin:15px 0;
+  color:#5b4517;
+  font-family:"Playfair Display",serif;
+  font-size:clamp(2.2rem,6vw,4rem);
+  line-height:1.2;
+}
 
-      nav a {
-        display: inline-block;
-        margin: 5px 8px;
-      }
+header p {
+  max-width:750px;
+  margin:15px auto;
+  color:var(--muted);
+  font-size:17px;
+}
 
-      h1 {
-        font-size: 25px;
-      }
-    }
-  </style>
+/* MENÚ */
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,253,245,.95);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav-content {
+  width:min(91%,var(--max));
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:65px;
+}
+
+.logo {
+  color:#94701c;
+  font-weight:700;
+}
+
+.nav-links {
+  display:flex;
+  gap:21px;
+}
+
+.nav-links a {
+  color:#68552e;
+  font-size:12px;
+  font-weight:700;
+}
+
+.menu-button {
+  display:none;
+  background:none;
+  border:0;
+  font-size:23px;
+  color:#94701c;
+  cursor:pointer;
+}
+
+/* CONTINGUT */
+
+main {
+  padding:40px 0 80px;
+}
+
+section {
+  margin-bottom:75px;
+}
+
+.section-label {
+  color:#b38a24;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+h2 {
+  margin:10px 0 23px;
+  color:#57451e;
+  font-family:"Playfair Display",serif;
+  font-size:clamp(1.7rem,4vw,2.4rem);
+  line-height:1.3;
+}
+
+h3 {
+  margin:25px 0 12px;
+  color:#94701c;
+  font-family:"Playfair Display",serif;
+  font-size:1.35rem;
+}
+
+p {
+  margin:12px 0;
+}
+
+strong {
+  color:#4a3917;
+}
+
+.intro {
+  max-width:850px;
+  color:var(--muted);
+}
+
+/* TARGETES */
+
+.card {
+  margin:22px 0;
+  padding:26px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 12px 30px rgba(112,83,20,.06);
+}
+
+.note {
+  border-left:4px solid var(--gold2);
+}
+
+.warning {
+  border-left:4px solid #c98a63;
+  background:#fffaf3;
+}
+
+.result {
+  border-left:4px solid #d6a928;
+  background:linear-gradient(145deg,#fff8df,#fff);
+}
+
+.small {
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* IMATGES */
+
+.main-image {
+  display:block;
+  width:100%;
+  max-width:720px;
+  max-height:380px;
+  object-fit:cover;
+  margin:28px auto;
+  border-radius:17px;
+  box-shadow:0 12px 30px rgba(112,83,20,.12);
+}
+
+figure {
+  margin:25px 0;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#fff;
+}
+
+figure iframe {
+  width:100%;
+  height:520px;
+  border:0;
+  border-radius:9px;
+}
+
+figcaption {
+  padding:12px 5px 3px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* TAULES */
+
+.table-wrap {
+  margin:25px 0;
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+
+table {
+  width:100%;
+  min-width:650px;
+  border-collapse:collapse;
+  background:white;
+  font-size:14px;
+}
+
+th {
+  padding:14px 12px;
+  background:linear-gradient(110deg,#d6a928,#f5c842);
+  color:#392b0d;
+  text-align:center;
+}
+
+td {
+  padding:13px;
+  border:1px solid rgba(167,122,11,.13);
+  color:#51452f;
+  text-align:center;
+}
+
+tbody tr:nth-child(even) {
+  background:#fff9e8;
+}
+
+/* ENLLAÇOS */
+
+.button {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:8px 5px;
+  padding:11px 18px;
+  border:1px solid #d6a928;
+  border-radius:30px;
+  background:#fff4cc;
+  color:#74530b;
+  font-size:13px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.button:hover {
+  background:#fbe49a;
+  color:#604506;
+  text-decoration:none;
+  transform:translateY(-2px);
+}
+
+.links {
+  margin-top:20px;
+}
+
+/* CONCLUSIONS */
+
+.conclusion {
+  padding:30px;
+  border:1px solid rgba(214,169,40,.3);
+  border-radius:18px;
+  background:linear-gradient(130deg,#fff6d8,#fffdf5);
+}
+
+/* PEU */
+
+footer {
+  padding:40px 20px;
+  border-top:1px solid var(--line);
+  background:#fff8e4;
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+}
+
+footer strong {
+  color:#70551b;
+  font-family:"Playfair Display",serif;
+  font-size:21px;
+}
+
+/* MODE FOSC */
+
+body.dark {
+  --bg:#11110e;
+  --text:#f5f0df;
+  --muted:#c0b79e;
+  --line:rgba(245,200,66,.18);
+  background:#11110e;
+  color:var(--text);
+}
+
+body.dark header,
+body.dark nav,
+body.dark footer {
+  background:#19170f;
+}
+
+body.dark header h1,
+body.dark h2,
+body.dark strong,
+body.dark footer strong {
+  color:#f5e6b5;
+}
+
+body.dark header p,
+body.dark .intro,
+body.dark p {
+  color:#d0c7b1;
+}
+
+body.dark .nav-links a {
+  color:#e0d5b9;
+}
+
+body.dark .card,
+body.dark figure {
+  background:#201e17;
+  border-color:var(--line);
+}
+
+body.dark .warning,
+body.dark .conclusion {
+  background:#292417;
+}
+
+body.dark table {
+  background:#201e17;
+}
+
+body.dark td {
+  color:#e8dfca;
+  border-color:var(--line);
+}
+
+body.dark tbody tr:nth-child(even) {
+  background:#292417;
+}
+
+body.dark .button {
+  background:#3a3018;
+  color:#f6df9a;
+}
+
+.theme-button {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:150;
+  width:48px;
+  height:48px;
+  border:1px solid #d6a928;
+  border-radius:50%;
+  background:#fff4cc;
+  color:#70510b;
+  font-size:19px;
+  cursor:pointer;
+}
+
+/* MÒBIL */
+
+@media(max-width:750px) {
+  .menu-button {
+    display:block;
+  }
+
+  .nav-content {
+    flex-wrap:wrap;
+  }
+
+  .nav-links {
+    display:none;
+    width:100%;
+    flex-direction:column;
+    gap:0;
+    padding:10px 0 18px;
+  }
+
+  .nav-links.open {
+    display:flex;
+  }
+
+  .nav-links a {
+    padding:10px 0;
+  }
+
+  figure iframe {
+    height:400px;
+  }
+
+  .card {
+    padding:20px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>La banana</header>
+<div class="progress" id="progress"></div>
 
-  <nav>
-    <a href="../index.html">Inici</a>
-    <a href="./index.html">Intel·ligència artificial</a>
-    <a href="../t/index.html">Recerca científica</a>
-  </nav>
+<!-- CAPÇALERA -->
 
-  <main>
+<header>
 
-    <div class="presentacio">
-      <h1>Informació sobre la banana amb intel·ligència artificial</h1>
+  <div class="tag">PRIMER TRIMESTRE · INVESTIGACIÓ DIGI</div>
 
-      <p>
-        En aquesta part del treball hem utilitzat la intel·ligència artificial
-        per buscar informació sobre la banana i conèixer millor els nutrients
-        que conté.
-      </p>
+  <span class="hero-icon">🍌</span>
 
-      <img
-        src="https://commons.wikimedia.org/wiki/Special:FilePath/Banana_Bunch.jpg?width=1200"
-        alt="Un grup de bananas">
+  <h1>La banana i la intel·ligència artificial</h1>
+
+  <p>
+    Comparació de la informació generada per ChatGPT
+    amb articles científics trobats a Google Acadèmic
+    sobre la banana ecològica i convencional.
+  </p>
+
+</header>
+
+<!-- MENÚ -->
+
+<nav>
+  <div class="nav-content">
+
+    <a href="../index.html" class="logo">
+      <i class="fa-solid fa-leaf"></i> PROJECTE DIGI
+    </a>
+
+    <button class="menu-button" id="menuButton" aria-label="Obrir menú">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html">Inici</a>
+      <a href="#objectiu">Objectiu</a>
+      <a href="#ia">IA</a>
+      <a href="#google">Google Acadèmic</a>
+      <a href="#comparacio">Comparació</a>
+      <a href="#articles">Articles</a>
+      <a href="#conclusions">Conclusions</a>
+      <a href="../t/index.html">Estadística</a>
     </div>
 
-    <h2>Quins nutrients té la banana?</h2>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- PRESENTACIÓ -->
+
+<section id="objectiu">
+
+  <div class="section-label">01 · PRESENTACIÓ</div>
+
+  <h2>Per què comparem la IA amb Google Acadèmic?</h2>
+
+  <p class="intro">
+    En aquest treball volem aprendre a buscar informació
+    de manera crítica i científica. Per fer-ho, compararem
+    les respostes d'un model de llenguatge com ChatGPT
+    amb la informació que apareix en articles científics.
+  </p>
+
+  <img
+    class="main-image"
+    src="https://commons.wikimedia.org/wiki/Special:FilePath/Banana_Bunch.jpg?width=1200"
+    alt="Grup de bananas">
+
+  <div class="card note">
+
+    <strong>El nostre aliment d'estudi: la banana</strong>
 
     <p>
-      La banana conté diferents nutrients que formen part d'una alimentació
-      variada. Alguns dels més coneguts són el potassi, el magnesi i les
-      vitamines C i B6.
+      En el meu cas, he escollit la banana (<em>Musa</em> spp.).
+      Compararé els sistemes de cultiu ecològic i convencional
+      per investigar si existeixen diferències en la seva
+      composició nutricional i en els compostos bioactius.
     </p>
 
     <p>
-      També conté fibra i altres substàncies vegetals, com els polifenols
-      i els carotenoides.
+      Les propietats que m'interessen són les vitamines,
+      els minerals, els polifenols, els flavonoides i
+      l'activitat antioxidant.
     </p>
 
-    <h2>Les vitamines</h2>
+  </div>
+
+</section>
+
+<!-- IA -->
+
+<section id="ia">
+
+  <div class="section-label">02 · INTEL·LIGÈNCIA ARTIFICIAL</div>
+
+  <h2>Què és un model de llenguatge?</h2>
+
+  <p>
+    ChatGPT és un model de llenguatge gegant,
+    conegut com a LLM (Large Language Model).
+    Pot generar textos, respondre preguntes i ajudar
+    a organitzar informació.
+  </p>
+
+  <p>
+    Altres exemples de models de llenguatge són Gemini,
+    Claude i Copilot.
+  </p>
+
+  <div class="card">
+
+    <h3>Intel·ligència artificial estreta</h3>
 
     <p>
-      La vitamina C ajuda a protegir les cèl·lules del nostre organisme.
-      La vitamina B6 participa en diferents funcions del cos, com el
-      metabolisme de les proteïnes.
-    </p>
-
-    <h2>Els minerals</h2>
-
-    <p>
-      Un dels minerals més coneguts de la banana és el potassi. També hi
-      trobem magnesi, que participa en el funcionament normal dels músculs.
-    </p>
-
-    <h2>Els compostos antioxidants</h2>
-
-    <p>
-      La banana també conté compostos vegetals com els polifenols i alguns
-      carotenoides. Aquestes substàncies poden tenir activitat antioxidant.
-    </p>
-
-    <h2>Comparació entre els dos tipus de cultiu</h2>
-
-    <p>
-      Una de les preguntes del nostre treball és si les bananes ecològiques
-      tenen una composició diferent de les convencionals.
-    </p>
-
-    <p>
-      No podem dir directament que una sigui millor que l'altra. La composició
-      pot canviar segons el tipus de banana, el grau de maduració i les
-      condicions en què s'ha cultivat.
-    </p>
-
-    <h2>Valors nutricionals de la banana</h2>
-
-    <p>
-      A continuació es mostren alguns valors nutricionals aproximats de la
-      banana crua per cada 100 grams. Són valors generals i no una comparació
-      entre el cultiu ecològic i el convencional.
+      Aquests sistemes són exemples d'intel·ligència
+      artificial estreta, perquè estan dissenyats
+      per realitzar tasques concretes.
     </p>
 
     <p>
-      Energia: 89 kcal<br>
-      Hidrats de carboni: 22,8 g<br>
-      Fibra: 2,6 g<br>
-      Potassi: 358 mg<br>
-      Magnesi: 27 mg<br>
-      Vitamina C: 8,7 mg<br>
-      Vitamina B6: 0,367 mg
+      Encara que poden donar respostes molt convincents,
+      això no significa que tota la informació sigui
+      correcta. Poden cometre errors, confondre articles
+      o generar referències que no corresponen amb
+      les dades originals.
+    </p>
+
+  </div>
+
+  <h3>Preguntes que podem fer a ChatGPT</h3>
+
+  <div class="card note">
+
+    <p><strong>Pregunta 1:</strong></p>
+
+    <p>
+      La banana ecològica té més vitamina C que la
+      banana convencional? Justifica la resposta
+      amb un article científic.
+    </p>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+
+    <p><strong>Pregunta 2:</strong></p>
+
+    <p>
+      Quin dels dos sistemes de cultiu presenta
+      més polifenols en la banana?
+    </p>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+
+    <p><strong>Pregunta 3:</strong></p>
+
+    <p>
+      Busca un article científic que compari
+      bananas ecològiques i convencionals i indica
+      els valors de cada grup.
+    </p>
+
+  </div>
+
+  <div class="card warning">
+
+    <strong>Captures de les converses amb ChatGPT</strong>
+
+    <p>
+      Les captures originals de les preguntes i respostes
+      s'han d'incorporar aquí quan es realitzin les
+      consultes. És important conservar les converses
+      reals per poder comprovar què ha contestat la IA.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- GOOGLE ACADÈMIC -->
+
+<section id="google">
+
+  <div class="section-label">03 · RECERCA CIENTÍFICA</div>
+
+  <h2>Google Acadèmic</h2>
+
+  <p>
+    Google Acadèmic és un cercador especialitzat
+    en literatura científica i acadèmica.
+    Permet trobar articles de revistes científiques,
+    tesis, llibres i altres publicacions.
+  </p>
+
+  <p>
+    A diferència d'una cerca general a Internet,
+    ens ajuda a localitzar publicacions d'investigadors
+    i a consultar les referències bibliogràfiques.
+  </p>
+
+  <div class="card">
+
+    <h3>Com he buscat la informació?</h3>
+
+    <p>
+      Per començar la investigació he utilitzat
+      paraules clau relacionades amb el meu aliment
+      i els dos sistemes de cultiu.
+    </p>
+
+    <ul style="padding-left:22px">
+      <li><em>Organic versus conventional banana</em></li>
+      <li><em>Banana organic conventional phenolic compounds</em></li>
+      <li><em>Banana vitamin C organic conventional</em></li>
+      <li><em>Organic conventional Musa spp.</em></li>
+    </ul>
+
+    <a class="button"
+       href="https://scholar.google.com/scholar?q=organic+versus+conventional+banana"
+       target="_blank" rel="noopener">
+      <i class="fa-solid fa-graduation-cap"></i>
+      Veure la cerca a Google Acadèmic
+    </a>
+
+  </div>
+
+  <h3>Primer article científic</h3>
+
+  <div class="card">
+
+    <strong>
+      Organic versus conventional ‘Prata-Anã’ banana:
+      effects on quality, bioactive compounds and oxidative markers
+    </strong>
+
+    <p>
+      Aquest article, publicat l'any 2019, estudia
+      les diferències entre bananas ecològiques i
+      convencionals de la varietat Prata-Anã.
     </p>
 
     <p>
-      Font de consulta:
+      Els investigadors van estudiar tres fases
+      de maduració: verda, de canvi de color i madura.
+      També van analitzar la qualitat física,
+      els compostos fenòlics, els flavonoides,
+      la vitamina C i l'activitat antioxidant.
+    </p>
+
+    <p><strong>Autors:</strong> Aurelice Oliveira i col·laboradors.</p>
+
+    <p><strong>Revista:</strong> Journal of Horticulture and Postharvest Research.</p>
+
+    <p><strong>Any:</strong> 2019.</p>
+
+    <p><strong>DOI:</strong>
+      <a href="https://doi.org/10.22077/jhpr.2018.1743.1027"
+         target="_blank" rel="noopener">
+        10.22077/jhpr.2018.1743.1027
+      </a>
+    </p>
+
+    <div class="links">
+
+      <a class="button"
+         href="https://doi.org/10.22077/jhpr.2018.1743.1027"
+         target="_blank" rel="noopener">
+        Consultar article
+      </a>
+
+      <a class="button"
+         href="https://jhpr.birjand.ac.ir/article_935_5bcc4e31ef45b2bdc6e3ab5acb68b725.pdf"
+         target="_blank" rel="noopener">
+        Obrir PDF original
+      </a>
+
+      <a class="button"
+         href="https://scholar.google.com/scholar?q=%22Organic+versus+conventional+Prata-An%C3%A3+banana%22"
+         target="_blank" rel="noopener">
+        Cercar a Google Acadèmic
+      </a>
+
+    </div>
+
+  </div>
+
+  <h3>Imatges del document científic original</h3>
+
+  <p>
+    Les següents imatges corresponen a pàgines del PDF
+    original de la investigació. Així podem consultar
+    directament el material dels investigadors.
+  </p>
+
+  <figure>
+
+    <iframe
+      src="https://jhpr.birjand.ac.ir/article_935_5bcc4e31ef45b2bdc6e3ab5acb68b725.pdf#page=2"
+      title="Figura original de les fases de maduració de la banana">
+    </iframe>
+
+    <figcaption>
+      Figura 1 de l'article: fases de maduració de les
+      bananas ecològiques i convencionals.
+      Pàgina 2 del PDF.
+    </figcaption>
+
+  </figure>
+
+  <figure>
+
+    <iframe
+      src="https://jhpr.birjand.ac.ir/article_935_5bcc4e31ef45b2bdc6e3ab5acb68b725.pdf#page=6"
+      title="Taules originals de l'article científic">
+    </iframe>
+
+    <figcaption>
+      Taules 1 i 2 de l'article original: propietats
+      físiques, polifenols, flavonoides, vitamina C
+      i activitat antioxidant.
+      Pàgina 6 del PDF.
+    </figcaption>
+
+  </figure>
+
+</section>
+
+<!-- SEGON ARTICLE -->
+
+<section id="articles">
+
+  <div class="section-label">04 · ALTRES PUBLICACIONS</div>
+
+  <h2>Segon article: comparació dels polifenols</h2>
+
+  <div class="card">
+
+    <strong>
+      Concentração de polifenóis no abacaxi pérola,
+      banana prata, mamão Papaya e melancia orgânicos e convencionais
+    </strong>
+
+    <p>
+      Aquest estudi es va publicar l'any 2020 al
+      Brazilian Journal of Health Review.
+    </p>
+
+    <p>
+      El seu objectiu és comparar la concentració
+      de polifenols de diferents fruites ecològiques
+      i convencionals, entre elles la banana Prata.
+    </p>
+
+    <p>
+      Els investigadors van estudiar dos tipus
+      de polifenols: els solubles i els hidrolitzats.
+    </p>
+
+    <p>
+      Segons els resultats de l'article, la banana
+      convencional va presentar una quantitat superior
+      de polifenols solubles. En canvi, la fruita
+      ecològica va presentar més polifenols hidrosolubles
+      en la comparació realitzada.
+    </p>
+
+    <p><strong>Any:</strong> 2020.</p>
+
+    <p><strong>Revista:</strong> Brazilian Journal of Health Review.</p>
+
+    <p><strong>Volum:</strong> 3, número 5, pàgines 15092–15108.</p>
+
+    <p><strong>DOI:</strong>
+      <a href="https://doi.org/10.34119/bjhrv3n5-293"
+         target="_blank" rel="noopener">
+        10.34119/bjhrv3n5-293
+      </a>
+    </p>
+
+    <a class="button"
+       href="https://ojs.brazilianjournals.com.br/ojs/index.php/BJHR/article/view/18785"
+       target="_blank" rel="noopener">
+      Consultar publicació original
+    </a>
+
+  </div>
+
+  <div class="card info">
+
+    <strong>Què podem aprendre d'aquest segon article?</strong>
+
+    <p>
+      No tots els tipus de polifenols presenten
+      el mateix resultat. Per això, no podem dir
+      simplement que un tipus de banana té més
+      antioxidants que l'altre sense especificar
+      quin compost s'ha analitzat.
+    </p>
+
+    <p>
+      A més, el mateix article explica que encara
+      no hi ha un consens general que demostri
+      que els aliments ecològics sempre siguin
+      més nutritius.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- COMPARACIÓ DE DADES -->
+
+<section id="comparacio">
+
+  <div class="section-label">05 · COMPROVACIÓ DE DADES</div>
+
+  <h2>Comparació de les dades de l'article</h2>
+
+  <p>
+    Una vegada consultat el primer article, podem
+    observar les dades de la seva taula 2.
+    Els resultats estan expressats com a mitjana
+    i desviació estàndard.
+  </p>
+
+  <p>
+    Les quantitats dels compostos estan expressades
+    per cada 100 grams de fruit fresc.
+  </p>
+
+  <h3>Vitamina C</h3>
+
+  <div class="table-wrap">
+    <table>
+
+      <thead>
+        <tr>
+          <th>Maduració</th>
+          <th>Ecològica</th>
+          <th>Convencional</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Verda</td>
+          <td>8,77 ± 0,18</td>
+          <td>13,03 ± 0,39</td>
+        </tr>
+
+        <tr>
+          <td>Canvi de color</td>
+          <td>8,68 ± 0,19</td>
+          <td>8,69 ± 0,34</td>
+        </tr>
+
+        <tr>
+          <td>Madura</td>
+          <td>8,53 ± 0,38</td>
+          <td>8,52 ± 0,20</td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+  <p class="small">
+    Unitat: mg de vitamina C / 100 g de fruit fresc.
+    Font: Oliveira et al. (2019), taula 2.
+  </p>
+
+  <h3>Polifenols totals</h3>
+
+  <div class="table-wrap">
+    <table>
+
+      <thead>
+        <tr>
+          <th>Maduració</th>
+          <th>Ecològica</th>
+          <th>Convencional</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Verda</td>
+          <td>23,36 ± 1,42</td>
+          <td>39,21 ± 5,13</td>
+        </tr>
+
+        <tr>
+          <td>Canvi de color</td>
+          <td>38,56 ± 0,64</td>
+          <td>39,97 ± 2,25</td>
+        </tr>
+
+        <tr>
+          <td>Madura</td>
+          <td>53,12 ± 6,71</td>
+          <td>54,74 ± 6,89</td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+  <p class="small">
+    Unitat: mg equivalents d'àcid gàl·lic / 100 g
+    de fruit fresc. Font: Oliveira et al. (2019), taula 2.
+  </p>
+
+  <h3>Flavonoides grocs</h3>
+
+  <div class="table-wrap">
+    <table>
+
+      <thead>
+        <tr>
+          <th>Maduració</th>
+          <th>Ecològica</th>
+          <th>Convencional</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Verda</td>
+          <td>2,00 ± 0,08</td>
+          <td>0,85 ± 0,13</td>
+        </tr>
+
+        <tr>
+          <td>Canvi de color</td>
+          <td>2,39 ± 0,50</td>
+          <td>1,15 ± 0,50</td>
+        </tr>
+
+        <tr>
+          <td>Madura</td>
+          <td>1,19 ± 0,04</td>
+          <td>1,43 ± 0,04</td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+  <p class="small">
+    Unitat: mg / 100 g de fruit fresc.
+    Font: Oliveira et al. (2019), taula 2.
+  </p>
+
+  <div class="card warning">
+
+    <strong>Una observació important sobre l'article</strong>
+
+    <p>
+      Hi ha una discrepància que cal tenir en compte:
+      el resum de l'article afirma que les bananas
+      ecològiques presentaven un 58% més de compostos
+      fenòlics en la fase verda.
+    </p>
+
+    <p>
+      Tanmateix, els valors que apareixen a la taula 2
+      indiquen 23,36 mg/100 g per a les ecològiques
+      i 39,21 mg/100 g per a les convencionals.
+    </p>
+
+    <p>
+      Per tant, les dades de la taula no coincideixen
+      amb la frase del resum. És important assenyalar
+      aquesta contradicció i no donar per correcte
+      un resultat sense revisar la font original.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ANÀLISI DE LA INFORMACIÓ -->
+
+<section>
+
+  <div class="section-label">06 · ANÀLISI CRÍTICA</div>
+
+  <h2>Què ens diuen les dades?</h2>
+
+  <div class="card">
+
+    <h3>Vitamina C</h3>
+
+    <p>
+      En la fase verda, la banana convencional presenta
+      un valor superior. En canvi, durant el canvi de color
+      i en la fase madura, els valors dels dos grups
+      són molt semblants.
+    </p>
+
+    <h3>Polifenols</h3>
+
+    <p>
+      Segons els valors de la taula 2, la banana
+      convencional presenta una mitjana superior
+      en les tres fases de maduració.
+    </p>
+
+    <h3>Flavonoides</h3>
+
+    <p>
+      Les bananas ecològiques presenten valors superiors
+      en les fases verda i de canvi de color. En canvi,
+      en la fase madura, el valor convencional és superior.
+    </p>
+
+  </div>
+
+  <div class="card result">
+
+    <strong>Interpretació</strong>
+
+    <p>
+      Els resultats mostren que no hi ha un únic sistema
+      de cultiu que presenti valors superiors en tots
+      els compostos estudiats.
+    </p>
+
+    <p>
+      També hem de tenir en compte que el grau de
+      maduració influeix en la composició de la banana.
+      Per això, comparar fruits en fases diferents
+      podria portar a conclusions equivocades.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- CONCLUSIONS -->
+
+<section id="conclusions">
+
+  <div class="section-label">07 · CONCLUSIONS</div>
+
+  <h2>Què he après comparant la IA i Google Acadèmic?</h2>
+
+  <div class="conclusion">
+
+    <p>
+      Aquesta investigació m'ha permès comprendre
+      que la intel·ligència artificial pot ser una
+      eina útil per començar a buscar informació,
+      però no sempre podem confiar directament
+      en totes les seves respostes.
+    </p>
+
+    <p>
+      Els articles científics permeten consultar
+      els mètodes utilitzats, les mostres estudiades
+      i les dades obtingudes pels investigadors.
+    </p>
+
+    <p>
+      També he après que cal comprovar les unitats,
+      les fases de maduració, les mitjanes i les
+      desviacions estàndard abans de comparar resultats.
+    </p>
+
+    <p>
+      Finalment, no podem afirmar que la banana
+      ecològica sigui sempre més nutritiva que
+      la convencional. Les diferències depenen
+      del compost analitzat, la varietat i les
+      condicions de l'estudi.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- BIBLIOGRAFIA -->
+
+<section id="bibliografia">
+
+  <div class="section-label">08 · REFERÈNCIES</div>
+
+  <h2>Bibliografia en format APA 7</h2>
+
+  <div class="card">
+
+    <p>
+      Oliveira, A., Lopes, M. M., de Souza, K. O.,
+      de Oliveira, L. S., Moura, C. F. H., & de Miranda,
+      M. R. A. (2019). Organic versus conventional
+      ‘Prata-Anã’ banana: Effects on quality, bioactive
+      compounds and oxidative markers.
+      <em>Journal of Horticulture and Postharvest Research,
+      2</em>(1), 1–12.
+      https://doi.org/10.22077/jhpr.2018.1743.1027
+    </p>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+    <p>
+      Brandão, T. V., Cintra, A. C., de Souza, P. R.,
+      de Oliveira, E. F., Oliveira, N., Ciarelli, G.,
+      Souto, R. N. M., & Dolinsky, M. (2020).
+      Concentração de polifenóis no abacaxi pérola,
+      banana prata, mamão Papaya e melancia orgânicos
+      e convencionais.
+      <em>Brazilian Journal of Health Review, 3</em>(5),
+      15092–15108.
+      https://doi.org/10.34119/bjhrv3n5-293
+    </p>
+
+  </div>
+
+  <div class="card">
+
+    <strong>Altres fonts de consulta</strong>
+
+    <p>
+      <a href="https://scholar.google.com/?hl=ca"
+         target="_blank" rel="noopener">
+        Google Acadèmic
+      </a>
+    </p>
+
+    <p>
       <a href="https://fdc.nal.usda.gov/"
          target="_blank" rel="noopener">
         USDA FoodData Central
-      </a>.
+      </a>
     </p>
-
-    <h2>Gràfic de les dades</h2>
 
     <p>
-      Aquest gràfic ens ajuda a veure alguns dels valors nutricionals
-      de la banana d'una manera més visual.
+      <a href="https://agris.fao.org/"
+         target="_blank" rel="noopener">
+        FAO AGRIS
+      </a>
     </p>
 
-    <img src="./grafico-banana.png"
-         alt="Gràfic de les dades nutricionals de la banana"
-         onerror="this.style.display='none'; document.getElementById('avis').style.display='block';">
+  </div>
 
-    <p id="avis" style="display:none; text-align:center; color:#888;">
-      Falta afegir la imatge del gràfic amb el nom grafico-banana.png.
-    </p>
+</section>
 
-    <h2>Què hem après?</h2>
+<!-- NAVEGACIÓ FINAL -->
 
-    <p>
-      Amb aquesta part hem après que la banana conté diferents nutrients
-      i que hi ha diversos aspectes que podem estudiar. La intel·ligència
-      artificial ens ha ajudat a començar la investigació, però també
-      és important comprovar la informació amb fonts fiables.
-    </p>
+<div style="text-align:center;margin:45px 0">
 
-    <div class="enllacos">
-      <a href="../index.html">Tornar a l'inici</a>
-      <a href="../t/index.html">Continuar amb la recerca científica</a>
-    </div>
+  <a class="button" href="../index.html">
+    <i class="fa-solid fa-house"></i> Tornar a l'inici
+  </a>
 
-  </main>
+  <a class="button" href="../t/index.html">
+    Continuar amb l'estudi estadístic
+    <i class="fa-solid fa-arrow-right"></i>
+  </a>
 
-  <footer>
-    Malak · Projecte DIGI · Estudi de la banana
-  </footer>
+</div>
+
+</main>
+
+<footer>
+
+  <strong>🍌 Projecte DIGI · La banana</strong>
+
+  <p>Comparació de la IA i Google Acadèmic</p>
+
+  <p>4t d'ESO · Investigació científica</p>
+
+  <p>© 2026</p>
+
+</footer>
+
+<button class="theme-button" id="themeToggle" aria-label="Canviar el tema">
+  <i class="fa-solid fa-moon"></i>
+</button>
+
+<script>
+
+// PROGRÉS DE LECTURA
+
+const progress = document.getElementById("progress");
+
+window.addEventListener("scroll", () => {
+
+  const total =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const percentage =
+    total > 0 ? (window.scrollY / total) * 100 : 0;
+
+  progress.style.width = percentage + "%";
+
+});
+
+// MENÚ MÒBIL
+
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", () => {
+
+  navLinks.classList.toggle("open");
+
+  menuButton.innerHTML =
+    navLinks.classList.contains("open")
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    navLinks.classList.remove("open");
+
+    menuButton.innerHTML =
+      '<i class="fa-solid fa-bars"></i>';
+
+  });
+
+});
+
+// MODE FOSC
+
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+
+  document.body.classList.toggle("dark");
+
+  themeToggle.innerHTML =
+    document.body.classList.contains("dark")
+      ? '<i class="fa-solid fa-sun"></i>'
+      : '<i class="fa-solid fa-moon"></i>';
+
+});
+
+</script>
 
 </body>
 </html>
