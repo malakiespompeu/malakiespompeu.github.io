@@ -361,49 +361,39 @@ window.MathJax = {
 </p>
 
 <!-- ============================================================ -->
-<h2>2. Càlcul del test t de Welch</h2>
 
-<p>
-  El test t de Welch permet comparar les mitjanes de dos grups
-  independents quan no podem assumir que tenen la mateixa variància.
-</p>
+ <h2 class="calcul-titol">2. Càlcul del test t de Welch</h2>
 
-<div class="calc">
-  <div class="et">Estadístic t de Welch</div>
+    <div class="calc">
+      <div class="et">Estadístic t</div>
+      \[
+      t =
+      \frac{1{,}42-0{,}90}
+           {\sqrt{\dfrac{0{,}18^2}{3}+\dfrac{0{,}11^2}{3}}}
+      =
+      \frac{0{,}52}
+           {\sqrt{0{,}010800+0{,}004033}}
+      =
+      \frac{0{,}52}{0{,}1218}
+      \approx 4{,}269
+      \]
+    </div>
 
-  \[
-  t =
-  \frac{\bar{x}_A-\bar{x}_B}
-  {\sqrt{\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}}}
-  \]
+    <div class="calc">
+      <div class="et">Graus de llibertat de Welch</div>
+      \[
+      df =
+      \frac{(0{,}010800+0{,}004033)^2}
+           {\dfrac{0{,}010800^2}{2}+\dfrac{0{,}004033^2}{2}}
+      =
+      \frac{0{,}000220}{0{,}000058320+0{,}000008132}
+      \approx 3{,}31
+      \approx 3
+      \]
+    </div>
 
-  On:
 
-  <ul>
-    <li>\(\bar{x}_A\): mitjana de la banana ecològica.</li>
-    <li>\(\bar{x}_B\): mitjana de la banana convencional.</li>
-    <li>\(s_A\) i \(s_B\): desviacions estàndard.</li>
-    <li>\(n_A\) i \(n_B\): nombre de mostres.</li>
-  </ul>
-</div>
 
-<div class="calc">
-  <div class="et">Graus de llibertat de Welch</div>
-
-  \[
-  df =
-  \frac{
-  \left(\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}\right)^2
-  }{
-  \frac{(s_A^2/n_A)^2}{n_A-1}
-  +
-  \frac{(s_B^2/n_B)^2}{n_B-1}
-  }
-  \]
-
-  El resultat servirà per consultar el valor crític de la
-  distribució t de Student.
-</div>
 
 <div class="box nota">
   <strong>Important:</strong>
